@@ -225,7 +225,8 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 #onPlayers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}#onPlayers li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;min-height:32px}#onPlayers li span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #onPlayers .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
 .on-set{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}.on-set .cell:first-child{grid-column:1/-1}
-#onMsg{min-height:20px;margin-top:12px;font-size:13px;color:#f3d28f;font-weight:650}#menu .lobby-actions{grid-template-columns:minmax(0,1.2fr) minmax(0,.62fr) minmax(0,1.85fr)!important}
+#onMsg{min-height:20px;margin-top:12px;font-size:13px;color:#f3d28f;font-weight:650}#menu .match-setup{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr)!important}#menu .rule-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#menu .rule-grid label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#menu .rule-grid select{width:100%;min-width:0}.on-set .cell:first-child{grid-column:auto}.on-set{grid-template-columns:repeat(3,minmax(0,1fr))}.on-set label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu .lobby-actions{grid-template-columns:minmax(0,1.2fr) minmax(0,.62fr) minmax(0,1.85fr)!important}
 @media(max-width:640px){.on-me,.on-two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -273,6 +274,11 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
             <div class="cell"><label for="onTime">Time limit</label><select id="onTime"><option value="0">None</option><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select></div>
             <div class="cell"><label for="onBots">Bots</label><select id="onBots"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
             <div class="cell"><label for="onBotLevel">Bot skill</label><select id="onBotLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+            <div class="cell"><label for="n_oDamage">Damage taken</label><select id="n_oDamage"></select></div>
+            <div class="cell"><label for="n_oHead">Headshot</label><select id="n_oHead"></select></div>
+            <div class="cell"><label for="n_oRespawn">Respawn time</label><select id="n_oRespawn"></select></div>
+            <div class="cell"><label for="n_oWeapons">Weapons after</label><select id="n_oWeapons"></select></div>
+            <div class="cell"><label for="n_oBlood" title="Only changes your own screen">Blood (yours)</label><select id="n_oBlood"></select></div>
           </div>
           <button id="onStart" class="brush gold" data-first>Start match</button><p id="onWait" class="hidden"></p>
         </section>
@@ -300,6 +306,11 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
       <div class="cell"><label for="botLevel">Bot skill</label><select id="botLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
       <div class="cell"><label for="killLimit">Kills to win</label><select id="killLimit"><option>3</option><option>5</option><option selected>10</option><option>15</option><option>20</option><option value="0">No limit</option></select></div>
       <div class="cell"><label for="timeLimit">Time limit</label><select id="timeLimit"><option value="0">None</option><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select></div>
+      <div class="cell"><label for="m_oDamage">Damage taken</label><select id="m_oDamage"></select></div>
+      <div class="cell"><label for="m_oHead">Headshot damage</label><select id="m_oHead"></select></div>
+      <div class="cell"><label for="m_oRespawn">Respawn time</label><select id="m_oRespawn"></select></div>
+      <div class="cell"><label for="m_oWeapons">Weapons after</label><select id="m_oWeapons"></select></div>
+      <div class="cell"><label for="m_oBlood">Blood</label><select id="m_oBlood"></select></div>
       </div></section>
     </div>
     <div class="lobby-actions"><button id="startBtn" class="brush gold" data-first>Start match</button><button id="homeBack" class="brush" title="Back to the main menu">&lsaquo; Main menu</button></div>
@@ -309,7 +320,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 
 <div id="creator" class="overlay art hidden">
   <div class="panel big">
-    <div class="creator-head"><h1>CHARACTER CREATOR</h1><select id="chSel" aria-label="Choose character"></select><button id="chNew" class="sm">New</button><button id="chCopy" class="sm">Copy</button><button id="chDel" class="sm">Delete</button><button id="chRandom" class="sm">Surprise me</button><span class="gap"></span><button id="chBack" class="go">Done</button></div>
+    <div class="creator-head"><h1>CHARACTER CREATOR</h1><select id="chSel" aria-label="Choose character"></select><input type="text" id="chName" maxlength="20" placeholder="Name" title="Name of this character" aria-label="Name of this character" style="width:min(190px,28vw);padding:7px 10px"><button id="chNew" class="sm">New</button><button id="chCopy" class="sm">Copy</button><button id="chDel" class="sm">Delete</button><button id="chRandom" class="sm">Surprise me</button><span class="gap"></span><button id="chBack" class="go">Done</button></div>
     <div class="two">
       <div class="preview-box"><div class="preview-label">Live fighter preview</div><canvas id="chPv" width="680" height="800"></canvas><div id="chAnim"></div></div>
       <div style="min-width:0"><div id="chTabs" class="tabs"></div><div class="right" id="chBody"></div></div>
@@ -337,9 +348,9 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
     <div class="options-head"><h1>OPTIONS</h1><span class="kicker">SCRUFF</span></div>
     <div class="sub">Settings save automatically. Rule changes apply from the next match.</div>
     <div class="tabs" role="tablist" aria-label="Options categories"><button class="tab on" id="optGameplay" data-first role="tab" aria-selected="true" aria-controls="gameplayOptions">Gameplay</button><button class="tab" id="optAudio" role="tab" aria-selected="false" aria-controls="audioOptions">Audio</button><button class="tab" id="optControls" role="tab" aria-selected="false" aria-controls="controlsOptions">Controls</button></div><div class="option-content" id="gameplayOptions" role="tabpanel" aria-labelledby="optGameplay">
-    <div class="row"><label>Damage taken from hits</label><select id="oDamage"><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100% (normal)</option><option value="150">150%</option><option value="200">200%</option><option value="300">300%</option></select></div>
+    <div class="row"><label>Damage taken from hits</label><select id="oDamage"><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="150">150%</option><option value="200">200% (normal)</option><option value="300">300%</option></select></div>
     <div class="row"><label>Headshot damage</label><select id="oHead"><option value="100">No bonus</option><option value="125">125%</option><option value="150">150% (normal)</option><option value="200">200%</option><option value="300">300%</option></select></div>
-    <div class="row"><label>Respawn time</label><select id="oRespawn"><option value="1">1 second</option><option value="2.5">2.5 seconds (normal)</option><option value="5">5 seconds</option></select></div>
+    <div class="row"><label>Respawn time</label><select id="oRespawn"><option value="1">1 second</option><option value="1.5">1.5 seconds (normal)</option><option value="2.5">2.5 seconds</option><option value="5">5 seconds</option></select></div>
     <div class="row"><label>New weapons appear after</label><select id="oWeapons"><option value="3">3 seconds</option><option value="7">7 seconds (normal)</option><option value="15">15 seconds</option></select></div>
     <div class="row"><label>Blood</label><select id="oBlood"><option value="0">Off</option><option value="1">Some</option><option value="2">Lots</option></select></div>
     <div class="row"><label>Aim marker</label><select id="oMarker"><option value="pad">Gamepad players only</option><option value="all">Everyone</option><option value="off">Off</option></select></div>
@@ -361,7 +372,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 <div id="pause" class="overlay hidden">
   <div class="panel" style="width:min(380px,92vw)">
     <h1>PAUSED</h1>
-    <div class="buttons"><button id="resumeBtn">Resume</button><button id="quitBtn">Menu</button></div>
+    <div class="buttons"><button id="resumeBtn" data-first>Resume</button><button id="pauseOptBtn">Options</button><button id="quitBtn">Menu</button></div>
   </div>
 </div>
 
@@ -1491,8 +1502,8 @@ const View = (() => {
   // is scaled so the top of the skull ends up where the standard figure's is. The hit area then fits every character.
   const STD_H = HIP_H + SPINE + 6 + 9 + 9.2, FITK = ['thigh', 'shin', 'upper', 'fore', 'spine', 'neck', 'headUp', 'headFwd', 'hipH', 'stance', 'hockB', 'hockH'], fitMemo = new WeakMap();
   function fit(L) {
-    if (!L || L.noFit || (!L.rig && (L.headSize || 1) === 1)) return L;
-    const R = Object.assign({}, RIG, L.rig), hs = L.headSize || 1, key = JSON.stringify(R) + hs + (L.build || 1), m = fitMemo.get(L);
+    if (!L || L.noFit || (!L.rig && (L.headSize || HEAD0) === 1)) return L;
+    const R = Object.assign({}, RIG, L.rig), hs = L.headSize || HEAD0, key = JSON.stringify(R) + hs + (L.build || 1), m = fitMemo.get(L);
     if (m && m.key === key) return m.look;
     const H = Math.max(30, R.hipH + Math.cos(R.lean) * R.spine + Math.cos(R.lean + R.neckA) * R.neck + R.headUp + 9.2 * hs), k = STD_H / H;
     for (const n of FITK) R[n] *= k;
@@ -1502,7 +1513,7 @@ const View = (() => {
   function poseOf(f, a, S) {
     a.t += FDT;
     const face = f.facing, W = Sim.WEAPONS[f.weapon];
-    const LK = fit(looks[f.id]), R = (LK && LK.rig) || RIG, LS = cl((R.thigh + R.shin) / 40, 0.5, 1.6), AS = (R.upper + R.fore) / 33;   // leg and arm length against the standard figure
+    const LK = fit(looks[f.id] || DEFLOOK), R = (LK && LK.rig) || RIG, LS = cl((R.thigh + R.shin) / 40, 0.5, 1.6), AS = (R.upper + R.fore) / 33;   // leg and arm length against the standard figure
     const fs = cl(springTo(a.face, face, 5, 0.9), -1, 1);          // turning is a quick swing through, not a flip
     const speed = Math.abs(f.vx), run = Math.min(1.5, speed / Sim.RUN), d = f.vx >= 0 ? 1 : -1;
     const push = (f.vx - a.pvx) * 60; a.pvx = f.vx;                // how hard the body is being sped up or slowed
@@ -1693,7 +1704,8 @@ const View = (() => {
   /* ---- looks -------------------------------------------------------------------
      A fighter is a cut-out: separate pieces pinned to the skeleton. A look (made in the character
      creator) picks the shape of each piece, its colours, and optionally a picture per piece. */
-  const looks = [], DEFLOOK = { head: 'human', hat: 'none', crest: 'band', tunic: 'none', cape: 'none', tail: 'none', legs: 'planti', build: 1, headSize: 1, ink: INK, parts: {} }, pics = new Map();
+  const HEAD0 = 0.8;                                         // the head size a fighter has unless its maker chose another
+  const looks = [], DEFLOOK = { head: 'human', hat: 'none', crest: 'band', tunic: 'none', cape: 'none', tail: 'none', legs: 'planti', build: 1, headSize: HEAD0, ink: INK, parts: {} }, pics = new Map();
   const seams = new Map();
   function seamOf(ink) {                                    // the colour of the fine joint lines: a step lighter than a dark body, darker than a light one
     let c = seams.get(ink); if (c) return c;
@@ -1701,7 +1713,7 @@ const View = (() => {
     c = 'rgb(' + v.map((x, i) => Math.round(dark ? Math.min(255, x + 58 + i * 8) : x * 0.55)).join(',') + ')'; seams.set(ink, c); return c;
   }
   let K = DEFLOOK, BW = 1, FS = 1, SEAM = '#444c60';                          // look, limb thickness and facing of the fighter being drawn
-  function useLook(f) { K = fit(looks[f.id]) || DEFLOOK; BW = K.build || 1; FS = f.facing; SEAM = seamOf(K.ink || INK); ctx.fillStyle = ctx.strokeStyle = K.ink || INK; }
+  function useLook(f) { K = fit(looks[f.id] || DEFLOOK); BW = K.build || 1; FS = f.facing; SEAM = seamOf(K.ink || INK); ctx.fillStyle = ctx.strokeStyle = K.ink || INK; }
   function pic(name, x0, y0, x1, y1) {                      // a picture in place of a piece: its top at (x0,y0), its bottom at (x1,y1)
     const d = K.parts && K.parts[name]; if (!d || !d.src) return false;
     let im = pics.get(d.src); if (!im) { im = new Image(); im.src = d.src; pics.set(d.src, im); }
@@ -1768,7 +1780,7 @@ const View = (() => {
   }
   // Heads and hats are drawn in the head's own frame: up is -y, the face looks along +x, the skull is a 9.2 circle at 0,0.
   function headFrame(hx, hy, up, fs, ink, color, fn) {
-    const hs = K.headSize || 1;
+    const hs = K.headSize || HEAD0;
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(up + Math.PI / 2); ctx.scale(fs * hs, hs); ctx.fillStyle = ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const T = {
       poly(...ls) { ctx.beginPath(); for (const a of ls) { ctx.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 2) ctx.lineTo(a[i], a[i + 1]); ctx.closePath(); } ctx.fill(); },
@@ -4128,11 +4140,17 @@ const Game = (() => {
   addEventListener('gamepadconnected',fillDevices);addEventListener('gamepaddisconnected',fillDevices);
 
   // options: kept in the browser between visits
-  const OPT = { oDamage: '100', oHead: '150', oRespawn: '2.5', oWeapons: '7', oBlood: '2', oMarker: 'pad', oSound: 'on', oVolume: '70', oSoundSet: 'A', oMusic: '50' };
-  try { Object.assign(OPT, JSON.parse(localStorage.getItem('arenaPrototypeOptions') || '{}')); } catch (e) {}
+  const OPT = { oDamage: '200', oHead: '150', oRespawn: '1.5', oWeapons: '7', oBlood: '2', oMarker: 'pad', oSound: 'on', oVolume: '70', oSoundSet: 'A', oMusic: '50' };
+  try { Object.assign(OPT, JSON.parse(localStorage.getItem('arenaPrototypeOptions') || '{}'));
+    if (localStorage.getItem('arenaPrototypeOptionsV') !== '2') {   // once: settings still on the old normal values move to the new ones
+      if (OPT.oDamage === '100') OPT.oDamage = '200'; if (OPT.oRespawn === '2.5') OPT.oRespawn = '1.5';
+      localStorage.setItem('arenaPrototypeOptionsV', '2'); localStorage.setItem('arenaPrototypeOptions', JSON.stringify(OPT)); }
+  } catch (e) {}
   { let nm = []; try { nm = JSON.parse(localStorage.getItem('arenaPrototypeNames') || '[]'); } catch (e) {}      // the names typed on the four cards
     for (let i = 0; i < 4; i++) { const el = $('nm' + i); el.value = typeof nm[i] === 'string' ? nm[i] : ''; el.oninput = () => { try { localStorage.setItem('arenaPrototypeNames', JSON.stringify([0, 1, 2, 3].map(k => $('nm' + k).value))); } catch (e) {} }; } }
-  function applyOptions() { View.opts.blood = +OPT.oBlood; View.opts.marker = OPT.oMarker; Music.set(+OPT.oMusic / 100 * 1.2); Sound.use(OPT.oSoundSet); Sound.set(OPT.oSound === 'on' ? +OPT.oVolume / 100 : 0); }
+  function applyOptions() {
+    if (S && !Net.guest) { S.dmgScale = +OPT.oDamage / 100 || 1; S.headMult = +OPT.oHead / 100 || 1; S.respawnTime = +OPT.oRespawn || S.respawnTime; S.spawnTime = +OPT.oWeapons || S.spawnTime; }   // a running match follows the settings
+    View.opts.blood = +OPT.oBlood; View.opts.marker = OPT.oMarker; Music.set(+OPT.oMusic / 100 * 1.2); Sound.use(OPT.oSoundSet); Sound.set(OPT.oSound === 'on' ? +OPT.oVolume / 100 : 0); }
   for (const id of Object.keys(OPT)) {
     const el = $(id); el.value = OPT[id]; if (el.selectedIndex < 0) { el.selectedIndex = 0; }
     OPT[id] = el.value;
@@ -4214,7 +4232,7 @@ const Game = (() => {
     if (Studio.testing) { Studio.backToEditor(); return; }   // a test from the level editor goes back to the editor
     Studio.toMenu(); fillDevices();
   }
-  function setPause(p) { if (!running || S.over) return; paused = p && !Net.on; $('pause').classList.toggle('hidden', !p); last = performance.now(); }
+  function setPause(p) { if (!running || S.over || !$('options').classList.contains('hidden')) return; paused = p && !Net.on; $('pause').classList.toggle('hidden', !p); last = performance.now(); }
 
   function showEnd() {
     if (!S || !running) return;
@@ -4328,14 +4346,28 @@ const Game = (() => {
     if (padPause && !lastPause) setPause(!paused);
     lastPause = padPause;
     drawn = now; tick(now);
-    View.render(S, devices);
+    const unshift = Net.guest ? Net.shift(S) : null;         // online guests: corrections from the host glide in instead of jumping
+    View.render(S, devices); if (unshift) unshift();
   }
 
   const optGroups=[['optGameplay','gameplayOptions'],['optAudio','audioOptions'],['optControls','controlsOptions']];
   for(const [b] of optGroups) $(b).onclick=()=>{if(cap)endCap(null);for(const [id,panel] of optGroups){const on=id===b;$(id).classList.toggle('on',on);$(id).setAttribute('aria-selected',on?'true':'false');$(panel).classList.toggle('hidden',!on);}};
   for(const id of ['oVolume','oMusic']){const el=$(id),out=document.createElement('span');out.className='volume-value';el.after(out);const sync=()=>out.textContent=el.value+'%';el.addEventListener('input',sync);el.addEventListener('change',sync);sync();}
+  const MATCHSET = ['oDamage', 'oHead', 'oRespawn', 'oWeapons', 'oBlood'];
+  function syncMatchSet() { for (const id of MATCHSET) for (const pre of ['m_', 'n_']) { const c = $(pre + id); if (!c.dataset.host) c.value = $(id).value; } }
+  for (const id of MATCHSET) for (const pre of ['m_', 'n_']) {
+    const c = $(pre + id), o = $(id);
+    for (const op of o.options) c.appendChild(new Option(op.textContent.replace(' (normal)', '').replace(/ seconds?/, ' sec'), op.value));
+    c.onchange = () => { o.value = c.value; o.onchange(); syncMatchSet(); if (pre === 'n_') Net.changed(); };
+    o.addEventListener('change', syncMatchSet);
+  }
+  syncMatchSet();
+  let optFromPause = false;
+  $('pauseOptBtn').onclick = () => { optFromPause = true; $('pause').classList.add('hidden'); $('options').classList.remove('hidden'); };
   $('optBtn').onclick = () => { $('menu').classList.add('hidden'); $('options').classList.remove('hidden'); };
-  $('optBack').onclick = () => { if (cap) endCap(null); $('options').classList.add('hidden'); $('menu').classList.remove('hidden'); };
+  $('optBack').onclick = () => { if (cap) endCap(null); $('options').classList.add('hidden'); syncMatchSet();
+    if (optFromPause) { optFromPause = false; if (running) { $('pause').classList.remove('hidden'); return; } }   // opened from a paused match: back to the pause screen
+    $('menu').classList.remove('hidden'); };
   $('bindReset').onclick = () => { for (const d of ['kbm', 'pad']) Object.assign(Input.binds[d], Input.DEFAULTS[d]); Input.saveBinds(); drawBinds(); };
   drawBinds();
   $('startBtn').onclick = startMenu; $('againBtn').onclick = () => Net.on ? Net.again() : start(); $('endMenuBtn').onclick = toMenu;
@@ -4344,7 +4376,7 @@ const Game = (() => {
   fillDevices();
   requestAnimationFrame(frame);
 
-  return { start: startMenu, startWith(def) { curDef = def; return start(); }, COLORS, get running() { return running; }, toMenu, menuNav, refreshSlots, setLookColor(fn){lookColor=fn;}, get S() { return S; }, set S(v) { S = v; }, get devices() { return devices; }, set devices(v) { devices = v; }, stop() { running = false; }, startNet, leaveMatch, tick, get drawn() { return drawn; } };
+  return { start: startMenu, startWith(def) { curDef = def; return start(); }, COLORS, get running() { return running; }, toMenu, menuNav, refreshSlots, setLookColor(fn){lookColor=fn;}, get S() { return S; }, set S(v) { S = v; }, get devices() { return devices; }, set devices(v) { devices = v; }, stop() { running = false; }, startNet, leaveMatch, tick, syncMatchSet, get drawn() { return drawn; } };
 })();
 
 /* =====================================================================
@@ -4448,10 +4480,10 @@ const Studio = (() => {
     if (!c.hat) c.hat = ({ hat: 'straw', helmet: 'helmet', horns: 'viking' })[c.head] || 'none';
     if (!HEADS.some(h => h[0] === c.head)) c.head = 'human';
     if (c.tail === 'lizard') c.tail = 'dragon';
-    c.tail = c.tail || 'none'; c.legs = c.legs || 'planti'; c.feet = c.feet || 'paw'; delete c.joints; if (c.rig) c.rig = Object.assign({}, View.RIG, c.rig); c.headSize = c.headSize || 1; c.parts = c.parts || {};
+    c.tail = c.tail || 'none'; c.legs = c.legs || 'planti'; c.feet = c.feet || 'paw'; delete c.joints; if (c.rig) c.rig = Object.assign({}, View.RIG, c.rig); c.headSize = c.headSize || 0.8; c.parts = c.parts || {};
   }
   chars.forEach(fixChar);
-  const newChar = () => ({ id: uid(), name: 'Character ' + (chars.length + 1), color: ACCENTS[chars.length % ACCENTS.length], ink: INKS[0], head: 'human', hat: 'none', crest: 'band', tunic: 'none', cape: 'none', tail: 'none', legs: 'planti', feet: 'paw', build: 1, headSize: 1, parts: {} });
+  const newChar = () => ({ id: uid(), name: 'Character ' + (chars.length + 1), color: ACCENTS[chars.length % ACCENTS.length], ink: INKS[0], head: 'human', hat: 'none', crest: 'band', tunic: 'none', cape: 'none', tail: 'none', legs: 'planti', feet: 'paw', build: 1, headSize: 0.8, parts: {} });
   function saveChars() { tileFrames = 8; $('chNote').textContent = store('arenaPrototypeCharacters', chars) ? 'Changes are saved as you make them.' : 'Could not save: the pictures are too big for the browser to keep. Remove one.'; }
   function chips(list, value, pick) {
     const d = el('div', 'chips');
@@ -4469,6 +4501,7 @@ const Studio = (() => {
   function slider(min, max, step, value, onin) { const s = el('input'); s.type = 'range'; s.min = min; s.max = max; s.step = step; s.value = value; s.oninput = () => onin(+s.value); return s; }
   function drawCreator() {
     const sel = $('chSel'); sel.innerHTML = ''; for (const c of chars) sel.appendChild(new Option(c.name, c.id)); sel.value = cur.id;
+    if (document.activeElement !== $('chName')) $('chName').value = cur.name;
     const T = $('chTabs'); T.innerHTML = '';
     for (const [id, name] of TABS) { const b = el('button', 'tab' + (tab === id ? ' on' : ''), name); b.onclick = () => { tab = id; drawCreator(); }; T.appendChild(b); }
     const B = $('chBody'); B.innerHTML = ''; tiles = []; tileFrames = 8;
@@ -4483,14 +4516,11 @@ const Studio = (() => {
     };
     const HZ = [70, 78, 0];
     if (tab === 'basics') {
-      const name = el('input'); name.type = 'text'; name.maxLength = 20; name.value = cur.name;
-      name.oninput = () => { cur.name = name.value.trim() || 'Unnamed'; saveChars(); sel.options[sel.selectedIndex].textContent = cur.name; };
-      B.appendChild(field('Name', name));
       B.appendChild(el('div', 'sect', 'Colour (headband, cape, eyes, trim)')); B.appendChild(swatches(ACCENTS, cur.color, (c, keep) => set('color', c, keep)));
       B.appendChild(el('div', 'sect', 'Body colour')); B.appendChild(swatches(INKS, cur.ink, (c, keep) => set('ink', c, keep)));
     } else if (tab === 'head') {
       tileRow('Head', HEADS, 'head', HZ);
-      B.appendChild(field('Head size', slider(0.7, 1.6, 0.05, cur.headSize || 1, v => set('headSize', v, true))));
+      B.appendChild(field('Head size', slider(0.7, 1.6, 0.05, cur.headSize || 0.8, v => set('headSize', v, true))));
     } else if (tab === 'hat') { tileRow('Hat', HATS, 'hat', HZ); tileRow('Headband and trim', CRESTS, 'crest', [78, 76, -9]); }
     else if (tab === 'tail') { tileRow('Tail', TAILS, 'tail', [86, 34, -12]); tileRow('Legs', LEGS, 'legs', [66, 27, 0]); if (cur.legs === 'digi') tileRow('Feet (digitigrade legs)', FEET, 'feet', [36, 11, 2]); }
     else if (tab === 'pose') {
@@ -4500,8 +4530,8 @@ const Studio = (() => {
       const sl = (label, node) => { const r = el('div', 'frow'); const l = el('label', '', label); r.appendChild(l); r.appendChild(node); side.appendChild(r); };
       sl('Bulk', slider(0.6, 1.8, 0.05, cur.build || 1, v => set('build', v, true)));
       sl('Arm length', slider(0.6, 1.7, 0.05, rigOf().upper / 17, v => { const R = rigOf(); R.upper = 17 * v; R.fore = 16 * v; cur.rig = R; saveChars(); }));
-      sl('Head size', slider(0.7, 1.6, 0.05, cur.headSize || 1, v => set('headSize', v, true)));
-      const rs = el('button', 'chip', 'Back to standard'); rs.onclick = () => { delete cur.rig; cur.build = 1; cur.headSize = 1; saveChars(); drawCreator(); }; side.appendChild(rs);
+      sl('Head size', slider(0.7, 1.6, 0.05, cur.headSize || 0.8, v => set('headSize', v, true)));
+      const rs = el('button', 'chip', 'Back to standard'); rs.onclick = () => { delete cur.rig; cur.build = 1; cur.headSize = 0.8; saveChars(); drawCreator(); }; side.appendChild(rs);
       side.appendChild(el('div', 'sub', 'In the game every character is scaled to the same height, head included, so only the shape counts. The picture on the left shows the result.'));
       w.appendChild(poseCv); w.appendChild(side); B.appendChild(w);
     }
@@ -4599,6 +4629,7 @@ const Studio = (() => {
     if (tab === 'pose') drawPose(g);
     if (tileFrames > 0) { tileFrames--; for (const q of tiles) { View.looks[1] = Object.assign({}, cur, { [q.key]: q.v }); View.preview(q.c, g, PS, null, q.zoom[0], q.zoom[1], q.zoom[2]); } }
   }
+  $('chName').oninput = () => { cur.name = $('chName').value.trim() || 'Unnamed'; saveChars(); const s = $('chSel'); if (s.selectedIndex >= 0) s.options[s.selectedIndex].textContent = cur.name; };
   $('chSel').onchange = () => { cur = chars.find(c => c.id === $('chSel').value) || cur; drawCreator(); };
   $('chNew').onclick = () => { cur = newChar(); chars.push(cur); saveChars(); drawCreator(); };
   $('chCopy').onclick = () => { cur = JSON.parse(JSON.stringify(cur)); cur.id = uid(); cur.name = (cur.name + ' copy').slice(0, 20); chars.push(cur); saveChars(); drawCreator(); };
@@ -4867,18 +4898,18 @@ const Studio = (() => {
 /* =====================================================================
    ONLINE  (rooms by code or link; the host's browser runs the match)
    The room server only passes messages along (scruff-online/worker.js). The host steps the match as in a local game and
-   sends the whole match state 20 times a second. A guest sends its controls 30 times a second, and meanwhile plays its own
+   sends the whole match state 30 times a second. A guest sends its controls 30 times a second, and meanwhile plays its own
    fighter ahead on its own screen: every state that arrives is replayed forward with the controls the host has not seen yet.
    ===================================================================== */
 const Net = (() => {
-  const off = { on: false, guest: false, input() { return { mx: 0, my: 0, aim: 0 }; }, hostTick() {}, guestTick() {}, afterMatch() {}, again() {}, open() {}, back() {} };
+  const off = { on: false, guest: false, changed() {}, shift() { return null; }, input() { return { mx: 0, my: 0, aim: 0 }; }, hostTick() {}, guestTick() {}, afterMatch() {}, again() {}, open() {}, back() {} };
   if (typeof document === 'undefined' || typeof WebSocket === 'undefined' || !document.getElementById('online')) return off;
   const $ = id => document.getElementById(id), LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', MAXP = 8;
   let ws = null, role = '', code = '', myN = 0, dev = 'kbm', inMatch = false, tries = 0;
   let room = { players: [], set: {} };                       // players: [{ n, name }], the host is n 0
   const looks = {};                                          // host: the look each player brought, by n
   let order = [], lastIn = {}, lastSeq = {}, tickN = 0;      // host, during a match
-  let me = 0, snap = null, pend = [], seq = 0, latch = null, others = [], known = [];   // guest, during a match
+  let me = 0, snap = null, pend = [], seq = 0, latch = null, others = [], known = [], offs = [];   // guest, during a match
 
   const say = t => { $('onMsg').textContent = t || ''; };
   const show = id => { for (const k of ['home', 'online', 'menu']) $(k).classList.toggle('hidden', k !== id); };
@@ -4888,7 +4919,23 @@ const Net = (() => {
   const short = (k, v) => typeof v === 'number' && v % 1 ? Math.round(v * 100) / 100 : v;   // two decimals are plenty on the wire
   const send = t => { if (ws && ws.readyState === 1) ws.send(t); };
   const myName = () => ($('onName').value.trim() || 'Player').slice(0, 12);
-  const myLook = () => { const l = Studio.look($('onLook').value); return l && JSON.stringify(l).length < 1500000 ? l : null; };
+  // The fighter I bring to the room. Its pictures are made small enough to send: first packed tighter at the same size,
+  // then, only if the whole fighter is still too big, made smaller step by step.
+  const LOOKMAX = 400000;
+  const repic = (src, side, q) => new Promise(done => { const im = new Image();
+    im.onload = () => { try { const k = Math.min(1, side / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const u = c.toDataURL('image/webp', q); done(u.startsWith('data:image/webp') && u.length < src.length ? u : src); } catch (e) { done(src); } };
+    im.onerror = () => done(src); im.src = src; });
+  async function myLook() {
+    const l = Studio.look($('onLook').value); if (!l) return null;
+    const look = JSON.parse(JSON.stringify(l)), parts = look.parts || {};
+    for (const [side, q] of [[192, 0.85], [128, 0.8], [96, 0.75], [64, 0.7]]) {
+      if (JSON.stringify(look).length <= LOOKMAX) break;
+      for (const k in parts) if (parts[k] && parts[k].src) parts[k].src = await repic(l.parts[k].src, side, q);
+    }
+    return look;
+  }
+  let mine = Promise.resolve(null);
 
   // ---- the door: name, character, controls, then make a room or join one
   function open(invite) {
@@ -4913,15 +4960,15 @@ const Net = (() => {
   function connect(asHost, c) {
     if (!/^https?:$/.test(location.protocol)) { say('Online play works from the game\u2019s web address, not from a file on this computer.'); return; }
     try { localStorage.setItem('scruffName', $('onName').value.trim()); } catch (e) {}
-    dev = $('onDev').value; say(asHost ? 'Opening a room\u2026' : 'Joining ' + c + '\u2026');
+    dev = $('onDev').value; mine = myLook().catch(() => null); say(asHost ? 'Opening a room\u2026' : 'Joining ' + c + '\u2026');
     const s = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/room/' + c + (asHost ? '?host=1' : ''));
     let ok = false, why = '';
     ws = s; code = c; role = asHost ? 'host' : 'guest';
     s.onmessage = e => {
       const d = String(e.data);
       if (d[0] === '#') {
-        if (d === '#host') { ok = true; myN = 0; room = { players: [{ n: 0, name: myName() }], set: {} }; looks[0] = myLook(); tries = 0; say(''); roomScreen(); }
-        else if (d.startsWith('#you')) { ok = true; myN = +d.slice(4); say(''); send(JSON.stringify({ t: 'hi', name: myName(), look: myLook() })); roomScreen(); }
+        if (d === '#host') { ok = true; myN = 0; room = { players: [{ n: 0, name: myName() }], set: {} }; looks[0] = null; mine.then(l => { looks[0] = l; }); tries = 0; say(''); roomScreen(); }
+        else if (d.startsWith('#you')) { ok = true; myN = +d.slice(4); say(''); mine.then(l => { if (ws === s) send(JSON.stringify({ t: 'hi', name: myName(), look: l })); }); roomScreen(); }
         else why = d.slice(1);
         return;
       }
@@ -4939,7 +4986,7 @@ const Net = (() => {
 
   // ---- the room: who is here, the host's match settings, start
   const SETS = ['onArena', 'onKills', 'onTime', 'onBots', 'onBotLevel'];
-  function settings() { const a = $('onArena'); return { arena: a.value, arenaName: a.selectedOptions[0] ? a.selectedOptions[0].textContent : 'The Pavilion', kills: +$('onKills').value, time: +$('onTime').value, bots: +$('onBots').value, botLevel: $('onBotLevel').value }; }
+  function settings() { const a = $('onArena'); return { dmg: $('oDamage').value, head: $('oHead').value, resp: $('oRespawn').value, weap: $('oWeapons').value, arena: a.value, arenaName: a.selectedOptions[0] ? a.selectedOptions[0].textContent : 'The Pavilion', kills: +$('onKills').value, time: +$('onTime').value, bots: +$('onBots').value, botLevel: $('onBotLevel').value }; }
   function roomScreen() {
     $('onDoor').classList.add('hidden'); $('onRoom').classList.remove('hidden'); $('onCodeBig').textContent = code;
     if (role === 'host') { const a = $('onArena'), cur = a.value; a.innerHTML = ''; for (const o of $('arena').options) a.appendChild(new Option(o.textContent, o.value)); a.value = Array.from(a.options).some(o => o.value === cur) ? cur : ''; }
@@ -4956,6 +5003,9 @@ const Net = (() => {
     });
     $('onCount').textContent = room.players.length + ' of ' + MAXP + ' players';
     for (const id of SETS) $(id).disabled = !host;
+    for (const [id, k] of [['n_oDamage', 'dmg'], ['n_oHead', 'head'], ['n_oRespawn', 'resp'], ['n_oWeapons', 'weap']]) {   // a guest sees the host's values, and cannot change them
+      const c = $(id); c.disabled = !host; if (host) delete c.dataset.host; else { c.dataset.host = '1'; if (room.set && room.set[k] != null) c.value = room.set[k]; } }
+    if (host) Game.syncMatchSet();
     if (!host && room.set) {
       const a = $('onArena'); a.innerHTML = ''; a.appendChild(new Option(room.set.arenaName || 'The Pavilion', ''));
       $('onKills').value = room.set.kills; $('onTime').value = room.set.time; $('onBots').value = room.set.bots; $('onBotLevel').value = room.set.botLevel;
@@ -4983,7 +5033,7 @@ const Net = (() => {
     if (role !== 'host') return;
     const set = settings(), humans = room.players.slice(0, MAXP), bots = Math.max(0, Math.min(set.bots, MAXP - humans.length));
     if (humans.length + bots < 2) { say('A match needs two fighters. Wait for a friend to join, or add a bot.'); return; }
-    say(''); room.players[0].name = myName(); looks[0] = myLook();
+    say(''); room.players[0].name = myName();
     order = humans.map(p => p.n); for (let i = 0; i < bots; i++) order.push(-1);
     const lk = order.map(n => n >= 0 ? looks[n] || null : null); let b = 0;
     const players = order.map((n, k) => ({ name: n >= 0 ? room.players.find(p => p.n === n).name : 'Bot ' + (++b), color: (lk[k] && lk[k].color) || Game.COLORS[k % Game.COLORS.length] }));
@@ -4994,7 +5044,7 @@ const Net = (() => {
     lobby();
   }
   function hostTick(S, inputs) {
-    if (role !== 'host' || !inMatch || ++tickN % 3) return;
+    if (role !== 'host' || !inMatch || ++tickN % 2) return;
     send('*' + JSON.stringify({ t: 's', S, a: lastSeq, i: inputs.map(pack) }, short));
   }
   const input = (n, f) => lastIn[n] || { mx: 0, my: 0, aim: f ? f.aim : 0 };
@@ -5005,7 +5055,7 @@ const Net = (() => {
     else if (m.t === 's') { if (inMatch) snap = m; }
     else if (m.t === 'start') {
       me = m.order.indexOf(myN); if (me < 0) return;
-      pend = []; seq = 0; latch = null; snap = null; known = []; others = m.S.fighters.map(() => ({ mx: 0, my: 0, aim: 0 })); inMatch = true;
+      pend = []; seq = 0; latch = null; snap = null; known = []; offs = []; others = m.S.fighters.map(() => ({ mx: 0, my: 0, aim: 0 })); inMatch = true;
       Game.startNet({ def: m.def, devices: m.order.map((n, k) => k === me ? dev : 'net'), looks: m.looks, S: m.S });
     }
     else if (m.t === 'room') { inMatch = false; if (Game.running) Game.leaveMatch(); show('online'); drawRoom(); }
@@ -5029,13 +5079,27 @@ const Net = (() => {
     if (seq % 2 === 0) { send(JSON.stringify({ t: 'i', q: seq, i: pack(latch) })); latch = null; }
     if (snap) {
       const m = snap, a = (m.a && m.a[myN]) || 0; snap = null;
+      const was = S.fighters.map(f => ({ x: f.x, y: f.y, dead: f.dead }));
+      one(S, pend[pend.length - 1].i);                         // where everyone would have been this tick without the news
+      const would = S.fighters.map(f => ({ x: f.x, y: f.y, dead: f.dead }));
       for (const k in m.S) S[k] = m.S[k];
       others = m.i.map(unpack); pend = pend.filter(p => p.q > a);
       for (const p of pend) one(S, p.i);
+      S.fighters.forEach((f, k) => {                          // the difference is not shown at once: it is carried as an offset that fades
+        const w = would[k], o = offs[k] || (offs[k] = { x: 0, y: 0 });
+        if (!w || w.dead || f.dead || was[k].dead) { o.x = o.y = 0; return; }
+        o.x += w.x - f.x; o.y += w.y - f.y; if (Math.hypot(o.x, o.y) > 240) o.x = o.y = 0;
+      });
     } else one(S, pend[pend.length - 1].i);
+    for (const o of offs) if (o) { o.x *= 0.87; o.y *= 0.87; if (Math.abs(o.x) < 0.05) o.x = 0; if (Math.abs(o.y) < 0.05) o.y = 0; }
     keepEffects(S);
   }
 
+  function shift(S) {                                       // draws the fighters with their fading offsets; returns the way back
+    const keep = S.fighters.map(f => [f.x, f.y]);
+    S.fighters.forEach((f, k) => { const o = offs[k]; if (o) { f.x += o.x; f.y += o.y; } });
+    return () => S.fighters.forEach((f, k) => { f.x = keep[k][0]; f.y = keep[k][1]; });
+  }
   // ---- back from a match
   function afterMatch(wasOver) {
     if (role === 'host') { inMatch = false; send('*' + JSON.stringify({ t: 'room' })); show('online'); lobby(); }
@@ -5075,7 +5139,7 @@ const Net = (() => {
   const inv = /^\/([A-Za-z]{5})$/.exec(location.pathname);
   if (inv) open(inv[1].toUpperCase());
 
-  return { get on() { return !!ws; }, get guest() { return role === 'guest' && inMatch; }, input, hostTick, guestTick, afterMatch, again: start, open, back };
+  return { get on() { return !!ws; }, get guest() { return role === 'guest' && inMatch; }, input, hostTick, guestTick, afterMatch, again: start, open, back, shift, changed() { if (role === 'host') lobby(); } };
 })();
 </script>
 </body>
