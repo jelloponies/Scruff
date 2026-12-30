@@ -229,7 +229,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 #menu .lobby-actions{grid-template-columns:minmax(0,1.2fr) minmax(0,.62fr) minmax(0,1.85fr)!important}
 @media(max-width:640px){.on-me,.on-two{grid-template-columns:1fr}}
 #onRoom .on-set>.cell:first-child{grid-column:1/-1!important}
-#onPlayers select.on-pick{width:100%;min-width:0;height:26px;min-height:26px;font-size:10px;padding:0 2px 0 5px;margin-top:4px;letter-spacing:0}
+#onPlayers select.on-pick{width:100%;min-width:0;height:26px;min-height:26px;font-size:10px;padding:0 3px;margin-top:4px;letter-spacing:0;appearance:none;-webkit-appearance:none;background-image:none;text-align:center;text-align-last:center;cursor:pointer}
 </style>
 </head>
 <body>
@@ -246,6 +246,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
       <button id="homeCreator"><strong>Character creator</strong><small>Make a fighter</small></button>
       <button id="homeEditor"><strong>Level editor</strong><small>Build an arena</small></button>
       <button id="homeOptions"><strong>Options</strong><small>Gameplay &middot; audio &middot; controls</small></button>
+      <button id="homeFs"><strong>Fullscreen</strong><small>Hide the browser around the game</small></button>
     </nav>
     <div class="home-hint">Controller: stick / d-pad &middot; A select &middot; B back</div>
   </div>
@@ -358,6 +359,8 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
     <div class="row"><label>Blood</label><select id="oBlood"><option value="0">Off</option><option value="1">Some</option><option value="2">Lots</option></select></div>
     <div class="row"><label>Camera in online matches</label><select id="oCamera"><option value="follow">Follows my fighter</option><option value="all">Shows everyone</option></select></div>
     <div class="row"><label>Aim marker</label><select id="oMarker"><option value="pad">Gamepad players only</option><option value="all">Everyone</option><option value="off">Off</option></select></div>
+    <div class="row"><label>Mouse in matches</label><select id="oCapture"><option value="on">Held by the game</option><option value="off">Free</option></select></div>
+    <div class="row"><label>Fullscreen</label><button id="oFs" class="sm" type="button">Turn on</button></div>
     </div><div class="option-content hidden" id="audioOptions" role="tabpanel" aria-labelledby="optAudio">
     <div class="row"><label>Sound</label><select id="oSound"><option value="on">On</option><option value="off">Off</option></select></div>
     <div class="row"><label>Sound volume</label><input type="range" id="oVolume" min="0" max="100" step="5"></div>
@@ -376,7 +379,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 <div id="pause" class="overlay hidden">
   <div class="panel" style="width:min(300px,92vw)">
     <h1>PAUSED</h1>
-    <div class="buttons"><button id="resumeBtn" data-first>Resume</button><button id="pauseOptBtn">Options</button><button id="quitBtn">Menu</button></div>
+    <div class="buttons"><button id="resumeBtn" data-first>Resume</button><button id="pauseOptBtn">Options</button><button id="pauseFsBtn">Fullscreen</button><button id="quitBtn">Menu</button></div>
   </div>
 </div>
 
@@ -533,18 +536,26 @@ const Sim = (() => {
     return S;
   }
 
+  // A start point is busy for SPAWN_CD seconds after someone appeared on it, and while another fallen fighter is about to appear on it.
+  // Among the free ones, the point furthest from every living fighter and every reserved point wins. Busy points are used only when none is free.
+  const SPAWN_CD = 2;
   function pickSpawn(S, f) {
-    let best = LEVEL.spawns[0], bestD = -1;
-    for (const sp of LEVEL.spawns) {
-      let near = 1e9;
-      for (const o of S.fighters) if (o !== f && !o.dead) near = Math.min(near, Math.hypot(o.x - sp.x, o.y - sp.y));
-      near += rnd(S) * 120;
+    const cd = S.spawnCd || (S.spawnCd = []); let best = LEVEL.spawns[0], bestD = -Infinity;
+    LEVEL.spawns.forEach((sp, i) => {
+      let near = 1e9, busy = cd[i] != null && S.tick - cd[i] < SPAWN_CD * 60;
+      for (const o of S.fighters) {
+        if (o === f) continue;
+        const q = !o.dead ? o : o.spawnAt; if (!q) continue;
+        const d = Math.hypot(q.x - sp.x, q.y - sp.y); near = Math.min(near, d); if (o.dead && d < 1) busy = true;
+      }
+      near += rnd(S) * 120; if (busy) near -= 1e12;
       if (near > bestD) { bestD = near; best = sp; }
-    }
+    });
     return best;
   }
   function spawnFighter(S, f) {
     const best = f.spawnAt || pickSpawn(S, f); f.spawnAt = null;
+    const si = LEVEL.spawns.findIndex(sp => sp.x === best.x && sp.y === best.y); if (si >= 0) (S.spawnCd || (S.spawnCd = []))[si] = S.tick;
     Object.assign(f, {
       x: best.x, y: best.y, vx: 0, vy: 0, hp: 100, dead: false, protect: PROTECT, stun: 0, roll: 0, rollCd: 0,
       weapon: 'sword', dur: WEAPONS.sword.dur, ammo: 0, count: 0, shield: SHIELD_HP, blocking: false,
@@ -1337,7 +1348,9 @@ const Input = (() => {
   addEventListener('keydown', e => { keys[e.code] = true; if (['Space', 'Tab'].includes(e.code) && !document.querySelector('.overlay:not(.hidden)') && !(e.target && e.target.type === 'text')) e.preventDefault(); });
   addEventListener('keyup', e => { keys[e.code] = false; });
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('mousemove', e => {                    // held by the game (pointer lock): the pointer is moved by hand and drawn by the game
+    if (document.pointerLockElement) { mouse.x = Math.max(0, Math.min(innerWidth, mouse.x + e.movementX)); mouse.y = Math.max(0, Math.min(innerHeight, mouse.y + e.movementY)); }
+    else { mouse.x = e.clientX; mouse.y = e.clientY; } });
   addEventListener('mousedown', e => { if (e.target.id !== 'cv') return; keys['Mouse' + e.button] = true; if (e.button === 1) e.preventDefault(); });   // no scroll cursor on a scroll click
   addEventListener('mouseup', e => { keys['Mouse' + e.button] = false; });
   addEventListener('contextmenu', e => e.preventDefault());
@@ -1381,7 +1394,7 @@ const Input = (() => {
     if (device === 'bot') return Bot.think(S, f, opts.botLevel);
     return { mx: 0, my: 0, aim: f.aim };
   }
-  return { read, pads, keys, script, opts, binds, DEFAULTS, bindName, saveBinds };
+  return { read, pads, keys, mouse, script, opts, binds, DEFAULTS, bindName, saveBinds };
 })();
 
 /* =====================================================================
@@ -4890,7 +4903,7 @@ const Game = (() => {
   addEventListener('gamepadconnected',fillDevices);addEventListener('gamepaddisconnected',fillDevices);
 
   // options: kept in the browser between visits
-  const OPT = { oDamage: '100', oHead: '150', oRespawn: '1.5', oWeapons: '7', oBlood: '2', oMarker: 'pad', oSound: 'on', oVolume: '70', oSoundSet: 'A', oMusic: '50', oCamera: 'follow' };
+  const OPT = { oDamage: '100', oHead: '150', oRespawn: '1.5', oWeapons: '7', oBlood: '2', oMarker: 'pad', oSound: 'on', oVolume: '70', oSoundSet: 'A', oMusic: '50', oCamera: 'follow', oCapture: 'on' };
   try { Object.assign(OPT, JSON.parse(localStorage.getItem('arenaPrototypeOptions') || '{}'));
     { const ov = localStorage.getItem('arenaPrototypeOptionsV'), half = { 25: '25', 50: '25', 75: '50', 100: '50', 150: '75', 200: '100', 300: '150' };   // once: 100% now means the strength that used to be called 200%
       if (ov === '2') OPT.oDamage = half[OPT.oDamage] || '100'; else if (ov !== '3' && OPT.oDamage !== '100') OPT.oDamage = half[OPT.oDamage] || '100'; }
@@ -5102,6 +5115,7 @@ const Game = (() => {
     drawn = now; tick(now);
     const unshift = Net.guest ? Net.shift(S) : null;         // online guests: corrections from the host glide in instead of jumping
     View.render(S, devices); if (unshift) unshift();
+    if (locked()) { if (wantLock()) drawPointer(); else dropMouse(); }
   }
 
   const optGroups=[['optGameplay','gameplayOptions'],['optAudio','audioOptions'],['optControls','controlsOptions']];
@@ -5125,8 +5139,52 @@ const Game = (() => {
   $('bindReset').onclick = () => { for (const d of ['kbm', 'pad']) Object.assign(Input.binds[d], Input.DEFAULTS[d]); Input.saveBinds(); drawBinds(); };
   drawBinds();
   $('startBtn').onclick = startMenu; $('againBtn').onclick = () => Net.on ? Net.again() : start(); $('endMenuBtn').onclick = toMenu;
-  $('resumeBtn').onclick = () => setPause(false); $('quitBtn').onclick = toMenu;
-  addEventListener('keydown', e => { if (e.code === 'Escape') setPause(!paused); });
+  $('resumeBtn').onclick = () => { setPause(false); grabMouse(); }; $('quitBtn').onclick = toMenu;
+  addEventListener('keydown', e => { if (e.code === 'Escape' && performance.now() - escPause > 400) setPause($('pause').classList.contains('hidden')); });
+  // ---- holding on to the mouse and keyboard during a match
+  const gcv = $('cv'); let selfExit = false, escPause = 0, lockAt = 0, lockBroken = false, wasLocked = false;
+  const inPlay = () => running && !paused && !!S && !S.over && !document.querySelector('.overlay:not(.hidden)');
+  const locked = () => document.pointerLockElement === gcv;
+  const wantLock = () => OPT.oCapture === 'on' && !lockBroken && inPlay() && devices.includes('kbm');
+  function grabMouse() { if (!wantLock() || locked() || !gcv.requestPointerLock) return; try { const p = gcv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }   // only works from a click or key press; a refusal is tried again on the next one
+  function dropMouse() { if (locked()) { selfExit = true; document.exitPointerLock(); } }
+  function drawPointer() {
+    const c = gcv.getContext('2d'), d = View.cam.dpr || 1, x = Input.mouse.x * d, y = Input.mouse.y * d;
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+    c.strokeStyle = 'rgba(0,0,0,.6)'; c.lineWidth = 3.4 * d; c.beginPath(); c.arc(x, y, 5.5 * d, 0, 6.2832); c.stroke();
+    c.strokeStyle = '#fff'; c.lineWidth = 1.6 * d; c.beginPath(); c.arc(x, y, 5.5 * d, 0, 6.2832); c.stroke();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 1.4 * d, 0, 6.2832); c.fill(); c.restore();
+  }
+  addEventListener('mousedown', grabMouse, true); addEventListener('click', grabMouse);
+  addEventListener('keydown', e => { if (e.code !== 'Escape') grabMouse(); }, true);
+  document.addEventListener('pointerlockchange', () => {     // the browser let go by itself (Escape, Alt+Tab): the match menu opens, so nothing happens to an unwatched fighter
+    if (locked()) { lockAt = performance.now(); wasLocked = true; return; }
+    if (!wasLocked) { selfExit = false; return; } wasLocked = false;   // some browsers report a change for a request they refused
+    if (selfExit) { selfExit = false; return; }
+    if (performance.now() - lockAt < 500) { lockBroken = true; return; }   // taken away at once: this browser will not hold the mouse, so play on with the normal pointer
+    if (inPlay()) { setPause(true); escPause = performance.now(); }
+  });
+  // fullscreen; where the browser can (Chrome, Edge) Escape, the Windows key and Ctrl+W / T / N / Q then go to the game too
+  const fsOn = () => !!document.fullscreenElement;
+  function toggleFs() {
+    if (fsOn()) { document.exitFullscreen(); return; }
+    const el = document.documentElement; if (!el.requestFullscreen) return;
+    el.requestFullscreen().then(() => { if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape', 'KeyW', 'KeyT', 'KeyN', 'KeyQ', 'F11', 'MetaLeft', 'MetaRight']).catch(() => {}); }).catch(() => {});
+  }
+  function fsLabels() { const on = fsOn(); $('pauseFsBtn').textContent = on ? 'Leave fullscreen' : 'Fullscreen'; $('oFs').textContent = on ? 'Turn off' : 'Turn on'; $('homeFs').querySelector('strong').textContent = on ? 'Leave fullscreen' : 'Fullscreen'; }
+  document.addEventListener('fullscreenchange', () => { if (!fsOn() && navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); fsLabels(); });
+  for (const id of ['pauseFsBtn', 'oFs', 'homeFs']) $(id).onclick = toggleFs;
+  // keys and buttons the browser would act on in the middle of a fight
+  const typing = e => e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  addEventListener('keydown', e => {
+    if (e.code === 'F11') { e.preventDefault(); if (!e.repeat) toggleFs(); return; }
+    if (inPlay() && e.code !== 'F12' && !typing(e)) e.preventDefault();
+  }, true);
+  addEventListener('keyup', e => { if (inPlay() && /^Alt/.test(e.code)) e.preventDefault(); }, true);
+  for (const t of ['mousedown', 'mouseup', 'auxclick']) addEventListener(t, e => { if (e.button === 3 || e.button === 4) e.preventDefault(); }, true);   // the mouse's back and forward buttons
+  addEventListener('wheel', e => { if (inPlay()) e.preventDefault(); }, { passive: false, capture: true });
+  for (const t of ['dragstart', 'selectstart']) addEventListener(t, e => { if (inPlay()) e.preventDefault(); });
+  addEventListener('beforeunload', e => { if ((running && S && !S.over) || Net.on) { e.preventDefault(); e.returnValue = ''; } });   // closing or leaving the page in a match or a room asks first
   fillDevices();
   requestAnimationFrame(frame);
 
@@ -5853,6 +5911,10 @@ const Net = (() => {
         for (const o of $('onLook').options) pick.appendChild(new Option(o.textContent, o.value)); pick.value = $('onLook').value;
         pick.onchange = () => { $('onLook').value = pick.value; const s = ws; myLook().catch(() => null).then(l => { if (ws !== s) return; looks[myN] = l; send(role === 'host' ? '*' + JSON.stringify({ t: 'look', n: 0, look: l }) : JSON.stringify({ t: 'look', look: l })); drawRoom(); }); };
         li.appendChild(pick);
+        const ctl = document.createElement('select'); ctl.className = 'on-pick'; ctl.setAttribute('aria-label', 'Your controls');
+        ctl.appendChild(new Option('Keyboard', 'kbm')); ctl.appendChild(new Option('Controller', 'padany')); ctl.value = dev === 'kbm' ? 'kbm' : 'padany';
+        ctl.onchange = () => { dev = ctl.value; devPicked = true; $('onDev').value = dev; };
+        li.appendChild(ctl);
       }
       if (host && p.n !== 0) { const b = document.createElement('button'); b.className = 'sm'; b.textContent = 'Remove'; b.onclick = () => send('!' + p.n); li.appendChild(b); }
       list.appendChild(li);
