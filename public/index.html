@@ -229,6 +229,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 #menu .lobby-actions{grid-template-columns:minmax(0,1.2fr) minmax(0,.62fr) minmax(0,1.85fr)!important}
 @media(max-width:640px){.on-me,.on-two{grid-template-columns:1fr}}
 #onRoom .on-set>.cell:first-child{grid-column:1/-1!important}
+#onPlayers select.on-pick{width:100%;min-width:0;height:26px;min-height:26px;font-size:10px;padding:0 2px 0 5px;margin-top:4px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -1344,6 +1345,7 @@ const Input = (() => {
   function pads() { return navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(p => p && p.connected) : []; }
   const btn = (p, i) => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > 0.4));
 
+  let anyPad = -1;
   function read(device, f, cam, slot, S) {
     if (script[slot]) return script[slot];
     if (device === 'kbm') {
@@ -1356,7 +1358,14 @@ const Input = (() => {
       };
     }
     if (device.startsWith('pad')) {
-      const idx = +device.slice(3), p = pads().find(p => p.index === idx);
+      let idx = +device.slice(3);
+      if (device === 'padany') {   // online: whichever controller on this computer was touched last
+        const all = pads();
+        for (const q of all) if (q.buttons.some(x => x.pressed) || q.axes.some(a => Math.abs(a) > 0.5)) anyPad = q.index;
+        if (!all.some(q => q.index === anyPad)) anyPad = all.length ? all[0].index : -1;
+        idx = anyPad;
+      }
+      const p = pads().find(p => p.index === idx);
       if (!p) return { mx: 0, my: 0, aim: padAim[idx] || 0 };
       if (!Number.isFinite(padAim[idx])) padAim[idx] = 0;
       const dz = v => Math.abs(v) < 0.25 ? 0 : v, b = a => btn(p, +binds.pad[a].slice(1));
@@ -1505,7 +1514,13 @@ const View = (() => {
     goat:{thigh:22,shin:23,hipH:42,spine:22,neck:6,headFwd:3,stance:12,hockB:5,hockH:13,armRestX:.52,armRestY:.39},
     dragon:{thigh:22,shin:21,hipH:39,spine:25,neck:7.5,upper:19,fore:18,headFwd:3.8,stance:12,hockB:5.5,hockH:12,armRestX:.47,armRestY:.39}
   };
-  function effectiveRig(L){const R=Object.assign({},RIG,BALANCED_RIGS[L?.legs==='digi'?'digi':'planti'],L&&L.rig||{});if(L&&L.rig&&!Number.isFinite(L.rig.digiShin))delete R.digiShin;return R;}
+  // How far a body may be bent out of shape. Arms are the same length on every fighter: a weapon's reach never depends on the body.
+  const RIG_LIM={thigh:[14,30],shin:[14,30],hipH:[28,52],stance:[0,18],spine:[13,30],lean:[-.3,.4],neck:[3,10],neckA:[-.6,.6],headUp:[5,13],headFwd:[-4,8],hockB:[0,11],hockH:[7,20],digiShin:[6,18]},BUILD_LIM=[.6,1.5],HEAD_LIM=[.7,1.4];
+  function effectiveRig(L){const base=BALANCED_RIGS[L?.legs==='digi'?'digi':'planti'],R=Object.assign({},RIG,base,L&&L.rig||{});if(L&&L.rig&&!Number.isFinite(L.rig.digiShin))delete R.digiShin;
+    R.upper=base.upper;R.fore=base.fore;
+    for(const k in RIG_LIM)if(Number.isFinite(R[k]))R[k]=cl(R[k],RIG_LIM[k][0],RIG_LIM[k][1]);
+    const legMax=R.hipH*1.2,leg=R.thigh+R.shin;if(leg>legMax){R.thigh*=legMax/leg;R.shin*=legMax/leg;}   // legs much longer than the hip is high fold into a spider squat
+    return R;}
   // The raised hock is a real rig joint, shared by the animation and editor.
   function digiShinOf(R){
     if(Number.isFinite(R.digiShin)&&R.digiShin>1)return R.digiShin;
@@ -1564,12 +1579,12 @@ const View = (() => {
   const STD_H = HIP_H + SPINE + 6 + 9 + 9.2, FITK = ['thigh', 'shin', 'upper', 'fore', 'spine', 'neck', 'headUp', 'headFwd', 'hipH', 'stance', 'hockB', 'hockH','digiShin','shMainX','shMainY','shOffX','shOffY'], fitMemo = new WeakMap();
   function fit(L) {
     if(!L)return L;const R=effectiveRig(L);
-    if(L.noFit){const look=Object.create(L);look.rig=R;return look;}
-    const hs=L.headSize||HEAD0,key=JSON.stringify(R)+hs+(L.build||1),m=fitMemo.get(L);
+    if(L.noFit){const look=Object.create(L);look.rig=R;look.headSize=cl(L.headSize||HEAD0,HEAD_LIM[0],HEAD_LIM[1]);look.build=cl(L.build||1,BUILD_LIM[0],BUILD_LIM[1]);return look;}
+    const hs=cl(L.headSize||HEAD0,HEAD_LIM[0],HEAD_LIM[1]),bd=cl(L.build||1,BUILD_LIM[0],BUILD_LIM[1]),key=JSON.stringify(R)+hs+bd,m=fitMemo.get(L);
     if (m && m.key === key) return m.look;
     const H = Math.max(30, R.hipH + Math.cos(R.lean) * R.spine + Math.cos(R.lean + R.neckA) * R.neck + R.headUp + 9.2 * hs), k = STD_H / H;
     for (const n of FITK) if(Number.isFinite(R[n])) R[n] *= k;
-    const look = Object.create(L); look.rig = R; look.headSize = hs * k; look.build = (L.build || 1) * k; look.fitK = k;
+    const look = Object.create(L); look.rig = R; look.headSize = hs * k; look.build = bd * k; look.fitK = k;
     fitMemo.set(L, { key, look }); return look;
   }
 
@@ -5289,7 +5304,7 @@ const Studio = (() => {
     } else if (tab === 'head') {
       if(cur.parts?.head?.src)B.appendChild(el('div','sub','Your imported head picture takes priority. Remove it in Pictures to show stock heads.'));
       tileRow('Head', HEADS, 'head', HZ);
-      B.appendChild(field('Head size', slider(0.7, 1.6, 0.05, cur.headSize || 0.8, v => set('headSize', v, true))));
+      B.appendChild(field('Head size', slider(0.7, 1.4, 0.05, Math.min(1.4, cur.headSize || 0.8), v => set('headSize', v, true))));
     } else if (tab === 'hat') {
       const row=el('div');row.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 14px';
       const positionPanel=(title,key,type,names,withSize)=>{
@@ -5311,9 +5326,8 @@ const Studio = (() => {
       poseCv.onmousedown = e => { const q = poseAt(e), J = poseDots(rigOf()); let best = null, bd = 20; for (const k in J) { const d = Math.hypot(PX + J[k][0] * PSC - q.px, PY + J[k][1] * PSC - q.py); if (d < bd) { bd = d; best = k; } } poseDrag = best; e.preventDefault(); };
       side.appendChild(el('div','sub','Drag the visible joints. All animations follow this same skeleton.'));side.appendChild(el('div','sect','Build shape'));side.appendChild(chips(ART_BUILDS,cur.bodyStyle||'auto',v=>set('bodyStyle',v)));
       const sl = (label, node) => { const r = el('div', 'frow'); const l = el('label', '', label); r.appendChild(l); r.appendChild(node); side.appendChild(r); };
-      sl('Bulk',slider(.45,1.8,.05,cur.build||1,v=>set('build',v,true)));
-      sl('Arm length', slider(.45,1.7,.05,rigOf().upper/17,v=>{const R=rigOf(),ratio=(17*v)/R.upper;R.upper*=ratio;R.fore*=ratio;cur.rig=R;saveChars();}));
-      sl('Head size', slider(0.7, 1.6, 0.05, cur.headSize || 0.8, v => set('headSize', v, true)));
+      sl('Bulk',slider(.6,1.5,.05,Math.max(.6,Math.min(1.5,cur.build||1)),v=>set('build',v,true)));
+      sl('Head size', slider(0.7, 1.4, 0.05, Math.min(1.4, cur.headSize || 0.8), v => set('headSize', v, true)));
       const rs=el('button','chip','Reset active body');rs.onclick=()=>{delete cur.rig;if(cur.rigProfiles)delete cur.rigProfiles.balanced;delete cur.bodyStyle;cur.build=1;cur.headSize=1; saveChars(); drawCreator(); }; side.appendChild(rs);
       side.appendChild(el('div', 'sub', 'In the game every character is scaled to the same height, head included, so only the shape counts. The picture on the left shows the result.'));
       w.appendChild(poseCv); w.appendChild(side); B.appendChild(w);
@@ -5766,14 +5780,12 @@ const Net = (() => {
   let mine = Promise.resolve(null);
 
   // ---- the door: name, character, controls, then make a room or join one
-  // Controllers 1 to 4 are always offered: a browser only reports a controller once a button on it was pressed.
+  // Online, each player only chooses between keyboard and controller on their own computer; which controller it is never matters.
   let devPicked = false;
   function fillDev() {
-    const d = $('onDev'), was = d.value, pads = Input.pads();
-    const idx = [...new Set([0, 1, 2, 3, ...pads.map(p => p.index)])].sort((x, y) => x - y);
-    d.innerHTML = ''; d.appendChild(new Option('Keyboard + mouse', 'kbm'));
-    for (const n of idx) d.appendChild(new Option('Controller ' + (n + 1), 'pad' + n));
-    d.value = devPicked && was ? was : pads.length ? 'pad' + pads[0].index : was || 'kbm';
+    const d = $('onDev'), was = d.value, has = Input.pads().length > 0;
+    d.innerHTML = ''; d.appendChild(new Option('Keyboard + mouse', 'kbm')); d.appendChild(new Option('Controller', 'padany'));
+    d.value = devPicked && was ? was : has ? 'padany' : 'kbm';
     d.onchange = () => { devPicked = true; };
   }
   addEventListener('gamepadconnected', fillDev); addEventListener('gamepaddisconnected', fillDev);
@@ -5836,6 +5848,12 @@ const Net = (() => {
       cv.width = 150; cv.height = 180; cv.dataset.n = p.n; cv.dataset.k = k; li.style.borderTopColor = (looks[p.n] && looks[p.n].color) || Game.COLORS[k % Game.COLORS.length];
       nm.textContent = p.name; const tag = document.createElement('small'); tag.textContent = [p.n === 0 ? 'host' : '', p.n === myN ? 'you' : ''].filter(Boolean).join(' · ') || ' ';
       li.appendChild(cv); li.appendChild(nm); li.appendChild(tag);
+      if (p.n === myN) {                                     // my own card: change fighter without leaving the room
+        const pick = document.createElement('select'); pick.className = 'on-pick'; pick.setAttribute('aria-label', 'Your fighter');
+        for (const o of $('onLook').options) pick.appendChild(new Option(o.textContent, o.value)); pick.value = $('onLook').value;
+        pick.onchange = () => { $('onLook').value = pick.value; const s = ws; myLook().catch(() => null).then(l => { if (ws !== s) return; looks[myN] = l; send(role === 'host' ? '*' + JSON.stringify({ t: 'look', n: 0, look: l }) : JSON.stringify({ t: 'look', look: l })); drawRoom(); }); };
+        li.appendChild(pick);
+      }
       if (host && p.n !== 0) { const b = document.createElement('button'); b.className = 'sm'; b.textContent = 'Remove'; b.onclick = () => send('!' + p.n); li.appendChild(b); }
       list.appendChild(li);
     });
@@ -5884,6 +5902,7 @@ const Net = (() => {
       send('*' + JSON.stringify({ t: 'look', n, look: looks[n] }));                                  // everyone sees the newcomer, and the newcomer sees everyone
       for (const k in looks) if (+k !== n && looks[k]) send(n + '|' + JSON.stringify({ t: 'look', n: +k, look: looks[k] }));
       lobby(); }
+    else if (m.t === 'look') { looks[n] = m.look && typeof m.look === 'object' ? m.look : null; send('*' + JSON.stringify({ t: 'look', n, look: looks[n] })); drawRoom(); }   // a player changed fighter in the room
   }
   function start() {
     if (role !== 'host') return;
@@ -5899,7 +5918,14 @@ const Net = (() => {
     send('*' + JSON.stringify({ t: 'start', def, looks: lk, order, S }, short));
     lobby();
   }
+  // During a match the controls follow what the player touches: a controller button switches to the controller, a key or mouse button to the keyboard.
+  function autoDev(k) {
+    const padOn = Input.pads().some(q => q.buttons.some(x => x.pressed)); let keyOn = false; for (const c in Input.keys) if (Input.keys[c]) { keyOn = true; break; }
+    const nd = dev === 'kbm' ? (padOn && !keyOn ? 'padany' : dev) : (keyOn && !padOn ? 'kbm' : dev);
+    if (nd !== dev) { dev = nd; $('onDev').value = nd; if (k >= 0 && Game.devices) Game.devices[k] = nd; }
+  }
   function hostTick(S, inputs) {
+    if (role === 'host' && inMatch) autoDev(order.indexOf(0));
     if (role !== 'host' || !inMatch || ++tickN % 2) return;
     send('*' + JSON.stringify({ t: 's', S, a: lastSeq, i: inputs.map(pack) }, short));
   }
@@ -5928,6 +5954,7 @@ const Net = (() => {
     known = known.filter(k => k.used); for (const k of known) k.used = false; S.fx = out;
   }
   function guestTick(S) {
+    autoDev(me);
     const f = S.fighters[me], inp = Input.read(dev, f, View.cam, me, S);
     seq++; pend.push({ q: seq, i: inp }); if (pend.length > 120) pend.shift();
     const out = Object.assign({}, inp);
