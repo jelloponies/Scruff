@@ -5766,13 +5766,22 @@ const Net = (() => {
   let mine = Promise.resolve(null);
 
   // ---- the door: name, character, controls, then make a room or join one
+  // Controllers 1 to 4 are always offered: a browser only reports a controller once a button on it was pressed.
+  let devPicked = false;
+  function fillDev() {
+    const d = $('onDev'), was = d.value, pads = Input.pads();
+    const idx = [...new Set([0, 1, 2, 3, ...pads.map(p => p.index)])].sort((x, y) => x - y);
+    d.innerHTML = ''; d.appendChild(new Option('Keyboard + mouse', 'kbm'));
+    for (const n of idx) d.appendChild(new Option('Controller ' + (n + 1), 'pad' + n));
+    d.value = devPicked && was ? was : pads.length ? 'pad' + pads[0].index : was || 'kbm';
+    d.onchange = () => { devPicked = true; };
+  }
+  addEventListener('gamepadconnected', fillDev); addEventListener('gamepaddisconnected', fillDev);
   function open(invite) {
     const lk = $('onLook'), cur = lk.value; lk.innerHTML = '';
     for (const o of $('look0').options) lk.appendChild(new Option(o.textContent, o.value));
     lk.value = Array.from(lk.options).some(o => o.value === cur) ? cur : '';
-    const d = $('onDev'), was = d.value; d.innerHTML = ''; d.appendChild(new Option('Keyboard + mouse', 'kbm'));
-    const pads = Input.pads(); for (const p of pads) d.appendChild(new Option('Gamepad ' + (p.index + 1), 'pad' + p.index));
-    d.value = Array.from(d.options).some(o => o.value === was) && was ? was : pads.length ? 'pad' + pads[0].index : 'kbm';
+    fillDev();
     if (!$('onName').value) { try { $('onName').value = localStorage.getItem('scruffName') || ''; } catch (e) {} }
     if (invite) { $('onCode').value = invite; say('You are invited to room ' + invite + '. Pick a name and press Join.'); }
     show('online'); if (!ws) door();
