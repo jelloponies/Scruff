@@ -1505,7 +1505,7 @@ const View = (() => {
     goat:{thigh:22,shin:23,hipH:42,spine:22,neck:6,headFwd:3,stance:12,hockB:5,hockH:13,armRestX:.52,armRestY:.39},
     dragon:{thigh:22,shin:21,hipH:39,spine:25,neck:7.5,upper:19,fore:18,headFwd:3.8,stance:12,hockB:5.5,hockH:12,armRestX:.47,armRestY:.39}
   };
-  function effectiveRig(L){const R=Object.assign({},RIG,L?.bodyRig==='stag'?SPECIES_RIG.deer:BALANCED_RIGS[L?.legs==='digi'?'digi':'planti'],L&&L.rig||{});if(L&&L.rig&&!Number.isFinite(L.rig.digiShin))delete R.digiShin;return R;}
+  function effectiveRig(L){const R=Object.assign({},RIG,BALANCED_RIGS[L?.legs==='digi'?'digi':'planti'],L&&L.rig||{});if(L&&L.rig&&!Number.isFinite(L.rig.digiShin))delete R.digiShin;return R;}
   // The raised hock is a real rig joint, shared by the animation and editor.
   function digiShinOf(R){
     if(Number.isFinite(R.digiShin)&&R.digiShin>1)return R.digiShin;
@@ -1846,7 +1846,7 @@ const View = (() => {
     c = 'rgb(' + v.map((x, i) => Math.round(dark ? Math.min(255, x + 58 + i * 8) : x * 0.55)).join(',') + ')'; seams.set(ink, c); return c;
   }
   let K = DEFLOOK, BW = 1, FS = 1, SEAM = '#444c60';                          // look, limb thickness and facing of the fighter being drawn
-  function useLook(f) { K = fit(looks[f.id] || DEFLOOK); K.headStyle='silhouette';K.bodyRig=K.bodyRig==='stag'?'stag':'balanced'; BW = K.build || 1; FS = f.facing; SEAM = seamOf(K.ink || INK); ctx.fillStyle = ctx.strokeStyle = K.ink || INK; }
+  function useLook(f) { K = fit(looks[f.id] || DEFLOOK); K.headStyle='silhouette';K.bodyRig='balanced'; BW = K.build || 1; FS = f.facing; SEAM = seamOf(K.ink || INK); ctx.fillStyle = ctx.strokeStyle = K.ink || INK; }
   function pic(name, x0, y0, x1, y1) {                      // a picture in place of a piece: its top at (x0,y0), its bottom at (x1,y1)
     const d = K.parts && K.parts[name]; if (!d || !d.src) return false;
     let im = pics.get(d.src); if (!im) { im = new Image(); im.src = d.src; pics.set(d.src, im); }
@@ -2562,7 +2562,7 @@ const View = (() => {
   function silhouetteNeck(P,face,ink,placement){
     // Smooth visible neck joins the body's chest to the actual head socket.
     // The socket cap overlaps the trimmed alpha image, so no scarf is needed.
-    const start=(K.bodyRig==='balanced'?3.25:3.7)*BW,end=placement.radius,mid=lerp(start,end,.55);
+    const start=3.25*BW,end=placement.radius,mid=lerp(start,end,.55);
     balancedFrame(P.chest,placement.root,face,1,l=>{
       ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(-start,-1.7);
       ctx.bezierCurveTo(-start,l*.16,-mid,l*.52,-end,l*.92);
@@ -2581,17 +2581,7 @@ const View = (() => {
       ctx.save();ctx.translate(pl.h.x,pl.h.y);ctx.rotate(pl.rot);ctx.scale(face*pl.z,pl.z);ctx.drawImage(canvas,-meta.anchor[0],-meta.anchor[1]);ctx.restore();return;}}
     const prev=INK2;INK2=ink;skinHead(P,f,ink,color,face);INK2=prev;
   }
-  function drawBody(P,f,color){
-    if(looks[f.id]?.bodyRig!=='stag'){balancedBody(P,f,color);return;}
-    skinLook(f);const ink=K.ink||INK,face=FS<0?-1:1,A=DA_ANCH,actual=Math.atan2(P.hip.y-P.neck.y,(P.hip.x-P.neck.x)*face),ref=Math.atan2(A.hip[1]-A.neck[1],A.hip[0]-A.neck[0]),rot=Sim.angDiff(actual,ref)*face;
-    skinCape(P,face,rot,ink,color,f);skinTail(P,f,face,rot,ink,color);
-    skinArm(P,f,true);skinLeg(P,f,'B',P.legs[1],rot);skinLeg(P,f,'A',P.legs[0],rot);
-    skinNeck(P,ink);skinTorso(P,ink,color,rot,face,f);
-    balancedHead(P,f,ink,color,face);skinScarf(P,face,rot,color,f);skinCrest(P,face,rot,ink,color,f);skinHat(P,face,ink,color);
-    skinArm(P,f,false);
-    if(f.flash>0){ctx.fillStyle='#fff';taper(P.hip.x,P.hip.y,6.4*BW,P.chest.x,P.chest.y,8*BW);}
-    ctx.fillStyle=ctx.strokeStyle=ink;
-  }
+  function drawBody(P,f,color){balancedBody(P,f,color);}
   function skinSword(){ctx.fillStyle='#0a0b0d';ctx.fill(new Path2D('M -8 -1.6 Q -10.6 -1.6 -10.6 0 Q -10.5 1.65 -8 1.65 L 5 1.65 L 5 -1.6 Z M 5 -8.6 L 7.7 -8.6 L 7.7 8.6 L 5 8.6 Z M 7.6 -5.2 L 39 -5 L 52 0 L 39 5 L 7.6 5.2 Z'));ctx.fillStyle='#3b505d';ctx.fill(new Path2D('M 9.5 -.65 L 42 -.65 L 44 0 L 42 .65 L 9.5 .65 Z'));}
 
 
@@ -2675,8 +2665,8 @@ const View = (() => {
     drawBody(P,f,f.color);
     ctx.fillStyle = INK; ctx.strokeStyle = INK;                                     // weapon arm, nearest the viewer
     if(!f.previewNoWeapon&&P.bow){ctx.save(); ctx.translate(P.bow.x, P.bow.y); ctx.rotate(P.ang); drawWeaponShape('bow', P.draw, f.phase === 'draw' && f.ammo > 0); ctx.restore(); }
-    else if(!f.previewNoWeapon&&f.weapon!=='fists'&&(!f.onLadder||f.phase!=='idle'||f.blocking)) { ctx.save(); ctx.translate(P.main.hx, P.main.hy); ctx.rotate(P.ang); ctx.scale(1,f.facing); if(f.weapon==='sword'&&looks[f.id]?.bodyRig==='stag')skinSword();else drawWeaponShape(f.weapon);ctx.restore(); }
-    if(!P.bow&&f.weapon!=='fists'){if(looks[f.id]?.bodyRig==='stag')skinHand(P,false);else balancedHand(P,false);}
+    else if(!f.previewNoWeapon&&f.weapon!=='fists'&&(!f.onLadder||f.phase!=='idle'||f.blocking)) { ctx.save(); ctx.translate(P.main.hx, P.main.hy); ctx.rotate(P.ang); ctx.scale(1,f.facing); drawWeaponShape(f.weapon);ctx.restore(); }
+    if(!P.bow&&f.weapon!=='fists')balancedHand(P,false);
     if (P.shield && f.blocking) drawShieldEdge(P.shield.x, P.shield.y, f.aim, f.color, f.shield / Sim.SHIELD_HP);
     if (f.phase === 'charge' && !W.ranged && f.pt > (W.wind || 0.1) + Sim.CHARGE_MAX * 0.95) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(P.main.hx, P.main.hy, 4, 0, 7); ctx.fill(); }
     ctx.restore();
@@ -5226,7 +5216,7 @@ const Studio = (() => {
   const HATS = [['none', 'No hat'], ['straw', 'Straw hat'], ['helmet', 'Helmet'], ['viking', 'Horned helm'], ['wizard', 'Wizard hat'], ['tophat', 'Top hat'], ['crown', 'Crown'],['hood','Hood'],['beret','Beret'],['tricorn','Tricorn'],['ranger','Ranger hat'],['circlet','Circlet'],['kabuto','Kabuto']];
   const TAILS = [['none', 'No tail'], ['cat', 'Cat'], ['wolf', 'Wolf'], ['fox', 'Fox'], ['bunny', 'Bunny'], ['deer', 'Deer'], ['rat', 'Rat'], ['dragon', 'Dragon']];
   const LEGS = [['planti', 'Plantigrade'], ['digi', 'Digitigrade']], FEET = [['boot','Boot'],['foot','Bare foot'],['paw','Paw'],['hoof','Hoof'],['claw','Claws']];
-  const ART_BUILDS=[['auto','Base body'],['athletic','Athletic'],['agile','Agile'],['sturdy','Sturdy'],['heavy','Heavy'],['lanky','Lanky']];
+  const ART_BUILDS=[['auto','Neutral'],['athletic','Athletic'],['agile','Agile'],['sturdy','Sturdy'],['heavy','Heavy'],['lanky','Lanky']];
   const CRESTS=[['none','Nothing'],['band','Headband'],['crest','Crest'],['plume','Plume'],['topknot','Topknot']];
   const NECKWEAR=[['none','No scarf'],['scarf','Scarf']],WAISTS=[['none','No waist accessory'],['belt','Belt'],['sash','Sash']];
   const TUNICS = [['none', 'Nothing'], ['tunic', 'Tunic'], ['robe', 'Robe']], CAPES = [['none', 'No cape'], ['cape', 'Cape']];
@@ -5238,9 +5228,9 @@ const Studio = (() => {
   let cur = null, tab = 'basics', tiles = [], tileFrames = 0;   // tileFrames: how many more frames the choice pictures are redrawn; they stand still otherwise
   document.addEventListener('scruff-head-atlas-ready',()=>{tileFrames=8;});
   function fixChar(c) {                                     // characters saved by an earlier version
-    if(c.rigProfiles&&typeof c.rigProfiles!=='object')delete c.rigProfiles;if(c.bodyRig!=='stag'&&c.bodyRig!=='balanced'){if(c.rigProfiles?.balanced&&c.rig)c.rigProfiles.formerBalanced={...c.rigProfiles.balanced};if(c.rig)c.rigProfiles={...(c.rigProfiles||{}),classic:{...c.rig}};c.bodyRig='balanced';}c.headStyle='silhouette';
+    const previousBody=c.bodyRig;if(c.rigProfiles&&typeof c.rigProfiles!=='object')delete c.rigProfiles;if(previousBody!=='balanced'&&c.rig){const profiles={...(c.rigProfiles||{})};if(profiles.balanced)profiles.formerBalanced={...profiles.balanced};profiles[previousBody==='stag'?'stag':'classic']={...c.rig};c.rigProfiles=profiles;}c.bodyRig='balanced';c.headStyle='silhouette';
     if(c.neckwear===undefined)c.neckwear=c.crest==='scarf'?'scarf':'none';if(c.crest==='scarf')c.crest='none';
-    if(c.waist===undefined)c.waist=c.bodyRig==='stag'&&c.tunic&&c.tunic!=='none'?'sash':'belt';
+    if(c.waist===undefined)c.waist=previousBody==='stag'&&c.tunic&&c.tunic!=='none'?'sash':'belt';
     if (!c.hat) c.hat = ({ hat: 'straw', helmet: 'helmet', horns: 'viking' })[c.head] || 'none';
     for(const k of ['hatPositions','trimPositions']){const old=c[k];if(old&&typeof old==='object'&&!Array.isArray(old)){const allowed=k==='hatPositions'?HATS:CRESTS,out={};for(const [v] of allowed){if(v==='none'||!old[v]||typeof old[v]!=='object')continue;out[v]={x:Math.max(-14,Math.min(14,Number(old[v].x)||0)),y:Math.max(-14,Math.min(14,Number(old[v].y)||0))};}c[k]=out;}else delete c[k];}
     if (!HEADS.some(h => h[0] === c.head)) c.head = 'human';
@@ -5317,15 +5307,15 @@ const Studio = (() => {
     }
     else if (tab === 'tail') { tileRow('Tail', TAILS, 'tail', [86, 34, -12]);const tsLabel=el('span','sub',Math.round((cur.tailSize||1)*100)+'%'),ts=slider(.5,1.6,.05,cur.tailSize||1,v=>{set('tailSize',v,true);tsLabel.textContent=Math.round(v*100)+'%';});ts.setAttribute('aria-label','Tail size');ts.disabled=!cur.tail||cur.tail==='none';const tsBox=el('div');tsBox.style.cssText='display:flex;align-items:center;gap:12px';ts.style.flex='1';tsBox.append(ts,tsLabel);B.appendChild(field('Tail size',tsBox)); tileRow('Legs', LEGS, 'legs', [66, 27, 0]); tileRow('Foot shape',FEET,'feet',[44,14,2]); }
     else if (tab === 'pose') {
-      const w=el('div','poseWrap'),side=el('div');side.appendChild(el('div','sect','Base body'));side.appendChild(chips([['balanced','Balanced / New'],['stag','Stag / Athletic']],cur.bodyRig||'balanced',v=>{const prev=cur.bodyRig||'balanced';if(v===prev)return;const rigs={...(cur.rigProfiles||{})};if(cur.rig)rigs[prev]={...cur.rig};else delete rigs[prev];cur.rigProfiles=rigs;cur.bodyRig=v;if(rigs[v])cur.rig={...rigs[v]};else delete cur.rig;saveChars();drawCreator();}));side.appendChild(el('div','sub','Any head, legs, feet or outfit. Each body remembers its own joint edits.'));
+      const w=el('div','poseWrap'),side=el('div');side.appendChild(el('div','sect','Proportions'));side.appendChild(el('div','sub','All fighters use the same articulated body. Change Plantigrade or Digitigrade under Tail and legs.'));
       poseCv = el('canvas'); poseCv.width = 400; poseCv.height = 430; poseCv.className = 'poseCv';
       poseCv.onmousedown = e => { const q = poseAt(e), J = poseDots(rigOf()); let best = null, bd = 20; for (const k in J) { const d = Math.hypot(PX + J[k][0] * PSC - q.px, PY + J[k][1] * PSC - q.py); if (d < bd) { bd = d; best = k; } } poseDrag = best; e.preventDefault(); };
-      side.appendChild(el('div','sub','Drag the visible joints. All animations follow this same skeleton.'));if(cur.bodyRig==='stag'||cur.bodyRig==='balanced'){side.appendChild(el('div','sect','Body silhouette'));side.appendChild(chips(ART_BUILDS,cur.bodyStyle||'auto',v=>set('bodyStyle',v)));}
+      side.appendChild(el('div','sub','Drag the visible joints. All animations follow this same skeleton.'));side.appendChild(el('div','sect','Build shape'));side.appendChild(chips(ART_BUILDS,cur.bodyStyle||'auto',v=>set('bodyStyle',v)));
       const sl = (label, node) => { const r = el('div', 'frow'); const l = el('label', '', label); r.appendChild(l); r.appendChild(node); side.appendChild(r); };
-      sl('Bulk',slider(cur.bodyRig==='balanced'?.45:.6,1.8,.05,cur.build||1,v=>set('build',v,true)));
+      sl('Bulk',slider(.45,1.8,.05,cur.build||1,v=>set('build',v,true)));
       sl('Arm length', slider(.45,1.7,.05,rigOf().upper/17,v=>{const R=rigOf(),ratio=(17*v)/R.upper;R.upper*=ratio;R.fore*=ratio;cur.rig=R;saveChars();}));
       sl('Head size', slider(0.7, 1.6, 0.05, cur.headSize || 0.8, v => set('headSize', v, true)));
-      const rs=el('button','chip','Reset active body');rs.onclick=()=>{delete cur.rig;if(cur.rigProfiles)delete cur.rigProfiles[cur.bodyRig||'balanced'];delete cur.bodyStyle;cur.build=1;cur.headSize=1; saveChars(); drawCreator(); }; side.appendChild(rs);
+      const rs=el('button','chip','Reset active body');rs.onclick=()=>{delete cur.rig;if(cur.rigProfiles)delete cur.rigProfiles.balanced;delete cur.bodyStyle;cur.build=1;cur.headSize=1; saveChars(); drawCreator(); }; side.appendChild(rs);
       side.appendChild(el('div', 'sub', 'In the game every character is scaled to the same height, head included, so only the shape counts. The picture on the left shows the result.'));
       w.appendChild(poseCv); w.appendChild(side); B.appendChild(w);
     }
@@ -5418,7 +5408,7 @@ const Studio = (() => {
     else if (anim === 'roll') { inp.roll = t < 3; inp.mx = t < 30 ? dir : 0; }
     else if (anim === 'jump') inp.jump = t < 14;
     stepPS([inp, {}, {}, {}]);
-    const headTop=({bunny:35.6,deer:28.3,fox:26,dragon:25,goat:28,wolf:20,cat:18,rat:18,bear:15,human:14})[cur.head]||11,hatTop=((({wizard:39,tophat:32,viking:25,crown:23,straw:20,helmet:16,hood:24,beret:21,tricorn:25,ranger:24,circlet:14,kabuto:28})[cur.hat])||0)*Math.max(1,cur.hatSize||1)+Math.max(0,-(cur.hatPositions?.[cur.hat]?.y||0),-(cur.trimPositions?.[cur.crest]?.y||0)), hs=Math.min(1.48,cur.headSize||.8),top=82+Math.max(headTop,hatTop)-9;const ra=View.effectiveRig(cur),span=Math.max(138+Math.max(0,ra.upper+ra.fore-35)*2.65+(cur.tail&&cur.tail!=='none'?Math.max(0,(cur.tailSize||1)-1)*42:0),(top*hs+72*(1-hs)-47+9)*2,cur.cape==='cape'&&anim==='roll'?155:0,anim==='attack'?(cur.bodyRig==='balanced'?214:177)+Math.max(0,ra.upper+ra.fore-35)*1.7:0);
+    const headTop=({bunny:35.6,deer:28.3,fox:26,dragon:25,goat:28,wolf:20,cat:18,rat:18,bear:15,human:14})[cur.head]||11,hatTop=((({wizard:39,tophat:32,viking:25,crown:23,straw:20,helmet:16,hood:24,beret:21,tricorn:25,ranger:24,circlet:14,kabuto:28})[cur.hat])||0)*Math.max(1,cur.hatSize||1)+Math.max(0,-(cur.hatPositions?.[cur.hat]?.y||0),-(cur.trimPositions?.[cur.crest]?.y||0)), hs=Math.min(1.48,cur.headSize||.8),top=82+Math.max(headTop,hatTop)-9;const ra=View.effectiveRig(cur),span=Math.max(138+Math.max(0,ra.upper+ra.fore-35)*2.65+(cur.tail&&cur.tail!=='none'?Math.max(0,(cur.tailSize||1)-1)*42:0),(top*hs+72*(1-hs)-47+9)*2,cur.cape==='cape'&&anim==='roll'?155:0,anim==='attack'?214+Math.max(0,ra.upper+ra.fore-35)*1.7:0);
     View.preview($('chPv'),f,PS,cur.color,span,anim==='attack'?58:47,f.facing*7);
     if (tab === 'pose') drawPose(g);
     if(tileFrames>0){tileFrames--;tiles.forEach((q,i)=>{const L=Object.assign({},cur,{[q.key]:q.v,previewStill:true}),id=1000+i;if(q.key==='head'){L.hat='none';L.crest='none';L.neckwear='none';L.parts={...L.parts};delete L.parts.head;}View.looks[id]=L;let [span,cy,cx]=q.zoom;if(q.key==='tail')span+=Math.max(0,(L.tailSize||1)-1)*55;if(q.key==='head'||q.key==='hat'){const hp=({bunny:35.6,deer:28.3,fox:26,dragon:25,goat:28,wolf:20,cat:18,rat:18,bear:15,human:14})[L.head]||11,ht=((({wizard:39,tophat:32,viking:25,crown:23,straw:20,helmet:16,hood:24,beret:21,tricorn:25,ranger:24,circlet:14,kabuto:28})[L.hat])||0)*Math.max(1,L.hatSize||1)+Math.max(0,-(L.hatPositions?.[L.hat]?.y||0),-(L.trimPositions?.[L.crest]?.y||0)),hs=Math.min(1.48,L.headSize||.8),top=Math.max(hp,ht);span=Math.max(54,(top+19)*hs+15);cy=73+(top-9)*hs*.47;cx=0;}View.preview(q.c,{...g,id,weapon:'sword',previewNoWeapon:true,facing:1,aim:0,phase:'idle'},PS,null,span,cy,cx);});}
