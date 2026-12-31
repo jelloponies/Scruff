@@ -6,6 +6,9 @@
 <style>
   html, body { margin: 0; height: 100%; background: #0b0f14; overflow: hidden; font-family: Georgia, 'Times New Roman', serif; color: #ece6d6; }
   #cv { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #reelBox{margin:0 auto 12px;width:min(100%,500px)}#reelCv{display:block;margin:0 auto;max-width:100%;width:auto;height:auto;max-height:32vh;border:1px solid #a58b5b;background:#0b1119}#reelCap{font-size:13px;color:#d9dfe6;margin-top:6px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#reelBackBtn{display:none}
+  #end.full{background:none;align-items:flex-end;pointer-events:none}#end.full .panel{pointer-events:auto;width:auto!important;padding:10px 16px!important;margin-bottom:14px}#end.full h1,#end.full #endScroll,#end.full #endAwards,#end.full #reelBox,#end.full #reelBtn{display:none!important}#end.full #reelBackBtn{display:inline-block}
+  .look-row{display:flex;gap:5px;align-items:stretch;min-width:0;width:100%;box-sizing:border-box}.look-row select{flex:1 1 0!important;width:0!important;min-width:0!important}button.dice{flex:none;width:34px;min-width:0;min-height:0;padding:0;font-size:16px;line-height:1;cursor:pointer}
   .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 11, 16, .88); }
   .hidden { display: none !important; }
   .panel { width: min(760px, 92vw); max-height: 94vh; overflow: auto; background: rgba(14, 18, 48, .95); border: 2px solid #c9a24a; outline: 1px solid rgba(201, 162, 74, .5); outline-offset: -8px; box-shadow: 0 18px 60px rgba(0, 0, 0, .65); padding: 24px 30px; box-sizing: border-box; }
@@ -114,7 +117,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 .option-content{min-height:0;overflow:auto;scrollbar-color:#826b46 #152034;padding:3px 8px 13px 0}.option-content .row{padding:7px 0;border-bottom:1px solid #39495c50;gap:16px}.option-content .row label{width:44%;font-size:13px;font-weight:650}.option-content .row select{min-height:38px}.options-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #4b5c6e;padding-top:12px;gap:10px}
 .audio-maker{border:1px solid #6b654e;background:#223447;border-radius:7px;padding:12px;margin:16px 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.audio-maker strong{color:#f3d28f;font-size:15px}.audio-maker p{margin:4px 0 0;color:#aabdd0;font-size:12px}.option-content table{font-size:13px;width:100%;margin-top:5px}.option-content th{font-weight:800;letter-spacing:.025em;text-align:left}th,td{border-bottom-color:#37485e;padding:7px 5px}button.bind{min-width:0;width:100%;font-size:12px;white-space:normal;line-height:1.25}.volume-value{font-size:12px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right;color:#eaca8c}
 #editor{grid-template:auto minmax(0,1fr) auto / 190px minmax(0,1fr);background:#253143}#edTop{display:flex;flex-wrap:wrap;gap:9px;padding:10px 14px;background:#152135;border-bottom:1px solid #9a7a48}.ed-group{display:flex;align-items:center;gap:5px;padding:4px 8px 4px 0;border-right:1px solid #395068;min-width:0;flex-wrap:wrap}.ed-group:last-child{border-right:none;padding-right:0;margin-left:auto}.ed-brand{font-size:15px;font-weight:900;letter-spacing:.07em;color:#e7c479;white-space:nowrap}#edTop button{min-height:32px;font-size:12px;padding:5px 9px}#edTop select,#edTop input[type=text]{min-height:32px;font-size:12px;width:136px;padding:5px 8px}#edTools{background:#142135;border-right:1px solid #44546a;padding:14px 11px;gap:6px}.tool-heading{font-size:10px;color:#98acbf;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:8px 0 2px;padding:0 3px}button.tool{min-height:39px;font-size:13px;padding:7px 9px;border-radius:6px}.tkey{border-radius:3px;font-size:10px;padding:2px 4px}.ticon{flex:none}#edHint{background:#142135;color:#adbed1;font-size:12px;line-height:1.45;padding:10px 14px;border-top:1px solid #45576e}#edWrap{background:#263448}
-#pause .panel,#end .panel{text-align:center;padding:30px}#pause .buttons,#end .buttons{justify-content:center}#pause .buttons{flex-direction:column;align-items:stretch;gap:10px;margin-top:20px}#pause .buttons button{min-height:46px;font-size:16px}#testBox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}#testBox.hidden{display:none}#testBox button{min-height:36px;font-size:12.5px;padding:0 6px;white-space:nowrap}#pause .panel.test{width:min(440px,94vw)!important}#endTable td,#endTable th{font-size:13px}#endTable th:not(:first-child),#endTable td:not(:first-child){text-align:right}
+#pause .panel,#end .panel{text-align:center;padding:30px}#pause .buttons,#end .buttons{justify-content:center}#pause .buttons{flex-direction:column;align-items:stretch;gap:10px;margin-top:20px}#pause .buttons button{min-height:46px;font-size:16px}#testBox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}#testBox.hidden{display:none}#testBox button{min-height:36px;font-size:12.5px;padding:0 6px;white-space:nowrap}#pause .panel.test{width:min(440px,94vw)!important}#endTable td,#endTable th{font-size:13px;white-space:nowrap;padding:5px 9px}#endScroll{overflow-x:auto;max-width:100%}#endTable{margin:0 auto}#endAwards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}#endAwards span{border:1px solid #bb946580;padding:5px 10px;font-size:12px;color:#e8dac0;background:#0b111980}#endAwards b{color:#ffd98a;font-weight:800;margin-right:6px;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}#end .buttons{flex-wrap:wrap;gap:10px;margin-top:18px}#endTable th:not(:first-child),#endTable td:not(:first-child){text-align:right}
 @media(max-width:940px){.panel.menu{padding:15px 17px}.card{padding:6px;gap:5px}.card canvas{max-height:150px}.cards{gap:7px}.match-setup{gap:8px}.map-split{grid-template-columns:1fr 1fr}.lobby-actions{gap:6px}.creation-btn{gap:5px}.creation-btn .action-icon{display:none}.lobby-foot .controls-hint{white-space:normal;text-align:right}.two{grid-template-columns:minmax(210px,34%) minmax(0,1fr);gap:12px}.creator-head h1{font-size:22px}#chAnim{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.panel.menu{width:96vw;padding:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card canvas{max-height:135px}.match-setup{grid-template-columns:1fr}.lobby-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.lobby-foot{display:block}.lobby-foot .controls-hint{text-align:left;margin-top:5px}.lobby-head{margin-bottom:6px}.wordmark{font-size:45px}.lobby-label small{display:none}.two{grid-template-columns:1fr}.preview-box{max-width:300px;width:100%;margin:auto}#chPv{max-height:250px}#chAnim{grid-template-columns:repeat(6,minmax(0,1fr))}.panel.big{padding:15px}.right{max-height:none;overflow:visible}.creator-head h1{width:100%}.option-content .row label{width:42%;font-size:12px}.options-panel{padding:16px!important}.audio-maker{flex-wrap:wrap}.option-content table{min-width:420px}.option-content{overflow:auto}#editor{grid-template:auto minmax(0,1fr) auto / 126px minmax(0,1fr)}#edTools{padding:7px}button.tool{font-size:11px;padding:5px;gap:3px}.ticon{width:14px}.tkey{display:none}#edTop{padding:6px;gap:4px}.ed-group{gap:3px;padding:3px}.ed-brand{display:none}}
 @media(max-height:730px) and (min-width:701px){.panel.menu{padding:12px 17px}.wordmark{font-size:46px}.lobby-head{margin-bottom:6px}.card canvas{max-height:138px}.card{gap:5px}.card label{font-size:9px;margin-bottom:1px}.match-setup{margin-top:8px}.lobby-actions{margin-top:8px}.lobby-foot{margin-top:6px}.lobby-label{margin:7px 0 6px}}
@@ -229,7 +232,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 #menu .lobby-actions{grid-template-columns:minmax(0,1.2fr) minmax(0,.62fr) minmax(0,1.85fr)!important}
 @media(max-width:640px){.on-me,.on-two{grid-template-columns:1fr}}
 #onRoom .on-set>.cell:first-child{grid-column:1/-1!important}
-#onPlayers select.on-pick{width:100%;min-width:0;height:26px;min-height:26px;font-size:10px;padding:0 3px;margin-top:4px;letter-spacing:0;appearance:none;-webkit-appearance:none;background-image:none;text-align:center;text-align-last:center;cursor:pointer}
+#onPlayers button.on-dice{position:absolute;top:7px;right:4px;width:26px;height:26px;min-height:26px;font-size:14px;padding:0}#onPlayers select.on-pick{width:100%;min-width:0;height:26px;min-height:26px;font-size:10px;padding:0 3px;margin-top:4px;letter-spacing:0;appearance:none;-webkit-appearance:none;background-image:none;text-align:center;text-align-last:center;cursor:pointer}
 </style>
 </head>
 <body>
@@ -386,10 +389,12 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 </div>
 
 <div id="end" class="overlay hidden">
-  <div class="panel" style="width:min(460px,92vw)">
+  <div class="panel" style="width:min(860px,96vw)">
     <h1 id="endTitle">MATCH OVER</h1>
-    <table id="endTable"></table>
-    <div class="buttons"><button id="againBtn">Play again</button><button id="endMenuBtn">Menu</button></div>
+    <div id="reelBox"><canvas id="reelCv" width="640" height="360"></canvas><div id="reelCap"></div></div>
+    <div id="endScroll"><table id="endTable"></table></div>
+    <div id="endAwards"></div>
+    <div class="buttons"><button id="againBtn" data-first>Play again</button><button id="nextMapBtn">Next map</button><button id="reelBtn">Full screen</button><button id="reelBackBtn">Stats</button><button id="endMenuBtn">Menu</button></div>
   </div>
 </div>
 
@@ -519,6 +524,10 @@ const Sim = (() => {
   }
   function angDiff(a, b) { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }
 
+  // What each fighter did in the match, for the end screen. dmg/taken: damage dealt and received; heads: headshots; far: longest kill in px;
+  // streak/best: kills in a row without dying; sb: shields broken; shots/hits: things thrown or shot, and how many struck a body; wk: kills by weapon.
+  const newStats = () => ({ dmg: 0, taken: 0, heads: 0, far: 0, farW: '', streak: 0, best: 0, sb: 0, shots: 0, hits: 0, wk: {} });
+  let SRC = null;                                           // the blow being dealt right now: { by, w, x, y, proj, head }
   function create(opts) {
     const S = {
       tick: 0, seed: (opts.seed | 0) || 12345, killLimit: opts.killLimit || 0,
@@ -536,6 +545,7 @@ const Sim = (() => {
         phase: 'idle', pt: 0, rel: false, mult: 1, swingAim: 0, hitIds: [],
         pAttack: false, pThrow: false, pRoll: false, pUse: false, pJump: false,
         kills: 0, deaths: 0, flash: 0, dash: 0, dummy: false,
+        st: newStats(),
       };
       S.fighters.push(f);
     });
@@ -666,7 +676,10 @@ const Sim = (() => {
 
   function hurt(S, t, dmg, kbx, kby, byId, head) {
     if (head) { dmg = Math.round(dmg * S.headMult); S.fx.push({ kind: 'head', x: t.x, y: t.y - 68, t: 0 }); }
-    const dealt = dmg * S.dmgScale;
+    const dealt = dmg * S.dmgScale, K = S.fighters[byId];
+    if (K && K !== t && K.st) { K.st.dmg += dealt; if (head) K.st.heads++; if (SRC && SRC.proj) K.st.hits++; }
+    if (t.st) t.st.taken += dealt;
+    if (SRC) SRC.head = !!head;
     t.hp -= dealt; t.stun = 0.18; t.flash = 0.15;
     if (t.dummy) { kbx = 0; kby = 0; dmg = Math.min(dmg, KNOCKDOWN_DMG - 1); t.vx = 0; }   // the training dummy stays planted: no knockback, no knockdown (the damage is already counted above)
     t.vx = t.vx * 0.3 + kbx; t.vy = Math.min(t.vy, kby); t.onLadder = false; t.sprint = 0;
@@ -684,6 +697,12 @@ const Sim = (() => {
     dropWeapon(S, t);
     const k = S.fighters[byId];
     if (k && k !== t) k.kills++;
+    if (t.st) t.st.streak = 0;
+    if (k && k !== t && k.st) {
+      const w = SRC ? SRC.w : k.weapon, dist = SRC ? Math.round(Math.hypot(t.x - SRC.x, t.y - SRC.y)) : 0, st = k.st;
+      st.streak++; if (st.streak > st.best) st.best = st.streak; st.wk[w] = (st.wk[w] || 0) + 1; if (SRC && SRC.proj && dist > st.far) { st.far = dist; st.farW = w; }   // longest kill: thrown and shot weapons only
+      S.fx.push({ kind: 'kill', n: S.nextId++, by: k.id, id: t.id, w, dist, head: !!(SRC && SRC.head), proj: !!(SRC && SRC.proj), air: !k.ground, vair: !t.ground, x: t.x, y: t.y, t: 0 });   // for the highlight reel
+    }
     S.feed.push({ t: 0, text: (k && k !== t ? k.name + ' killed ' + t.name : t.name + ' died') });
     if (S.feed.length > 4) S.feed.shift();
     if (S.killLimit && k && k.kills >= S.killLimit) endMatch(S);
@@ -704,7 +723,7 @@ const Sim = (() => {
     t.shield -= dmg;
     t.vx += (t.x < fromX ? -1 : 1) * (60 + dmg * 4); t.sprint = 0;
     S.fx.push({ kind: 'block', x: t.x + Math.cos(t.aim) * 24, y: t.y - SHOULDER + Math.sin(t.aim) * 24, t: 0 });
-    if (t.shield <= 0) { t.shield = 0; t.blocking = false; t.stun = 0.25; S.fx.push({ kind: 'break', x: t.x, y: t.y - 40, t: 0 }); S.fx.push({ kind: 'sbreak', x: t.x + Math.cos(t.aim) * 24, y: t.y - SHOULDER + Math.sin(t.aim) * 24, t: 0 }); }
+    if (t.shield <= 0) { const B = SRC && S.fighters[SRC.by]; if (B && B.st) B.st.sb++; t.shield = 0; t.blocking = false; t.stun = 0.25; S.fx.push({ kind: 'break', x: t.x, y: t.y - 40, t: 0 }); S.fx.push({ kind: 'sbreak', x: t.x + Math.cos(t.aim) * 24, y: t.y - SHOULDER + Math.sin(t.aim) * 24, t: 0 }); }
   }
 
   function wearWeapon(S, f) {
@@ -737,6 +756,7 @@ const Sim = (() => {
       if (t.down > 0) head = false;
       f.hitIds.push(t.id);
       const dmg = Math.round((f.dash ? w.dashDmg : w.dmg * f.mult) * f.mom); if (f.dash) f.dashHit = true;
+      SRC = { by: f.id, w: f.weapon, x: f.x, y: f.y, proj: false };
       if (blocks(t, ox, oy)) {
         shieldHit(S, t, w.shieldBreak ? Math.max(t.shield, 1) : dmg * 0.7 * (w.shieldMult || 1), f.x);
         f.pt = Math.max(f.pt, 0); f.recoil = 0.2;
@@ -745,17 +765,17 @@ const Sim = (() => {
         if (f.dash) hurt(S, t, dmg, dir * 40, -120, f.id, head);       // the dash cuts and carries on: the victim is barely moved
         else hurt(S, t, dmg, dir * w.kb * (0.7 + 0.3 * f.mult) * f.mom + f.vx * 0.35, -190, f.id, head);
       }
-      wearWeapon(S, f);
+      SRC = null; wearWeapon(S, f);
       if (f.weapon === 'fists' && w !== WEAPONS.fists) break;
     }
   }
 
   function throwWeapon(S, f, k) {                       // k: 0 = a quick toss, 1 = fully wound up
     const w = WEAPONS[f.weapon], sp = w.throwSpeed * (0.6 + 0.4 * k);
-    const type = f.weapon;
+    const type = f.weapon; if (f.st) f.st.shots++;
     const ox = f.x + Math.cos(f.aim) * 20, oy = f.y - SHOULDER + Math.sin(f.aim) * 20;
     S.projs.push({
-      id: S.nextId++, kind: type, x: ox, y: oy, vx: Math.cos(f.aim) * sp + f.vx * 0.8, vy: Math.sin(f.aim) * sp + f.vy * 0.4, base: sp,
+      id: S.nextId++, kind: type, x: ox, y: oy, ox: f.x, oy: f.y, vx: Math.cos(f.aim) * sp + f.vx * 0.8, vy: Math.sin(f.aim) * sp + f.vy * 0.4, base: sp,
       rot: f.aim, spin: w.spin ? 18 * f.facing : 0, owner: f.id, dmg: Math.round(w.throwDmg * (0.5 + 0.5 * k)), dur: f.dur, ammo: f.ammo, life: 4, grav: w.throwGrav || 950,
     });
     if (w.count && f.count > 1) f.count--;
@@ -767,11 +787,12 @@ const Sim = (() => {
     const w = WEAPONS[f.weapon], k = w.instant ? 1 : clamp((draw - w.minDraw) / (CHARGE_MAX - w.minDraw), 0, 1);
     const sp = w.instant ? w.shotSpeed : w.spdMin + (w.spdMax - w.spdMin) * k;
     S.projs.push({
+      ox: f.x, oy: f.y,
       id: S.nextId++, kind: w.shot || 'arrow', x: f.x + Math.cos(f.aim) * 24, y: f.y - SHOULDER + Math.sin(f.aim) * 24,
       vx: Math.cos(f.aim) * sp, vy: Math.sin(f.aim) * sp, rot: f.aim, spin: 0, owner: f.id,
       dmg: w.instant ? w.shotDmg : Math.round(w.dmgMin + (w.dmgMax - w.dmgMin) * k), life: 4, grav: w.shotGrav || 700,
     });
-    f.ammo--;
+    f.ammo--; if (f.st) f.st.shots++;
   }
 
   function pickUp(S, f) {
@@ -968,6 +989,7 @@ const Sim = (() => {
           if (p.x > t.x - HW - 5 && p.x < t.x + HW + 5 && p.y > t.y - H - 4 && p.y < t.y + 2) {
             const rel = Math.hypot(p.vx - t.vx, p.vy - t.vy);
             const dmg = p.base ? Math.round(p.dmg * clamp(rel / p.base, 0.6, 1.35)) : p.dmg;
+            SRC = { by: p.owner, w: p.kind === 'arrow' ? 'bow' : p.kind === 'bolt' ? 'crossbow' : p.kind, x: p.ox === undefined ? p.x : p.ox, y: p.oy === undefined ? p.y : p.oy, proj: true };
             if (blocks(t, p.x - p.vx * 0.05, p.y - p.vy * 0.05)) {
               shieldHit(S, t, dmg * 0.6, p.x - p.vx);
               if (WEAPONS[p.kind]) landProjectile(S, p, px, py);
@@ -975,6 +997,7 @@ const Sim = (() => {
               hurt(S, t, dmg, Math.sign(p.vx) * (140 + dmg * 5), -160, p.owner, t.down <= 0 && p.y < t.y - HEAD_Y);
               if (WEAPONS[p.kind]) landProjectile(S, p, t.x, t.y - 30);
             }
+            SRC = null;
             gone = true; break;
           }
         }
@@ -1018,7 +1041,7 @@ const Sim = (() => {
     if (S.timed && !S.over) { S.timeLeft -= DT; if (S.timeLeft <= 0) { S.timeLeft = 0; endMatch(S); } }
   }
 
-  return { setLevel, groundY, rampY, pointInSolid, THROW_WIND, THROW_MAX, DT, ARENA, LEVEL, WEAPONS, H, HW, SHOULDER, SHIELD_HP, CHARGE_MAX, SWING_TIME, ROLL_TIME, RUN, SPRINT, KNOCKDOWN_TIME, create, step, angDiff };
+  return { newStats, setLevel, groundY, rampY, pointInSolid, THROW_WIND, THROW_MAX, DT, ARENA, LEVEL, WEAPONS, H, HW, SHOULDER, SHIELD_HP, CHARGE_MAX, SWING_TIME, ROLL_TIME, RUN, SPRINT, KNOCKDOWN_TIME, create, step, angDiff };
 })();
 
 /* =====================================================================
@@ -1902,13 +1925,28 @@ const View = (() => {
   }
 
   // ---- rag-doll: loose points joined by fixed-length links, pulled by gravity, resting on the level
+  const SEVER = { greatsword: 0.8, hammer: 0.7, axe: 0.7, katana: 0.7, taxe: 0.45, sword: 0.45, pike: 0.4, spear: 0.4, javelin: 0.2, knife: 0.15, crossbow: 0.15, bow: 0.15 };   // how often a kill with each weapon takes a piece off
   const RAG_LINKS = [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [2, 6], [6, 7], [3, 8], [8, 9], [3, 10], [10, 11], [0, 2], [1, 3]];
-  function makeRag(P, f) {
+  // cut: { part: 'head' | 'armM' | 'armO' | 'leg0' | 'leg1', dir } - the piece the killing blow took off. It gets its own loose points and flies free.
+  function makeRag(P, f, cut) {
     const src = [P.head, P.neck, P.chest, P.hip, { x: P.main.ex, y: P.main.ey }, { x: P.main.hx, y: P.main.hy }, { x: P.off.ex, y: P.off.ey }, { x: P.off.hx, y: P.off.hy },
       { x: P.legs[0].kx, y: P.legs[0].ky }, { x: P.legs[0].fx, y: P.legs[0].fy }, { x: P.legs[1].kx, y: P.legs[1].ky }, { x: P.legs[1].fx, y: P.legs[1].fy }];
     const vx = cl(f.vx, -700, 700) / 60, vy = Math.min(f.vy, -160) / 60;
-    const pts = src.map(p => { const h = (p.y - f.y) / -76; return { x: p.x, y: p.y, px: p.x - vx * (0.6 + 0.8 * h), py: p.y - vy * (0.7 + 0.5 * h) }; });
-    return { pts, len: RAG_LINKS.map(([i, j]) => Math.max(2, Math.hypot(src[i].x - src[j].x, src[i].y - src[j].y))) };
+    const mk = p => { const h = (p.y - f.y) / -76; return { x: p.x, y: p.y, px: p.x - vx * (0.6 + 0.8 * h), py: p.y - vy * (0.7 + 0.5 * h) }; };
+    const pts = src.map(mk); let links = RAG_LINKS.map(l => l.slice());
+    const rag = { pts, links, len: null, cut: null, age: 0 };
+    if (cut) {
+      const fling = (ids, k) => { const ux = cut.dir * (2.5 + Math.random() * 3) * k, uy = -(4.5 + Math.random() * 3.5) * k; for (const q of ids) { pts[q].px = pts[q].x - ux - (Math.random() - 0.5) * 1.6; pts[q].py = pts[q].y - uy - (Math.random() - 0.5) * 1.6; } };
+      if (cut.part === 'head') { pts.push(mk(P.head), mk(P.neck)); links.push([12, 13]); fling([12, 13], 1.15); rag.cut = { part: 'head', ang0: Math.atan2(P.head.y - P.neck.y, P.head.x - P.neck.x) }; }
+      else {
+        const arm = cut.part[0] === 'a', i0 = cut.part === 'armM' ? 4 : cut.part === 'armO' ? 6 : cut.part === 'leg0' ? 8 : 10, root = arm ? 2 : 3;
+        links = rag.links = links.filter(l => !(l[0] === root && l[1] === i0)); pts.push(mk(src[root])); links.push([12, i0]); fling([12, i0, i0 + 1], 1);
+        rag.cut = { part: cut.part, arm, i0, root };
+      }
+    }
+    const at = q => q < 12 ? src[q] : pts[q];
+    rag.len = rag.links.map(([a, b]) => Math.max(2, Math.hypot(at(a).x - at(b).x, at(a).y - at(b).y)));
+    return rag;
   }
   function stepRag(rag) {
     const L = Sim.LEVEL;
@@ -1917,7 +1955,7 @@ const View = (() => {
       p.px = p.x; p.py = p.y; p.x += vx; p.y += vy;
     }
     for (let it = 0; it < 5; it++) {
-      RAG_LINKS.forEach(([i, j], n) => {
+      (rag.links || RAG_LINKS).forEach(([i, j], n) => {
         const a = rag.pts[i], b = rag.pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.001, k = (d - rag.len[n]) / d * 0.5;
         a.x += dx * k; a.y += dy * k; b.x -= dx * k; b.y -= dy * k;
       });
@@ -2737,13 +2775,36 @@ const View = (() => {
     let a = animOf(f); const W = Sim.WEAPONS[f.weapon];
     ctx.save();
     if (f.dead) {
-      if (!a.wasDead && a.pose) a.rag = makeRag(a.pose, f);
+      if (!a.wasDead && a.pose) {
+        const e = opts.blood > 0 ? S.fx.find(q => q.kind === 'kill' && q.id === f.id) : null, by = e && S.fighters[e.by];     // the killing blow takes a piece off (not with blood turned off, and not a punch)
+        const roll = e ? (Math.imul(e.n + 7, 2654435761) >>> 0) / 4294967296 : 1, odds = e ? (SEVER[e.w] || 0) : 0;   // not every kill: heavy blades often, light weapons seldom. The same on every player's screen
+        a.rag = makeRag(a.pose, f, roll < odds ? { part: e.head ? 'head' : ['armM', 'leg0', 'armO', 'leg1', 'head'][Math.floor(roll / odds * 5) % 5], dir: by ? (f.x >= by.x ? 1 : -1) : f.facing } : null);
+      }
       a.wasDead = true;
       if (a.rag) {
         stepRag(a.rag);
         const p = a.rag.pts, L = (i, j, k) => ({ kx: p[i].x, ky: p[i].y, fx: p[j].x, fy: p[j].y + 2, ex: p[i].x, ey: p[i].y, hx: p[j].x, hy: p[j].y });
+        const c = a.rag.cut, stub = (o, dy) => ({ kx: o.x, ky: o.y + dy * 0.5, fx: o.x, fy: o.y + dy, ex: o.x, ey: o.y + dy * 0.5, hx: o.x, hy: o.y + dy });   // what is left on the body where a limb came off
         ctx.globalAlpha = cl(f.respawn / 0.6, 0, 1); useLook(f);
-        drawBody({head:p[0],neck:p[1],chest:p[2],hip:p[3],sh:p[2],shB:p[2],main:L(4,5),off:L(6,7),legs:[L(8,9),L(10,11)],fs:f.facing},f,f.color);
+        const B = { head: p[0], neck: p[1], chest: p[2], hip: p[3], sh: p[2], shB: p[2], main: c && c.part === 'armM' ? stub(p[2], 3) : L(4, 5), off: c && c.part === 'armO' ? stub(p[2], 3) : L(6, 7),
+          legs: [c && c.part === 'leg0' ? stub(p[3], 5) : L(8, 9), c && c.part === 'leg1' ? stub(p[3], 5) : L(10, 11)], fs: f.facing };
+        const spurt = (q, k) => { if (a.rag.age < 40 && Math.random() < 0.35 * opts.blood / 2 * k) drops.push({ x: q.x + (Math.random() - 0.5) * 6, y: q.y, vx: (Math.random() - 0.5) * 110, vy: -40 - Math.random() * 150, r: 0.7 + Math.random() * 1.3, life: 4 }); };
+        a.rag.age++;
+        if (!c) drawBody(B, f, f.color);
+        else if (c.part === 'head') {                                  // the body without its head, then the head on its own, split along a line through the neck
+          const dx = p[0].x - p[1].x, dy = p[0].y - p[1].y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = p[1].x + ux * 2.5, ny = p[1].y + uy * 2.5, R = 3000;
+          const half = sg => { ctx.beginPath(); ctx.moveTo(nx - uy * R, ny + ux * R); ctx.lineTo(nx + uy * R, ny - ux * R); ctx.lineTo(nx + uy * R + ux * R * sg, ny - ux * R + uy * R * sg); ctx.lineTo(nx - uy * R + ux * R * sg, ny + ux * R + uy * R * sg); ctx.closePath(); ctx.clip(); };
+          ctx.save(); half(-1); drawBody(B, f, f.color); ctx.restore();
+          const h = p[12], k = p[13];
+          ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(Math.atan2(h.y - k.y, h.x - k.x) - Math.atan2(dy, dx)); ctx.translate(-p[0].x, -p[0].y); half(1); useLook(f); drawBody(B, f, f.color); ctx.restore();
+          spurt(p[1], 1); spurt(k, 0.6);
+        } else {                                                        // the body with a stump, and the limb lying loose
+          drawBody(B, f, f.color);
+          const s0 = p[12], e0 = p[c.i0], h0 = p[c.i0 + 1], w = BW * (c.arm ? 1 : 1.35);
+          ctx.fillStyle = K.ink || INK; taper(s0.x, s0.y, 3.7 * w, e0.x, e0.y, 3.1 * w); taper(e0.x, e0.y, 3.1 * w, h0.x, h0.y, 2.5 * w);
+          if (c.arm) { ctx.beginPath(); ctx.arc(h0.x, h0.y, 3.2 * w, 0, 7); ctx.fill(); } else taper(h0.x, h0.y + 1, 2.8 * w, h0.x + f.facing * 7, h0.y + 2, 2.2 * w);
+          spurt(p[c.root], 1); spurt(s0, 0.6);
+        }
       }
       ctx.restore(); return;
     }
@@ -2772,17 +2833,17 @@ const View = (() => {
      Purely for show, so it lives here and not in the rules. Every hit sprays drops the
      way the blow went; a kill bursts; bodies keep bleeding; badly hurt fighters drip.
      Drops fall, and where they land they leave a stain that stays for the match. */
-  const BLOOD = '#a80f1a', opts = { blood: 2, marker: 'pad' };
+  const BLOOD = '#8f0d17', opts = { blood: 2, marker: 'pad' };
   const drops = [], stains = [], seenFx = new WeakSet(); let bloodOf = null;
   function spurt(x, y, dx, dy, n, power) {
     const base = Math.atan2(dy, dx);
     for (let i = 0; i < n; i++) {
-      const a = base + (Math.random() - 0.5) * 1.6, v = power * (0.2 + Math.random());
-      drops.push({ x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 26, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140 * Math.random(), r: 1.2 + Math.random() * 2.8, life: 4 });
+      const a = base + (Math.random() - 0.5) * 1.05, v = power * (0.25 + Math.random() * 0.9);
+      drops.push({ x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 26, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140 * Math.random(), r: Math.random() < 0.18 ? 1.9 + Math.random() * 1.2 : 0.6 + Math.random() * 0.9, life: 4 });   // a fine spray with a few heavy drops
     }
     if (drops.length > 1600) drops.splice(0, drops.length - 1600);
   }
-  function stain(x, y, ang, len, w) { stains.push({ x, y, c: Math.cos(ang) * len / 2, s: Math.sin(ang) * len / 2, w }); if (stains.length > 1500) stains.splice(0, stains.length - 1500); }
+  function stain(x, y, ang, len, w) { stains.push({ x, y, c: Math.cos(ang) * len / 2, s: Math.sin(ang) * len / 2, w, t: performance.now() }); if (stains.length > 900) stains.splice(0, stains.length - 900); }
   function stepBlood(S) {
     if (bloodOf !== S) { bloodOf = S; drops.length = 0; stains.length = 0; }
     const m = opts.blood / 2;
@@ -2790,35 +2851,47 @@ const View = (() => {
       if (e.kind !== 'blood' || seenFx.has(e)) continue;
       seenFx.add(e); if (m <= 0) continue;
       const L = Math.hypot(e.dx, e.dy) || 1, ux = e.dx / L, uy = e.dy / L;
-      spurt(e.x, e.y, ux, uy - 0.3, Math.round((16 + e.amt * 1.4) * m), 520);
-      if (e.dead) { spurt(e.x, e.y, 0, -1, Math.round(90 * m), 640); spurt(e.x, e.y, ux, -0.25, Math.round(60 * m), 820); }
+      spurt(e.x, e.y, ux, uy - 0.3, Math.round((3 + e.amt * 0.25) * m), 560);
+      if (e.dead) { spurt(e.x, e.y, 0, -1, Math.round(9 * m), 520); spurt(e.x, e.y, ux, -0.3, Math.round(16 * m), 780); }
     }
     if (m > 0) for (const f of S.fighters) {
       const a = anims.get(f.id);
-      if (f.dead) { if (a && a.rag && Math.random() < 0.7 * m) { const p = a.rag.pts[2 + (Math.random() * 2 | 0)]; drops.push({ x: p.x + (Math.random() - 0.5) * 14, y: p.y, vx: (Math.random() - 0.5) * 70, vy: -Math.random() * 90, r: 1.5 + Math.random() * 2.5, life: 4 }); } }
-      else if (f.hp < 40 && Math.random() < (0.05 + (40 - f.hp) * 0.004) * m) drops.push({ x: f.x + (Math.random() - 0.5) * 12, y: f.y - 30 - Math.random() * 20, vx: f.vx * 0.3, vy: 0, r: 1.2 + Math.random() * 1.6, life: 4 });
+      if (f.dead) { if (false) { const p = a.rag.pts[2 + (Math.random() * 2 | 0)]; drops.push({ x: p.x + (Math.random() - 0.5) * 14, y: p.y, vx: (Math.random() - 0.5) * 70, vy: -Math.random() * 90, r: 0.8 + Math.random() * 1.2, life: 4 }); } }
+      else if (f.hp < 40 && Math.random() < (0.02 + (40 - f.hp) * 0.002) * m) drops.push({ x: f.x + (Math.random() - 0.5) * 12, y: f.y - 30 - Math.random() * 20, vx: f.vx * 0.3, vy: 0, r: 1.2 + Math.random() * 1.6, life: 4 });
     }
     const g = (x, y) => { const v = Sim.groundY(x, y + 40); return v - y > 39.5 ? null : v; };
+    const pool = (x, y, ang, r) => {                         // a drop on the ground joins a pool that is already there, so a floor gets a few puddles instead of hundreds of marks
+      for (let n = stains.length - 1, lo = Math.max(0, n - 80); n >= lo; n--) { const q = stains[n]; if (q.flat && Math.abs(q.y - y) < 3 && Math.abs(q.x - x) < q.len / 2 + 5) { q.len = Math.min(34, q.len + 1.6 + r); q.w = Math.min(1.7, q.w + 0.06); q.c = Math.cos(q.ang) * q.len / 2; q.s = Math.sin(q.ang) * q.len / 2; q.t = performance.now(); return; } }
+      const len = 4 + r * (2 + Math.random() * 3); stain(x, y, ang, len, Math.min(1.2, 0.5 + r * 0.3)); Object.assign(stains[stains.length - 1], { flat: true, ang, len });
+    };
     for (let i = drops.length - 1; i >= 0; i--) {
-      const d = drops[i], px = d.x, py = d.y;
+      const d = drops[i], x0 = d.x, y0 = d.y;
       d.vy += 1500 * FDT; d.vx *= 0.992; d.x += d.vx * FDT; d.y += d.vy * FDT; d.life -= FDT;
-      let hit = false;
-      if (d.x < 3 || d.x > Sim.ARENA.w - 3) { stain(cl(d.x, 2, Sim.ARENA.w - 2), d.y, Math.PI / 2, 6 + Math.random() * 26, d.r); hit = true; }
-      else if (d.vy > 0) {
-        const gy = g(d.x, py);
-        if (gy !== null && d.y >= gy) {
-          const g0 = g(d.x - 4, gy - 6), g1 = g(d.x + 4, gy - 6), flat = g0 === null || g1 === null || Math.abs(g1 - g0) > 9;
-          stain(d.x, gy + 1, flat ? 0 : Math.atan2(g1 - g0, 8), 3 + d.r * (2 + Math.random() * 3), d.r * 1.25); hit = true;
+      const n = Math.max(1, Math.ceil(Math.max(Math.abs(d.x - x0), Math.abs(d.y - y0)) / 10)); let hit = false, px = x0, py = y0;   // checked every 10 px of its path, so a fast drop or a slow frame cannot carry it into the floor
+      for (let k = 1; k <= n && !hit; k++) {
+        const cx = x0 + (d.x - x0) * k / n, cy = y0 + (d.y - y0) * k / n;
+        if (cx < 3 || cx > Sim.ARENA.w - 3) { stain(cl(cx, 2, Sim.ARENA.w - 2), cy, Math.PI / 2, 4 + Math.random() * 12, d.r * 0.7); hit = true; }
+        else {
+          const gy = d.vy > 0 ? g(cx, py) : null;
+          if (gy !== null && cy >= gy) {
+            const g0 = g(cx - 4, gy - 6), g1 = g(cx + 4, gy - 6), flat = g0 === null || g1 === null || Math.abs(g1 - g0) > 9;
+            pool(cx, gy + 0.5, flat ? 0 : Math.atan2(g1 - g0, 8), d.r); hit = true;
+          } else if (Sim.pointInSolid(cx, cy)) {
+            if (!Sim.pointInSolid(px, cy)) stain(px, py, Math.PI / 2, 4 + Math.random() * 12, d.r * 0.7);   // flew sideways into a wall: a streak that runs down
+            else if (d.vy > 0) pool(px, py, 0, d.r);                                                          // came down on a floor
+            else stain(px, py, 0, 2 + d.r * 2, d.r * 0.6);                                                    // the underside of something: a small mark
+            hit = true;
+          }
         }
+        px = cx; py = cy;
       }
-      if (!hit && Sim.pointInSolid(d.x, d.y)) { stain(px, py, Math.PI / 2, 5 + Math.random() * 22, d.r); hit = true; }   // walls and undersides: a streak that runs down
       if (hit || d.life <= 0) drops.splice(i, 1);
     }
   }
-  function drawStains() { ctx.strokeStyle = BLOOD; ctx.lineCap = 'round'; for (const s of stains) line(s.x - s.c, s.y - s.s, s.x + s.c, s.y + s.s, s.w * 1.5); }
+  function drawStains() { ctx.strokeStyle = BLOOD; ctx.lineCap = 'round'; const now = performance.now(); while (stains.length && now - stains[0].t > 30000) stains.shift(); for (const s of stains) { const age = now - s.t; ctx.globalAlpha = age > 24000 ? Math.max(0, 1 - (age - 24000) / 6000) : 1; line(s.x - s.c, s.y - s.s, s.x + s.c, s.y + s.s, s.w * 1.5); } ctx.globalAlpha = 1; }   // stains fade away after half a minute
   function drawDrops() {
     ctx.fillStyle = BLOOD; ctx.strokeStyle = BLOOD; ctx.lineCap = 'round';
-    for (const d of drops) { line(d.x, d.y, d.x - d.vx * 0.022, d.y - d.vy * 0.022, d.r * 1.5); }
+    for (const d of drops) { const v = Math.hypot(d.vx, d.vy) || 1, k = Math.min(0.02, (4 + d.r * 3) / v); line(d.x, d.y, d.x - d.vx * k, d.y - d.vy * k, d.r * 1.1); }   // a short streak, never a long stick
   }
   function drawMarker(f, S, devices) {                    // where this fighter is aiming: for pad players, who have no mouse pointer
     const dev = devices[f.id] || '';
@@ -3271,7 +3344,7 @@ const View = (() => {
     ctx.strokeStyle = INK;
     for (const p of S.projs) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); drawWeaponShape(p.kind); ctx.restore(); }
     for (const e of S.fx) {
-      if (e.kind === 'stuck' || e.kind === 'wstick' || e.kind === 'wland' || e.kind === 'dmg') continue;
+      if (e.kind === 'stuck' || e.kind === 'wstick' || e.kind === 'wland' || e.kind === 'dmg' || e.kind === 'kill') continue;
       if (e.kind === 'sbreak') {                                     // a shield bursting into pieces
         ctx.fillStyle = INK; ctx.globalAlpha = Math.min(1, (0.7 - e.t) * 4);
         for (let i = 0; i < 9; i++) { const a = i * 0.7 + e.x, d = 8 + e.t * (120 + (i * 37) % 90), px = e.x + Math.cos(a) * d, py = e.y + Math.sin(a) * d + e.t * e.t * 420, q = a + e.t * 9; ctx.beginPath(); ctx.moveTo(px + Math.cos(q) * 8, py + Math.sin(q) * 8); ctx.lineTo(px + Math.cos(q + 2.2) * 6, py + Math.sin(q + 2.2) * 6); ctx.lineTo(px + Math.cos(q + 4) * 7, py + Math.sin(q + 4) * 7); ctx.closePath(); ctx.fill(); }
@@ -5043,6 +5116,102 @@ const Game = (() => {
   addEventListener('mousedown', e => { if (!cap || cap.d !== 'kbm') return; e.preventDefault(); e.stopPropagation(); endCap('Mouse' + e.button); }, true);
 
   let curDef = null;                                       // the arena being played: null is the built-in one
+  // ---- highlight reel. The last five seconds of the match are kept as snapshots, 30 a second. A kill saves that stretch as a clip
+  // with a score for how good it was; the best four are kept and can be watched from the end screen.
+  const HL_KEEP = 270, HL_AFTER = 80, HL_MAX = 4;   // every step of the match is kept: 3.2 s before a kill, 1.3 s after
+  let hl = { n: 0, buf: [], clips: [], pend: null, seen: new Set(), last: {} }, reel = null;
+  function hlReset() { hl = { n: 0, buf: [], clips: [], pend: null, seen: new Set(), last: {} }; reelStop(true); }
+  function hlTick() {
+    if (!S || test || (S.over && !hl.pend)) return;
+    hl.n++;
+    hl.buf.push(JSON.stringify(S)); if (hl.buf.length > HL_KEEP) hl.buf.shift();
+    const at = hl.n;
+    for (const e of S.fx) if (e.kind === 'kill' && !hl.seen.has(e.n)) {
+      hl.seen.add(e.n);
+      const dbl = hl.last[e.by] && at - hl.last[e.by] < 180; hl.last[e.by] = at;
+      const sc = 1 + (e.proj ? e.dist / 250 : 0) + (e.head ? 1.5 : 0) + (e.air ? 1.5 : 0) + (e.vair ? 0.7 : 0) + (dbl ? 2.5 : 0) + (e.w === 'katana' && !e.proj ? 0.6 : 0);
+      const ev = { by: e.by, id: e.id, w: e.w, dist: e.dist, head: e.head, proj: e.proj, air: e.air, dbl, at, x: e.x, y: e.y };
+      if (hl.pend && at - hl.pend.evs[0].at < 150) { hl.pend.until = at + HL_AFTER; hl.pend.score += sc; hl.pend.evs.push(ev); }   // kills close together make one clip
+      else { if (hl.pend) hlSave(at); hl.pend = { until: at + HL_AFTER, score: sc, evs: [ev] }; }
+    }
+    if (hl.pend && at >= hl.pend.until) hlSave(at);
+  }
+  function hlSave(at) {
+    {
+      const P = hl.pend; hl.pend = null;
+      const clip = { frames: hl.buf.slice(), start: at - hl.buf.length + 1, score: P.score, evs: P.evs };
+      hl.clips.push(clip); hl.latest = clip; hl.clips.sort((a, b) => b.score - a.score);
+      while (hl.clips.length > HL_MAX) { let i = hl.clips.length - 1; if (hl.clips[i] === clip) i--; hl.clips.splice(i, 1); }   // the newest is never dropped: at the end of the match it is the final kill
+    }
+  }
+  // The highlights loop in a window on the end screen. "Full screen" shows them on the whole screen with the menu as a strip at the bottom.
+  function reelStart() {
+    reelStop(true); if (!hl.clips.length) return;
+    const order = hl.clips.filter(c => c !== hl.latest); if (hl.clips.includes(hl.latest)) order.push(hl.latest);      // best first, the final kill last
+    reel = { c: 0, f: -1, acc: 0, last: performance.now(), focus: View.opts.focus, R: {}, fx: new Map(), full: false, order, cap: '' }; View.opts.focus = -1; View.resetAnims();
+  }
+  function reelStop() { if (!reel) return; View.opts.focus = reel.focus; reel = null; $('end').classList.remove('full'); View.resetAnims(); if (S && S.over) View.updateCamera(S, true); }
+  function reelClip(c) { reel.c = c; reel.f = -1; reel.acc = 0; reel.R = {}; reel.fx = new Map(); View.resetAnims(); }
+  function reelNext() { if (reel) reelClip((reel.c + 1) % reel.order.length); }
+  function reelFull(on) { if (!reel) return; reel.full = on; $('end').classList.toggle('full', on); reelClip(reel.c); const b = $(on ? 'reelBackBtn' : 'reelBtn'); if (b && b.focus) b.focus(); }
+  function reelLoad(C, i) {                                  // one saved step becomes the state on screen. The state object and its effects keep their identity, as in a match, so blood, stains and sounds behave the same
+    const P = JSON.parse(C.frames[i]), m = new Map();
+    P.fx = P.fx.map(e => { const t = e.t; e.t = 0; const k = JSON.stringify(e); e.t = t; const o = reel.fx.get(k); if (o) { o.t = t; m.set(k, o); return o; } m.set(k, e); return e; });
+    for (const q of P.fighters) { q.bx = q.x; q.by = q.y; } for (const q of P.projs) { q.bx = q.x; q.by = q.y; }
+    reel.fx = m; Object.assign(reel.R, P); reel.N = i + 1 < C.frames.length ? JSON.parse(C.frames[i + 1]) : null;
+  }
+  function reelCam(C, snap) {                                // the camera stays on the kill: killer and victim until the blow, then the killer and the spot where it happened
+    const R = reel.R, t = C.start + reel.f, e = C.evs.find(q => q.at >= t - 50) || C.evs[C.evs.length - 1], pts = [], K = R.fighters[e.by], V = R.fighters[e.id];
+    if (K && !K.dead) pts.push({ x: K.x, y: K.y });
+    if (V && !V.dead && t <= e.at) pts.push({ x: V.x, y: V.y }); else pts.push({ x: e.x, y: e.y });
+    View.updateCamera({ fighters: pts }, snap);
+  }
+  function reelText(C) {
+    const e = C.evs[C.evs.length - 1], W = Sim.WEAPONS[e.w], nm = id => (reel.R.fighters[id] || {}).name || '?';
+    const bits = [W ? W.name : e.w]; if (e.proj && e.dist > 200) bits.push(Math.round(e.dist / 42) + ' m'); if (e.head) bits.push('headshot'); if (e.air) bits.push('in mid-air');
+    const mine = C.evs.filter(x => x.by === e.by).length; if (mine > 1 || e.dbl) bits.push(mine > 2 ? 'multi kill' : 'double kill');   // only the same fighter's kills count
+    return { head: C === hl.latest ? 'FINAL KILL' : 'HIGHLIGHT ' + (reel.c + 1) + ' OF ' + reel.order.length, names: nm(e.by) + '  \u2192  ' + nm(e.id), bits: bits.join('  \u00b7  ') };
+  }
+  function reelFrame(now) {
+    const C = reel.order[reel.c], dt = Math.min(0.1, (now - reel.last) / 1000); reel.last = now;
+    if (reel.f < 0) { reel.f = 0; reel.acc = 0; reelLoad(C, 0); if (reel.full) Sound.scan(reel.R, View.cam); reel.snap = true; }
+    const slow = C.evs.some(e => { const k = e.at - C.start; return reel.f >= k - 10 && reel.f < k + 8; });     // the blow itself plays in slow motion
+    reel.acc += dt * (slow ? 0.3 : 1);
+    while (reel.acc >= Sim.DT) {                             // otherwise the same speed and the same steps as the match itself
+      reel.acc -= Sim.DT;
+      if (reel.f >= C.frames.length - 1) { reelNext(); return reelFrame(now); }
+      reelLoad(C, ++reel.f); if (reel.full) Sound.scan(reel.R, View.cam);
+    }
+    const P = reel.R, N = reel.N, a = slow && N ? reel.acc / Sim.DT : 0;                                         // in slow motion, bodies and missiles glide between two steps
+    P.fighters.forEach((q, i) => { const n = N && N.fighters[i], ok = a && n && !q.dead && !n.dead && Math.abs(n.x - q.bx) < 60 && Math.abs(n.y - q.by) < 60; q.x = ok ? q.bx + (n.x - q.bx) * a : q.bx; q.y = ok ? q.by + (n.y - q.by) * a : q.by; });
+    for (const q of P.projs) { const n = a && N.projs.find(z => z.id === q.id); q.x = n ? q.bx + (n.x - q.bx) * a : q.bx; q.y = n ? q.by + (n.y - q.by) * a : q.by; }
+    reelCam(C, reel.snap); reel.snap = false;                // once per drawn frame, as in a match: moving it per step made it stutter, most of all in slow motion
+    View.render(P, devices);
+    const T = reelText(C), cam = View.cam;
+    if (!reel.full) {                                         // the window on the end screen: a copy of the picture, the caption as text under it
+      const w = $('reelCv'), hh = Math.round(640 * cam.vh / cam.vw); if (w.height !== hh) w.height = hh;
+      w.getContext('2d').drawImage($('cv'), 0, 0, w.width, w.height);
+      const cap = (C === hl.latest ? 'Final kill' : 'Highlight ' + (reel.c + 1) + ' of ' + reel.order.length) + ':  ' + T.names + '  \u00b7  ' + T.bits;
+      if (cap !== reel.cap) $('reelCap').textContent = reel.cap = cap;
+      return;
+    }
+    const c = $('cv').getContext('2d'), u = Math.min(cam.vh / 720, cam.vw / 880);
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.textAlign = 'center'; c.textBaseline = 'middle';
+    const bw = Math.min(cam.vw - 40 * u, 560 * u), bx = (cam.vw - bw) / 2, by = 72 * u;   // under the name cards, clear of the kill list at the bottom
+    c.fillStyle = 'rgba(12,22,34,.9)'; c.fillRect(bx, by, bw, 78 * u); c.strokeStyle = '#a58b5b'; c.lineWidth = u; c.strokeRect(bx, by, bw, 78 * u);
+    c.fillStyle = '#c6ad79'; c.font = '750 ' + (10.5 * u) + 'px system-ui'; c.fillText(T.head, cam.vw / 2, by + 13 * u);
+    c.fillStyle = '#f9ebce'; c.font = '900 ' + (19 * u) + 'px system-ui'; c.fillText(T.names, cam.vw / 2, by + 33 * u, bw - 20 * u);
+    c.fillStyle = '#d9dfe6'; c.font = '650 ' + (11.5 * u) + 'px system-ui'; c.fillText(T.bits, cam.vw / 2, by + 51 * u, bw - 20 * u);
+    c.fillStyle = 'rgba(217,223,230,.7)'; c.font = '600 ' + (10 * u) + 'px system-ui'; c.fillText('Click or Space: next   Esc: stats', cam.vw / 2, by + 67 * u, bw - 20 * u);
+    c.restore();
+  }
+  addEventListener('keydown', e => { if (!reel || !reel.full || (e.code !== 'Escape' && e.code !== 'Space')) return; e.preventDefault(); e.stopPropagation(); if (e.repeat) return; if (e.code === 'Escape') reelFull(false); else reelNext(); }, true);
+  addEventListener('mousedown', e => { if (reel && reel.full && e.target === $('cv')) { e.preventDefault(); reelNext(); } }, true);
+  function nextMap() {                                       // straight into another arena, picked at random
+    const sel = $(Net.on ? 'onArena' : 'arena'), others = Array.from(sel.options).map(o => o.value).filter(v => v !== sel.value);
+    if (others.length) { sel.value = others[Math.floor(Math.random() * others.length)]; if (sel.onchange) sel.onchange(); }
+    if (Net.on) Net.again(); else startMenu();
+  }
   // ---- the test room: every weapon on its own rack, bots added and removed on the go
   const TEST_WEAPONS = ['sword', 'greatsword', 'axe', 'hammer', 'knife', 'taxe', 'spear', 'pike', 'javelin', 'bow', 'crossbow', 'katana'];
   const DUMMY_AT = { x: 1640, y: 1260 };
@@ -5060,7 +5229,7 @@ const Game = (() => {
   const TMODES = [['fight', 'Fight'], ['still', 'Stand still'], ['block', 'Hold shield']], TLEVELS = ['easy', 'normal', 'hard'];
   let test = null;                                          // set while the test room is open
   function startTest() {
-    curDef = TEST_DEF; devices = [Input.pads().length ? 'padany' : 'kbm', 'none']; View.opts.focus = 0;
+    hlReset(); curDef = TEST_DEF; devices = [Input.pads().length ? 'padany' : 'kbm', 'none']; View.opts.focus = 0;
     Bot.reset(); Bot.seed(Date.now());
     Sim.setLevel(curDef); Bot.setLevel(); View.setTheme(''); View.resetAnims(); View.looks.length = 0;
     View.looks[0] = Studio.look($('look0').value, 0);
@@ -5086,7 +5255,7 @@ const Game = (() => {
   }
   const TEST_DO = {
     add() { if (S.fighters.length >= 8) return; const id = S.fighters.length, f = JSON.parse(JSON.stringify(S.fighters[0]));
-      Object.assign(f, { id, name: 'Bot ' + (++test.bots), color: COLORS[id], slotLabel: id + 1, kills: 0, deaths: 0, dead: true, respawn: 0.05, spawnAt: null, hitIds: [], weapon: 'fists', vx: 0, vy: 0 });
+      Object.assign(f, { id, name: 'Bot ' + (++test.bots), color: COLORS[id], slotLabel: id + 1, kills: 0, deaths: 0, dead: true, respawn: 0.05, spawnAt: null, hitIds: [], weapon: 'fists', vx: 0, vy: 0, st: Sim.newStats() });
       S.fighters.push(f); devices.push('bot'); View.looks[id] = Studio.look('', id); },
     del() { if (S.fighters.length < 3) return; const f = S.fighters.pop(); devices.pop(); View.looks.length = S.fighters.length;
       S.projs = S.projs.filter(p => p.owner !== f.id); },
@@ -5143,7 +5312,7 @@ const Game = (() => {
     if (picks.length < 2) { $('padNote').textContent = 'Pick at least two fighters.'; return false; }
     const waiting = humans.filter(d => padNum(d)>=0 && (!readyPads.has(padNum(d)) || !Input.pads().some(p=>p.index===padNum(d))));
     if(waiting.length){refreshSlots('A selected controller is not ready. Press a button to join, or choose keyboard / bot.');return false;}
-    test = null; testLabels(); devices = picks.map(o => o.d); View.opts.focus = -1;
+    hlReset(); test = null; testLabels(); devices = picks.map(o => o.d); View.opts.focus = -1;
     Input.opts.botLevel = $('botLevel').value; Bot.reset(); Bot.seed(Date.now());
     let pn = 0, bn = 0;
     Sim.setLevel(curDef); Bot.setLevel(); View.setTheme(curDef&&curDef.theme); View.resetAnims(); View.looks.length = 0;
@@ -5161,7 +5330,7 @@ const Game = (() => {
   }
   function startMenu() { curDef = Studio.level($('arena').value); return start(); }
   function startNet(c) {                                   // an online match. The host makes the match here; a guest is handed the host's (c.S)
-    test = null; testLabels(); devices = c.devices; Input.opts.botLevel = c.botLevel || 'normal'; Bot.reset(); Bot.seed(Date.now());
+    hlReset(); test = null; testLabels(); devices = c.devices; Input.opts.botLevel = c.botLevel || 'normal'; Bot.reset(); Bot.seed(Date.now());
     curDef = c.def || null;
     Sim.setLevel(curDef); Bot.setLevel(); View.setTheme(curDef && curDef.theme); View.resetAnims(); View.looks.length = 0;
     c.looks.forEach((l, k) => { View.looks[k] = l || null; });
@@ -5174,9 +5343,9 @@ const Game = (() => {
     running = true; paused = false; acc = 0; last = performance.now();
     return S;
   }
-  function leaveMatch() { test = null; running = false; paused = false; S = null; $('pause').classList.add('hidden'); $('end').classList.add('hidden'); }
+  function leaveMatch() { reelStop(true); test = null; running = false; paused = false; S = null; $('pause').classList.add('hidden'); $('end').classList.add('hidden'); }
   function toMenu() {
-    const wasOver = !!(S && S.over);
+    const wasOver = !!(S && S.over); reelStop(true);
     running = false; paused = false; S = null; $('pause').classList.add('hidden'); $('end').classList.add('hidden');
     if (test) { test = null; Input.opts.botLevel = $('botLevel').value; Studio.toMenu(); fillDevices(); $('menu').classList.add('hidden'); $('home').classList.remove('hidden'); return; }   // the test room was opened from the main menu, so that is where it goes back to
     if (Net.on) { Net.afterMatch(wasOver); return; }         // online: back to the room
@@ -5189,8 +5358,22 @@ const Game = (() => {
     if (!S || !running) return;
     const win = S.winner >= 0 ? S.fighters[S.winner].name.toUpperCase() + ' WINS' : 'DRAW';
     $('endTitle').textContent = win;
-    const rows = S.fighters.slice().sort((a, b) => b.kills - a.kills).map(f => '<tr><td><span class="swatch" style="background:' + f.color + '"></span>' + f.name + '</td><td>' + f.kills + '</td><td>' + f.deaths + '</td></tr>').join('');
-    $('endTable').innerHTML = '<tr><th>Player</th><th>Kills</th><th>Deaths</th></tr>' + rows;
+    const M = v => Math.round(v / 42) + ' m', WN = w => (Sim.WEAPONS[w] ? Sim.WEAPONS[w].name : w), esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const top = st => { let b = '', n = 0; for (const w in st.wk) if (st.wk[w] > n) { n = st.wk[w]; b = w; } return b ? WN(b) + ' (' + n + ')' : '-'; };
+    const F = S.fighters.filter(f => f.st);
+    const rows = F.slice().sort((a, b) => b.kills - a.kills || a.deaths - b.deaths).map(f => { const st = f.st; return '<tr><td style="text-align:left"><span class="swatch" style="background:' + f.color + '"></span>' + esc(f.name) + '</td><td>' + f.kills + '</td><td>' + f.deaths + '</td><td>' + Math.round(st.dmg) + '</td><td>' + st.heads + '</td><td>' + st.best + '</td><td>' + (st.far ? M(st.far) : '-') + '</td><td>' + (st.shots ? Math.round(100 * Math.min(1, st.hits / st.shots)) + '%' : '-') + '</td><td>' + st.sb + '</td><td style="text-align:left">' + top(st) + '</td></tr>'; }).join('');
+    $('endTable').innerHTML = '<tr><th style="text-align:left">Player</th><th>Kills</th><th>Deaths</th><th>Damage</th><th>Headshots</th><th>Best streak</th><th>Longest kill</th><th>Aim</th><th>Shields broken</th><th style="text-align:left">Top weapon</th></tr>' + rows;
+    const best = (fn, min) => { let b = null, v = min; for (const f of F) { const x = fn(f); if (x > v) { v = x; b = f; } } return b; };
+    const aw = [], add = (title, f, note) => { if (f && aw.length < 4) aw.push('<span><b>' + title + '</b>' + esc(f.name) + ' &middot; ' + note + '</span>'); };
+    let f = best(q => q.st.far, 500); if (f) add('Long shot', f, M(f.st.far) + ' with the ' + WN(f.st.farW).toLowerCase());
+    f = best(q => q.st.shots >= 5 ? q.st.hits / q.st.shots : 0, 0.3); if (f) add('Sharpshooter', f, Math.round(100 * Math.min(1, f.st.hits / f.st.shots)) + '% of throws and shots hit');
+    f = best(q => q.st.heads, 2); if (f) add('Headhunter', f, f.st.heads + ' headshots');
+    f = best(q => q.st.best, 2); if (f) add('On a roll', f, f.st.best + ' kills without dying');
+    f = best(q => q.st.sb, 1); if (f) add('Shield wrecker', f, f.st.sb + ' shields broken');
+    f = best(q => q.st.taken, 300); if (f) add('Punching bag', f, Math.round(f.st.taken) + ' damage taken');
+    $('endAwards').innerHTML = aw.join('');
+    $('nextMapBtn').style.display = Net.guest || Studio.testing || $('arena').options.length < 2 ? 'none' : '';
+    if (hl.pend) hlSave(hl.n); $('reelBtn').style.display = $('reelBox').style.display = hl.clips.length ? '' : 'none'; reelStart();
     $('againBtn').style.display = Net.guest ? 'none' : ''; $('endMenuBtn').textContent = Net.on ? 'Room' : 'Menu';
     $('end').classList.remove('hidden');
   }
@@ -5283,7 +5466,7 @@ const Game = (() => {
         if (Net.guest) Net.guestTick(S);
         else if (test) { testBefore(); Sim.step(S, S.fighters.map(testInput)); testAfter(); }
         else { const inputs = S.fighters.map((f, i) => Input.read(devices[i], f, View.cam, i, S)); Sim.step(S, inputs); Net.hostTick(S, inputs); }
-        Sound.scan(S, View.cam);
+        if (!reel) Sound.scan(S, View.cam); hlTick();
         if (S.over && !wasOver) setTimeout(showEnd, 1200);
         acc -= Sim.DT;
       }
@@ -5298,6 +5481,7 @@ const Game = (() => {
     if (padPause && !lastPause) setPause(!paused);
     lastPause = padPause;
     drawn = now; tick(now);
+    if (reel) { reelFrame(now); return; }
     const unshift = Net.guest ? Net.shift(S) : null;         // online guests: corrections from the host glide in instead of jumping
     View.render(S, devices); if (unshift) unshift(); if (test) testDraw();
     if (locked()) { if (wantLock()) drawPointer(); else dropMouse(); }
@@ -5324,7 +5508,7 @@ const Game = (() => {
   $('bindReset').onclick = () => { for (const d of ['kbm', 'pad']) Object.assign(Input.binds[d], Input.DEFAULTS[d]); Input.saveBinds(); drawBinds(); };
   drawBinds();
   $('homeTest').onclick = startTest; for (const [id, k] of [['tAdd', 'add'], ['tDel', 'del'], ['tMode', 'mode'], ['tLevel', 'level'], ['tGod', 'god'], ['tEndless', 'endless'], ['tHeal', 'heal'], ['tReset', 'reset']]) $(id).onclick = () => testDo(k);
-  $('startBtn').onclick = startMenu; $('againBtn').onclick = () => Net.on ? Net.again() : start(); $('endMenuBtn').onclick = toMenu;
+  $('startBtn').onclick = startMenu; $('againBtn').onclick = () => Net.on ? Net.again() : start(); $('endMenuBtn').onclick = toMenu; $('nextMapBtn').onclick = nextMap; $('reelBtn').onclick = () => reelFull(true); $('reelBackBtn').onclick = () => reelFull(false);
   $('resumeBtn').onclick = () => { setPause(false); grabMouse(); }; $('quitBtn').onclick = toMenu;
   addEventListener('keydown', e => { if (e.code === 'Escape' && performance.now() - escPause > 400) setPause($('pause').classList.contains('hidden')); });
   // ---- holding on to the mouse and keyboard during a match
@@ -5402,7 +5586,7 @@ const Studio = (() => {
       const s = $('look' + i), cur = s.value; s.innerHTML = '';
       s.appendChild(new Option('Random fighter', ''));
       for (const c of chars) s.appendChild(new Option(c.name, c.id));
-      s.value = chars.some(c => c.id === cur) ? cur : '';
+      s.value = chars.some(c => c.id === cur) ? cur : ''; diceShow(i);
     });
     const a = $('arena'), cur = a.value; a.innerHTML = '';
     a.appendChild(new Option('The Pavilion', ''));
@@ -5415,6 +5599,14 @@ const Studio = (() => {
   const rnds = load('scruffRandomLooks', []);
   function rndLook(slot) { slot = slot | 0; if (!rnds[slot]) { rnds[slot] = randomize(Object.assign(newChar(), { id: 'rnd' + slot, name: 'Random fighter' })); if (slot < 4) store('scruffRandomLooks', rnds.slice(0, 4)); } return rnds[slot]; }
   const look = (id, slot) => chars.find(c => c.id === id) || rndLook(slot);
+  function reroll(slot) { rnds[slot | 0] = null; return rndLook(slot); }                    // a new random fighter for this slot
+  function diceShow(i) { const b = $('dice' + i); if (b) b.style.display = $('look' + i).value === '' ? '' : 'none'; }
+  [0, 1, 2, 3].forEach(i => {                                // a dice beside each Look list on the Local screen, shown while it says Random fighter
+    const sel = $('look' + i), row = document.createElement('div'), b = document.createElement('button');
+    row.className = 'look-row'; sel.parentNode.insertBefore(row, sel); row.appendChild(sel); row.appendChild(b);
+    b.type = 'button'; b.id = 'dice' + i; b.className = 'dice'; b.textContent = '\u{1F3B2}'; b.title = 'Roll a new random fighter'; b.setAttribute('aria-label', 'Roll a new random fighter');
+    b.onclick = () => reroll(i); sel.addEventListener('change', () => diceShow(i)); diceShow(i);
+  });
   Game.setLookColor(look);
 
   const level=id=>{const c=levels.find(l=>l.id===id&&l.pub),l=PRESETS.find(l=>l.id===id)||(c&&c.pub);return l?asDef(l):null;};
@@ -5980,7 +6172,7 @@ const Studio = (() => {
     const n0 = levels.length; for (let i = levels.length - 1; i >= 0; i--) if (!levels[i].pub && JSON.stringify(levels[i].objs) === base) levels.splice(i, 1);   // the untouched arena older versions made by themselves
     if (ch || levels.length !== n0) saveLevels(); }
   fillLists();
-  return { look, level, arenaPic, fillLists, frame, toMenu, get testing() { return testing; }, backToEditor };
+  return { look, reroll, level, arenaPic, fillLists, frame, toMenu, get testing() { return testing; }, backToEditor };
 })();
 
 /* =====================================================================
@@ -6099,7 +6291,9 @@ const Net = (() => {
         const pick = document.createElement('select'); pick.className = 'on-pick'; pick.setAttribute('aria-label', 'Your fighter');
         for (const o of $('onLook').options) pick.appendChild(new Option(o.textContent, o.value)); pick.value = $('onLook').value;
         pick.onchange = () => { $('onLook').value = pick.value; const s = ws; myLook().catch(() => null).then(l => { if (ws !== s) return; looks[myN] = l; send(role === 'host' ? '*' + JSON.stringify({ t: 'look', n: 0, look: l }) : JSON.stringify({ t: 'look', look: l })); drawRoom(); }); };
-        li.appendChild(pick);
+        const sendLook = pick.onchange, dice = document.createElement('button'); dice.type = 'button'; dice.className = 'dice on-dice'; dice.textContent = '\u{1F3B2}'; dice.title = 'Roll a new random fighter'; dice.setAttribute('aria-label', 'Roll a new random fighter');
+        dice.style.display = pick.value === '' ? '' : 'none'; dice.onclick = () => { Studio.reroll(0); sendLook(); };
+        li.style.position = 'relative'; li.appendChild(dice); li.appendChild(pick);   // the card is too narrow for both in a row: the dice sits on the corner of the picture
         const ctl = document.createElement('select'); ctl.className = 'on-pick'; ctl.setAttribute('aria-label', 'Your controls');
         ctl.appendChild(new Option('Keyboard', 'kbm')); ctl.appendChild(new Option('Controller', 'padany')); ctl.value = dev === 'kbm' ? 'kbm' : 'padany';
         ctl.onchange = () => { dev = ctl.value; devPicked = true; $('onDev').value = dev; };
