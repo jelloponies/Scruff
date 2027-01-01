@@ -252,6 +252,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
       <span class="home-rule" aria-hidden="true"></span>
       <button id="homeCreator"><strong>Character creator</strong></button>
       <button id="homeEditor"><strong>Level editor</strong></button>
+      <button id="homeTut"><strong>Tutorial</strong></button>
       <button id="homeTest"><strong>Test room</strong></button>
       <button id="homeOptions"><strong>Options</strong></button>
       <button id="homeFs"><strong>Fullscreen</strong></button>
@@ -3705,7 +3706,7 @@ const View = (() => {
     ctx.textAlign='center';ctx.font='900 '+(21*u)+'px system-ui';ctx.fillStyle='#f9ebce';
     if(S.timed){const secs=Math.ceil(S.timeLeft);ctx.fillText(Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'),W/2,y+17*u);}
     else ctx.fillText('SCRUFF',W/2,y+17*u);
-    ctx.font='750 '+(10*u)+'px system-ui';ctx.fillStyle='#c6ad79';ctx.fillText(S.test?'TEST ROOM':S.killLimit?'FIRST TO '+S.killLimit:'FREE FOR ALL',W/2,y+34*u);
+    ctx.font='750 '+(10*u)+'px system-ui';ctx.fillStyle='#c6ad79';ctx.fillText(S.tut?'TUTORIAL':S.test?'TEST ROOM':S.killLimit?'FIRST TO '+S.killLimit:'FREE FOR ALL',W/2,y+34*u);
     ctx.font='600 '+(13*u)+'px system-ui';ctx.textAlign='center';
     S.feed.forEach((m,i)=>{const fy=H-(26+(S.feed.length-1-i)*22)*u,tw=ctx.measureText(m.text).width+18*u;ctx.globalAlpha=Math.max(0,Math.min(1,5-m.t));card((W-tw)/2,fy-9*u,tw,18*u,'rgba(12,22,34,.78)',null);ctx.fillStyle='#f0e8d7';ctx.fillText(m.text,W/2,fy);});
     ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
@@ -5904,7 +5905,7 @@ const Game = (() => {
   }
   // ---- the test room: every weapon on its own rack, bots added and removed on the go
   const TEST_WEAPONS = ['sword', 'greatsword', 'axe', 'hammer', 'knife', 'taxe', 'spear', 'pike', 'javelin', 'bow', 'crossbow', 'katana'];
-  const DUMMY_AT = { x: 1640, y: 1260 };
+  const DUMMY_AT = { x: 1640, y: 1260 }, DUMMY_HOME = DUMMY_AT;
   const TEST_DEF = {
     solids: [{ x: 880, y: 660, w: 520, h: 60 }, { x: 2280, y: 1000, w: 320, h: 260 }],     // a roof slab to throw at, a tower on the right
     oneways: [{ x: 1480, y: 1090, w: 280 }, { x: 1560, y: 900, w: 300 }, { x: 2320, y: 760, w: 280 }, { x: 1900, y: 620, w: 260 }],
@@ -5916,6 +5917,87 @@ const Game = (() => {
     weaponSpots: TEST_WEAPONS.map((type, i) => ({ x: 220 + i * 108, y: 1260, type })),
     theme: '',
   };
+  // ---- the tutorial: one move at a time on a small map, each lesson passed by doing the move for real
+  const TUT_DEF = {
+    solids: [{ x: 2040, y: 900, w: 60, h: 360 }], oneways: [{ x: 560, y: 1020, w: 240 }], ramps: [], ladders: [],
+    decos: [{ k: 'lantern', x: 680, y: 1032, s: 0.9, f: 0 }, { k: 'banner', x: 1660, y: 1060, s: 1, f: 0 }],
+    spawns: [{ x: 260, y: 1260 }, { x: 1900, y: 1260 }],
+    weaponSpots: [{ x: 1000, y: 1260, type: 'sword' }, { x: 1180, y: 1260, type: 'bow' }], theme: '',
+  };
+  const TUT_DUMMY = { x: 1500, y: 1260 }, LEDGE = TUT_DEF.oneways[0];
+  const key = a => { const pad = devices[0] !== 'kbm', B = Input.binds[pad ? 'pad' : 'kbm']; return B[a] ? Input.bindName(B[a]) : 'Left stick'; };
+  const stick = () => devices[0] !== 'kbm';
+  // text: what to do, with the buttons of the device in use; at: where the arrow points; done(P, T): true once the move has really been made
+  const LESSONS = [
+    { title: 'Move and jump', text: () => [stick() ? 'Walk with the left stick.' : 'Walk with ' + key('left') + ' and ' + key('right') + '.', 'Jump with ' + key('jump') + '.'], done: (P, T) => T.walked > 200 && T.jumps > 0 },
+    { title: 'Roll', text: () => ['Press ' + key('roll') + ' while walking to roll.', 'A roll takes you under blows and arrows.'], done: (P, T) => T.rolls > 0 },
+    { title: 'Roll in the air to get higher', at: () => ({ x: LEDGE.x + LEDGE.w / 2, y: LEDGE.y }), text: () => ['A jump alone does not reach the ledge. Stand under it, jump,', 'then press ' + key('roll') + ' in the air without holding a direction: you are thrown upward.'], done: P => P.ground && Math.abs(P.y - LEDGE.y) < 3 && P.x > LEDGE.x && P.x < LEDGE.x + LEDGE.w },
+    { title: 'Pick up a weapon', at: () => ({ x: 1000, y: 1180 }), text: () => [stick() ? 'Drop through the ledge by holding the left stick down.' : 'Drop through the ledge with ' + key('down') + '.', 'Stand at the sword and press ' + key('use') + '.'], done: P => P.weapon !== 'fists' && !Sim.WEAPONS[P.weapon].ranged },
+    { title: 'Attack', at: () => ({ x: TUT_DUMMY.x, y: 1150 }), text: () => ['Aim with ' + (stick() ? 'the right stick' : 'the mouse') + ' and press ' + key('attack') + '.', 'Hit the dummy twice.'], done: (P, T) => T.melee >= 2 },
+    { title: 'Charged attack', at: () => ({ x: TUT_DUMMY.x, y: 1150 }), text: () => ['Hold ' + key('attack') + ' until the aim mark turns gold, then let go.', 'A charged blow hits much harder. Land one on the dummy.'], done: (P, T) => T.charged > 0 },
+    { title: 'Block', text: () => ['Your sparring partner is coming. Hold ' + key('block') + ' and face them', 'to raise your shield. Block two blows.'], spar: true, done: (P, T) => T.blocks >= 2 },
+    { title: 'Throw your weapon', at: () => ({ x: TUT_DUMMY.x, y: 1150 }), text: () => ['Hold ' + key('throw') + ' to wind up and let go to throw. Hit the dummy from a distance.', 'Out of weapons? Take a new sword from the rack.'], done: (P, T) => T.thrown > 0 },
+    { title: 'Bow', at: P => P.weapon === 'bow' ? { x: TUT_DUMMY.x, y: 1150 } : { x: 1180, y: 1180 }, text: () => ['Pick up the bow with ' + key('use') + '. Hold ' + key('throw') + ' to draw, let go to shoot.', 'Arrows drop on the way, so aim a little high. Hit the dummy.'], done: (P, T) => T.shot > 0 },
+    { title: 'That is everything', text: () => ['You know all the moves. Stay and practise as long as you like.', (stick() ? 'Start' : 'Esc') + ' opens the menu to leave.'], done: () => false },
+  ];
+  function startTutorial() {
+    const keepTest = test; test = null;
+    hlReset(); curDef = TUT_DEF; devices = [Input.pads().length ? 'padany' : 'kbm', 'none', 'bot']; View.opts.focus = 0;
+    Bot.reset(); Sim.setLevel(curDef); Bot.setLevel(); View.setTheme(''); View.resetAnims(); View.looks.length = 0;
+    View.looks[0] = Studio.look($('look0').value, 0); View.looks[1] = null; View.looks[2] = Studio.look('', 2);
+    S = Sim.create({ players: [{ name: ($('nm0').value.trim() || 'Player 1').slice(0, 12), color: (View.looks[0] && View.looks[0].color) || COLORS[0] }, { name: 'Dummy', color: '#b9c2cc' }, { name: 'Partner', color: COLORS[2] }],
+      killLimit: 0, timeLimit: 0, damage: +OPT.oDamage / 50, headshot: +OPT.oHead / 100, respawn: 1, weaponTime: 1, seed: (Date.now() & 0x7fffffff) });
+    S.test = true; S.noDeath = true; S.tut = true;
+    Object.assign(S.fighters[0], { slotLabel: 1, x: 260, y: 1260, aim: 0, weapon: 'fists', dur: 0, protect: 0 });
+    Object.assign(S.fighters[1], { slotLabel: 2, dummy: true, x: TUT_DUMMY.x, y: TUT_DUMMY.y, aim: Math.PI, weapon: 'fists', dur: 0, protect: 0 });
+    Object.assign(S.fighters[2], { slotLabel: 3, x: 1900, y: 1260, aim: Math.PI, protect: 0 });
+    test = { mode: 1, god: true, endless: false, level: 0, hurtAt: [], nums: [], seen: new WeakSet(), bots: 1, dummyAt: TUT_DUMMY,
+      tut: { step: 0, wait: 0, walked: 0, jumps: 0, rolls: 0, melee: 0, charged: 0, blocks: 0, thrown: 0, shot: 0, wasGround: true, wasRoll: false, seen: new WeakSet(), t: 0 } };
+    View.updateCamera(S, true);
+    for (const id of ['menu', 'home', 'end', 'pause']) $(id).classList.add('hidden');
+    running = true; paused = false; acc = 0; last = performance.now(); testLabels();
+    return true;
+  }
+  function tutInput(f, i) {                                  // the dummy stands; the partner waits at its post and comes over to swing only in the blocking lesson
+    const P = S.fighters[0], T = test.tut, spar = LESSONS[T.step].spar && !T.wait;
+    if (devices[i] !== 'bot') return Input.read(devices[i], f, View.cam, i, S);
+    const away = P.x < TUT_DUMMY.x ? -78 : 78, side = P.x + away < 90 || P.x + away > 1990 ? -away : away;   // stands on the side away from the dummy, so the two are not in one spot
+    const goal = spar ? P.x + side : 1900, dx = goal - f.x, near = spar && Math.abs(P.x - f.x) < 96 && Math.abs(P.y - f.y) < 60;
+    return { mx: Math.abs(dx) > 14 ? Math.sign(dx) * (spar ? 0.7 : 1) : 0, my: 0, aim: spar ? Math.atan2((P.y - 44) - (f.y - Sim.SHOULDER), P.x - f.x) : Math.PI, jump: false, block: false, throw: false, roll: false, use: false, attack: near && S.tick % 84 < 3 };
+  }
+  function tutAfter() {                                      // counts what the player really did, and moves on when a lesson's move is made
+    const T = test.tut, P = S.fighters[0], D = S.fighters[1], B = S.fighters[2]; T.t += Sim.DT;
+    if (P.ground) T.walked += Math.abs(P.vx) * Sim.DT;
+    if (T.wasGround && !P.ground && P.vy < -100 && !P.onLadder) T.jumps++;
+    if (P.roll > 0 && !T.wasRoll) T.rolls++;
+    T.wasGround = P.ground; T.wasRoll = P.roll > 0;
+    for (const e of S.fx) {
+      if (T.seen.has(e)) continue; T.seen.add(e);
+      if (e.kind === 'hit' && Math.abs(e.x - D.x) < 4 && Math.abs(e.y - (D.y - 36)) < 4) {
+        if (!e.proj) { T.melee++; if (P.mult >= 1.7) T.charged++; }
+        else if (Sim.WEAPONS[e.w] && Sim.WEAPONS[e.w].ranged) T.shot++; else T.thrown++;
+      }
+      if (e.kind === 'block' && e.defender === 0) T.blocks++;
+    }
+    P.shield = Sim.SHIELD_HP; B.shield = Sim.SHIELD_HP; if (B.weapon !== 'sword') { B.weapon = 'sword'; B.dur = Sim.WEAPONS.sword.dur; }
+    const L = LESSONS[T.step];
+    if (T.wait > 0) { if ((T.wait -= Sim.DT) <= 0) { T.wait = 0; T.step++; Object.assign(T, { walked: 0, jumps: 0, rolls: 0, melee: 0, charged: 0, blocks: 0, thrown: 0, shot: 0, t: 0 }); } }
+    else if (T.step < LESSONS.length - 1 && L.done(P, T)) T.wait = 1.1;
+  }
+  function tutDraw(c, cam, u) {                              // the lesson card at the top, and an arrow over what the lesson is about
+    const T = test.tut, L = LESSONS[T.step], P = S.fighters[0], lines = L.text(), ok = T.wait > 0, last = T.step === LESSONS.length - 1;
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = 1;
+    c.font = '800 ' + (17 * u) + 'px system-ui'; let w = c.measureText(L.title).width + 90 * u;
+    c.font = '600 ' + (13 * u) + 'px system-ui'; for (const l of lines) w = Math.max(w, c.measureText(l).width);
+    w += 44 * u; const h = (58 + lines.length * 19) * u, x = cam.vw / 2 - w / 2, y = 74 * u;
+    c.fillStyle = 'rgba(12,22,34,.86)'; c.fillRect(x, y, w, h); c.fillStyle = ok || last ? '#7bd88f' : '#e8bd6a'; c.fillRect(x, y, w, 3 * u);
+    c.font = '750 ' + (10.5 * u) + 'px system-ui'; c.fillStyle = '#9fb0c2'; c.fillText(last ? 'TUTORIAL COMPLETE' : 'LESSON ' + (T.step + 1) + ' OF ' + (LESSONS.length - 1), cam.vw / 2, y + 15 * u);
+    c.font = '800 ' + (17 * u) + 'px system-ui'; c.fillStyle = ok ? '#7bd88f' : '#fff4d6'; c.fillText(ok ? L.title + '  \u2713' : L.title, cam.vw / 2, y + 36 * u);
+    c.font = '600 ' + (13 * u) + 'px system-ui'; c.fillStyle = '#d9dfe6'; lines.forEach((l, i) => c.fillText(l, cam.vw / 2, y + (60 + i * 19) * u));
+    const at = !ok && L.at && L.at(P);
+    if (at) { const ax = clamp((at.x - cam.x) * cam.z + cam.vw / 2, 24 * u, cam.vw - 24 * u),   // kept on screen, so it still shows the way when its target is out of view
+      ay = (at.y - cam.y) * cam.z + cam.vh / 2 - (8 + 5 * Math.sin(T.t * 5)) * u; c.fillStyle = '#e8bd6a'; c.strokeStyle = '#0a0d12'; c.lineWidth = 2.5 * u; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax - 11 * u, ay - 17 * u); c.lineTo(ax + 11 * u, ay - 17 * u); c.closePath(); c.stroke(); c.fill(); }
+  }
   const TMODES = [['fight', 'Fight'], ['still', 'Stand still'], ['block', 'Hold shield']], TLEVELS = ['easy', 'normal', 'hard'];
   let test = null;                                          // set while the test room is open
   function startTest() {
@@ -5936,7 +6018,7 @@ const Game = (() => {
     return true;
   }
   function testLabels() {
-    const on = !!test; $('testBox').classList.toggle('hidden', !on); $('pause').querySelector('.panel').classList.toggle('test', on);
+    const on = !!test && !test.tut; $('testBox').classList.toggle('hidden', !on); $('pause').querySelector('.panel').classList.toggle('test', on);
     if (!on || !S) return;
     const n = S.fighters.length - 2;
     $('tAdd').textContent = 'Add a bot (' + n + ' of 6)'; $('tDel').textContent = 'Remove a bot';
@@ -5956,8 +6038,9 @@ const Game = (() => {
     heal() { for (const f of S.fighters) if (!f.dead) { f.hp = 100; f.shield = Sim.SHIELD_HP; } },
     reset() { startTest(); },
   };
-  function testDo(k) { if (!test || !S) return; TEST_DO[k](); testLabels(); }
+  function testDo(k) { if (!test || test.tut || !S) return; TEST_DO[k](); testLabels(); }
   function testInput(f, i) {                                 // what a bot does in the test room when it is not told to fight
+    if (test.tut) return tutInput(f, i);
     const m = TMODES[test.mode][0], p = S.fighters[0];
     if (devices[i] !== 'bot' || m === 'fight') return Input.read(devices[i], f, View.cam, i, S);
     return { mx: 0, my: 0, aim: Math.atan2(p.y - f.y, p.x - f.x), block: m === 'block' };
@@ -5979,12 +6062,14 @@ const Game = (() => {
     S.fighters.forEach((f, i) => {
       const quiet = S.tick - (test.hurtAt[i] || 0) > 90;
       if ((test.god || f.dummy) && !f.dead && f.hp < 100 && quiet) f.hp = 100;                      // health comes back a moment after the last hit
+      const DUMMY_AT = test.dummyAt || DUMMY_HOME;
       if (f.dummy && quiet && (Math.abs(f.x - DUMMY_AT.x) > 6 || Math.abs(f.y - DUMMY_AT.y) > 6)) Object.assign(f, { x: DUMMY_AT.x, y: DUMMY_AT.y, vx: 0, vy: 0, aim: Math.PI, down: 0 });   // and the dummy goes back to its spot
       if (f.dummy) { f.shield = Sim.SHIELD_HP; if (f.weapon !== 'fists') f.weapon = 'fists'; }
       const w = Sim.WEAPONS[f.weapon];
       if (test.endless && w && !f.dead) { if (w.dur) f.dur = w.dur; if (w.ranged) f.ammo = w.ammo; if (w.count) f.count = w.count; }
     });
     for (let i = test.nums.length - 1; i >= 0; i--) if ((test.nums[i].t += Sim.DT) > 1.1) test.nums.splice(i, 1);
+    if (test.tut) tutAfter();
   }
   function testDraw() {                                      // damage numbers over whoever was hit, and the keys along the bottom
     const c = $('cv').getContext('2d'), cam = View.cam, u = Math.min(cam.vh / 720, cam.vw / 880);
@@ -5994,6 +6079,7 @@ const Game = (() => {
       c.globalAlpha = Math.min(1, (1.1 - n.t) * 3); c.font = '900 ' + (19 * u) + 'px system-ui'; c.lineWidth = 4 * u; c.strokeStyle = '#0a0d12'; c.fillStyle = n.dead ? '#ff6a5a' : '#fff4d6';
       const t = '-' + n.v + (n.head ? ' head' : '') + (n.dead ? ' dead' : ''); c.strokeText(t, x, y); c.fillText(t, x, y);
     }
+    if (test.tut) { tutDraw(c, cam, u); c.restore(); return; }
     c.globalAlpha = 1; c.textAlign = 'left'; c.font = '650 ' + (11.5 * u) + 'px system-ui';
     const pad = devices[0] !== 'kbm', txt = pad ? 'Start: bots and test settings' : 'F1 add bot   F2 remove bot   F3 bots: ' + TMODES[test.mode][1].toLowerCase() + '   F4 nobody dies: ' + (test.god ? 'on' : 'off') + '   Esc: more';
     const tw = c.measureText(txt).width + 16 * u; c.fillStyle = 'rgba(12,22,34,.78)'; c.fillRect(14 * u, 68 * u, tw, 20 * u); c.fillStyle = '#d9dfe6'; c.fillText(txt, 22 * u, 78 * u);   // under the name cards, clear of the kill list at the bottom
@@ -6222,7 +6308,7 @@ const Game = (() => {
     $('menu').classList.remove('hidden'); };
   $('bindReset').onclick = () => { for (const d of ['kbm', 'pad']) Object.assign(Input.binds[d], Input.DEFAULTS[d]); Input.saveBinds(); drawBinds(); };
   drawBinds();
-  $('homeTest').onclick = startTest; for (const [id, k] of [['tAdd', 'add'], ['tDel', 'del'], ['tMode', 'mode'], ['tLevel', 'level'], ['tGod', 'god'], ['tEndless', 'endless'], ['tHeal', 'heal'], ['tReset', 'reset']]) $(id).onclick = () => testDo(k);
+  $('homeTest').onclick = startTest; $('homeTut').onclick = startTutorial; for (const [id, k] of [['tAdd', 'add'], ['tDel', 'del'], ['tMode', 'mode'], ['tLevel', 'level'], ['tGod', 'god'], ['tEndless', 'endless'], ['tHeal', 'heal'], ['tReset', 'reset']]) $(id).onclick = () => testDo(k);
   $('startBtn').onclick = startMenu; $('againBtn').onclick = () => Net.on ? Net.again() : start(); $('endMenuBtn').onclick = toMenu; $('nextMapBtn').onclick = nextMap; $('reelBtn').onclick = () => reelFull(true); $('reelBackBtn').onclick = () => reelFull(false);
   $('resumeBtn').onclick = () => { setPause(false); grabMouse(); }; $('quitBtn').onclick = toMenu;
   addEventListener('keydown', e => {                         // Esc: one step back in a menu; in a match it opens and closes the pause menu
@@ -6278,7 +6364,7 @@ const Game = (() => {
   fillDevices();
   requestAnimationFrame(frame);
 
-  return { start: startMenu, startWith(def) { curDef = def; return start(); }, COLORS, get running() { return running; }, toMenu, menuNav, refreshSlots, setLookColor(fn){lookColor=fn;}, get S() { return S; }, set S(v) { S = v; }, get devices() { return devices; }, set devices(v) { devices = v; }, stop() { running = false; }, startNet, leaveMatch, tick, syncMatchSet, get drawn() { return drawn; } };
+  return { start: startMenu, startWith(def) { curDef = def; return start(); }, get tut() { return test && test.tut; }, COLORS, get running() { return running; }, toMenu, menuNav, refreshSlots, setLookColor(fn){lookColor=fn;}, get S() { return S; }, set S(v) { S = v; }, get devices() { return devices; }, set devices(v) { devices = v; }, stop() { running = false; }, startNet, leaveMatch, tick, syncMatchSet, get drawn() { return drawn; } };
 })();
 
 /* =====================================================================
