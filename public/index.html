@@ -297,6 +297,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
             <div class="cell"><label for="onTime">Time limit</label><select id="onTime"><option value="0">None</option><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select></div>
             <div class="cell"><label for="onBots">Bots</label><select id="onBots"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
             <div class="cell"><label for="onBotLevel">Bot skill</label><select id="onBotLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="brutal">Brutal</option></select></div>
+            <div class="cell"><label for="onFair" title="Shared: everyone's presses count from the moment they were pressed, so the host has no head start. Host first: the old way, where the host has no delay and guests have all of it.">Online delay</label><select id="onFair"><option value="shared" selected>Shared</option><option value="host">Host first</option></select></div>
             <div class="cell"><label for="n_oDamage">Damage taken</label><select id="n_oDamage"></select></div>
             <div class="cell"><label for="n_oRespawn">Respawn time</label><select id="n_oRespawn"></select></div>
             <div class="cell"><label for="n_oWeapons">Weapons after</label><select id="n_oWeapons"></select></div>
@@ -436,14 +437,16 @@ const Sim = (() => {
   const RUN = 300, SPRINT = 440, BACKPEDAL = 200;          // top speeds: run, built-up sprint, moving against your aim
   const ACC_GROUND = 1900, FRICTION = 1700, BRAKE = 3000;  // push while running, slide when letting go, skid when reversing
   const ACC_AIR = 750, SPRINT_BUILD = 1.1;                 // weak steering in the air; seconds of running to reach a sprint
-  const MOMENTUM_DMG = 0.35, MOMENTUM_SPEED = 450;         // up to +35% damage for a hit delivered at speed
+  //         // up to +35% damage for a hit delivered at speed
   const EVADE = { on: true, time: 0.17, speed: 900, safe: 0.03, rec: 0.1, out: 540, add: 120, air: 620, glide: 0.1 };   // the dash: a short burst sideways that blows and shots pass through. on: false brings back the old roll (and its upward roll on the same button)
   const SHOVE = { wind: 0.08, time: 0.2, rec: 0.42, reach: 62, dmg: 6, push: 430, guard: 240, bash: 560, bashRec: 0.3 };   // two-handers have no shield: the block button shoves instead
   const KNOCKDOWN_DMG = 38, KNOCKDOWN_TIME = 0.8;          // a hit this hard floors the target
   const SLOPE_PULL = 950, STEP_UP = 16, STICK = 14;        // slopes speed you up downhill and slow you uphill
   const AIR_ROLL = 620, AIR_ROLL_UP = 860, AIR_ROLL_LIFT = 320, AIR_ROLL_STEER = 2600;   // one roll per time in the air; no stick = straight up; steerable
   const HEADSHOT = 1.5, HEAD_Y = 57;                       // hits on the head (the top of the body, above HEAD_Y) do this much more
-  const THROW_WIND = 0.12, THROW_MAX = 0.6;               // a throw is wound up; holding the button longer throws harder
+  const THROW_WIND = 0.12;
+  const RULES = { charge: 0.7, throwTime: 0.6, momDmg: 0.35, momSpeed: 450 };   // damage rules for every weapon, open to the weapon console: seconds to a full charge, seconds to a full throw, and the most extra damage for a blow delivered at speed (and the speed that earns all of it)
+  //               // a throw is wound up; holding the button longer throws harder
   const DASH_SPEED = 950, DASH_TIME = 0.2;                 // the katana's charged cut: about 190 px in a fifth of a second
   const HW = 13, H = 76, SHOULDER = 54, SHIELD_OUT = 27;      // SHIELD_OUT: how far in front of the shoulder a raised shield is held (as drawn)
   const SPAWN_WARN = 1, RESPAWN = 2.5, PROTECT = 1.5, SHIELD_HP = 90, SPAWNER_TIME = 7;
@@ -513,7 +516,7 @@ const Sim = (() => {
     }
     return { body, head, legs, trunk };
   }
-  const SWING_TIME = 0.10, CHARGE_MAX = 0.7, BLOCK_ARC = 1.05, DROPPED_LIFE = 20, EMPTY_LIFE = 4;   // an empty bow lies only a few seconds
+  const SWING_TIME = 0.10, BLOCK_ARC = 1.05, DROPPED_LIFE = 20, EMPTY_LIFE = 4;   // an empty bow lies only a few seconds
 
   // arc = half-angle of the hit cone around the aim direction
   const WEAPONS = {
@@ -531,6 +534,7 @@ const Sim = (() => {
     bow:     { name: 'Bow',     ranged: true, shot: 'arrow', ammo: 5, maxAmmo: 10, minDraw: 0.15, dmgMin: 5, dmgMax: 20, spdMin: 750, spdMax: 1550, rec: 0.25, throwDmg: 8, throwSpeed: 800, spin: true, dmg: 10, reach: 44, arc: 0.8, kb: 160, lunge: 110, headMult: 2.5 },
     crossbow: { name: 'Crossbow', ranged: true, instant: true, shot: 'bolt', ammo: 5, maxAmmo: 8, shotDmg: 30, shotSpeed: 1750, shotGrav: 350, rec: 1.2, throwDmg: 8, throwSpeed: 800, spin: true, dmg: 10, reach: 44, arc: 0.8, kb: 160, lunge: 110, headMult: 2 },   // no drawing: one hard flat shot on the press, then a slow reload
   };
+  for (const k in WEAPONS) { const w = WEAPONS[k]; if (w.chargeMult == null) w.chargeMult = 2; if (w.quickThrow == null) w.quickThrow = 0.5; }   // per weapon: what a full charge multiplies a tap's damage by, and how much of the full throw damage the quickest throw does
   for (const k in WEAPONS) if (WEAPONS[k].headMult == null) WEAPONS[k].headMult = HEADSHOT;   // every weapon has its own headshot multiplier; 1.5 unless set
   const DROP_TABLE = ['spear', 'spear', 'bow', 'bow', 'javelin', 'javelin', 'axe', 'axe', 'knife', 'knife', 'greatsword', 'greatsword', 'pike', 'pike', 'crossbow', 'crossbow', 'taxe', 'taxe', 'katana', 'katana', 'hammer'];   // no shield pick-up and no plain sword: everyone starts each life with both
 
@@ -850,7 +854,7 @@ const Sim = (() => {
       if (ghost) { f.hitIds.push(t.id); S.fx.push({ kind: 'whiff', x: at ? at.x : t.x, y: at ? at.y : t.y - 44, t: 0 }); continue; }   // dodged: this blow cannot catch them later either
       if (t.down > 0) head = false;
       f.hitIds.push(t.id);
-      const dmg = Math.round((f.dash ? w.dashDmg : w.dmg * f.mult) * f.mom); if (f.dash) f.dashHit = true;
+      const dmg = Math.round((f.dash ? w.dashDmg : w.dmg * (1 + (f.mult - 1) * (w.chargeMult - 1))) * f.mom);   // f.mult runs 1 (tap) to 2 (full charge); the weapon says what a full charge is worth if (f.dash) f.dashHit = true;
       SRC = { by: f.id, w: f.weapon, x: f.x, y: f.y, proj: false, angle:f.swingAim,contactX:at?at.x:t.x,contactY:at?at.y:t.y-44 };
       if (blocks(t, ox, oy)) {
         shieldHit(S, t, w.shieldBreak ? Math.max(t.shield, 1) : dmg * 0.7 * (w.shieldMult || 1), f.x);
@@ -871,7 +875,7 @@ const Sim = (() => {
     const ox = f.x + Math.cos(f.aim) * 20, oy = f.y - SHOULDER + Math.sin(f.aim) * 20;
     S.projs.push({
       id: S.nextId++, kind: type, x: ox, y: oy, ox: f.x, oy: f.y, vx: Math.cos(f.aim) * sp + f.vx * 0.8, vy: Math.sin(f.aim) * sp + f.vy * 0.4, base: sp,
-      rot: f.aim, spin: w.spin ? 18 * f.facing : 0, owner: f.id, dmg: Math.round(w.throwDmg * (0.5 + 0.5 * k)), dur: f.dur, ammo: f.ammo, life: 4, grav: w.throwGrav || 950, head: w.headMult || 0,
+      rot: f.aim, spin: w.spin ? 18 * f.facing : 0, owner: f.id, dmg: Math.round(w.throwDmg * (w.quickThrow + (1 - w.quickThrow) * k)), dur: f.dur, ammo: f.ammo, life: 4, grav: w.throwGrav || 950, head: w.headMult || 0,
     });
     if (w.count && f.count > 1) f.count--;
     else { f.weapon = 'fists'; f.dur = 0; f.ammo = 0; f.count = 0; }
@@ -879,7 +883,7 @@ const Sim = (() => {
   }
 
   function fireArrow(S, f, draw) {                        // an arrow from a drawn bow, or a bolt from a crossbow (always full strength)
-    const w = WEAPONS[f.weapon], k = w.instant ? 1 : clamp((draw - w.minDraw) / (CHARGE_MAX - w.minDraw), 0, 1);
+    const w = WEAPONS[f.weapon], k = w.instant ? 1 : clamp((draw - w.minDraw) / (RULES.charge - w.minDraw), 0, 1);
     const sp = w.instant ? w.shotSpeed : w.spdMin + (w.spdMax - w.spdMin) * k;
     S.projs.push({
       ox: f.x, oy: f.y,
@@ -971,25 +975,25 @@ const Sim = (() => {
       f.pt += DT;
       if (!w.ranged || inp.block) { f.phase = 'idle'; f.pt = 0; }
       else if (!inp.throw) {
-        if (f.pt >= w.minDraw) { fireArrow(S, f, Math.min(f.pt, CHARGE_MAX)); f.phase = 'recover'; f.pt = w.rec; if (f.ammo <= 0) dropWeapon(S, f); }   // out of arrows: the bow is let go
+        if (f.pt >= w.minDraw) { fireArrow(S, f, Math.min(f.pt, RULES.charge)); f.phase = 'recover'; f.pt = w.rec; if (f.ammo <= 0) dropWeapon(S, f); }   // out of arrows: the bow is let go
         else { f.phase = 'idle'; f.pt = 0; }
       }
     } else if (f.phase === 'wind') {                              // winding up a throw: let go to throw, harder the longer it was held
       f.pt += DT;
       if (f.weapon === 'fists' || inp.block) { f.phase = 'idle'; f.pt = 0; }   // block calls the throw off
-      else if (!inp.throw && f.pt >= THROW_WIND) throwWeapon(S, f, clamp((f.pt - THROW_WIND) / (THROW_MAX - THROW_WIND), 0, 1));
+      else if (!inp.throw && f.pt >= THROW_WIND) throwWeapon(S, f, clamp((f.pt - THROW_WIND) / (RULES.throwTime - THROW_WIND), 0, 1));
     } else if (f.phase === 'charge') {
       f.pt += DT;
       if (!inp.attack) f.rel = true;
       if (eThrow && f.weapon !== 'fists' && (!w.ranged || f.ammo > 0)) startThrow();
       else {
         const wind = w.wind || 0.1;
-        if ((f.rel && f.pt >= wind) || f.pt >= wind + CHARGE_MAX + 0.2) {
-          f.mult = 1 + clamp((f.pt - wind - 0.08) / (CHARGE_MAX - 0.08), 0, 1); // a tap is never a charged hit
+        if ((f.rel && f.pt >= wind) || f.pt >= wind + RULES.charge + 0.2) {
+          f.mult = 1 + clamp((f.pt - wind - 0.08) / (RULES.charge - 0.08), 0, 1); // a tap is never a charged hit
           f.phase = 'swing'; f.pt = 0; f.hitIds = []; f.swingAim = f.aim; f.recoil = 0;
           // speed toward the target adds damage; then the swing itself throws the body forward
           const closing = f.vx * Math.cos(f.aim) + f.vy * Math.sin(f.aim);
-          f.mom = 1 + clamp(closing / MOMENTUM_SPEED, 0, 1) * MOMENTUM_DMG;
+          f.mom = 1 + clamp(closing / RULES.momSpeed, 0, 1) * RULES.momDmg;
           f.dash = w.dashDmg && f.mult >= 1.5 ? (Math.cos(f.aim) >= 0 ? 1 : -1) : 0;     // a charged katana cut: a dash, 1 = to the right
           if (f.dash) f.dashHit = false;
           else if (f.ground) f.vx += Math.cos(f.aim) * (w.lunge || 0) * (0.6 + 0.4 * f.mult);
@@ -1175,7 +1179,7 @@ const Sim = (() => {
     if (S.timed && !S.over) { S.timeLeft -= DT; if (S.timeLeft <= 0) { S.timeLeft = 0; endMatch(S); } }
   }
 
-  return { pickTarget, newStats, setLevel, groundY, rampY, pointInSolid, THROW_WIND, THROW_MAX, DT, ARENA, LEVEL, WEAPONS, DROP_TABLE, BOX, EVADE, shapes, blade, SHIELD_OUT, H, HW, SHOULDER, SHIELD_HP, CHARGE_MAX, SWING_TIME, ROLL_TIME, RUN, SPRINT, KNOCKDOWN_TIME, create, step, angDiff, G };
+  return { pickTarget, newStats, setLevel, groundY, rampY, pointInSolid, THROW_WIND, get THROW_MAX() { return RULES.throwTime; }, RULES, DT, ARENA, LEVEL, WEAPONS, DROP_TABLE, BOX, EVADE, shapes, blade, SHIELD_OUT, H, HW, SHOULDER, SHIELD_HP, get CHARGE_MAX() { return RULES.charge; }, SWING_TIME, ROLL_TIME, RUN, SPRINT, KNOCKDOWN_TIME, create, step, angDiff, G };
 })();
 
 /* =====================================================================
@@ -1189,7 +1193,7 @@ const Sim = (() => {
    wobbles, it rests between attacks. Those limits are the difficulty.
    ===================================================================== */
 const Bot = (() => {
-  const { LEVEL, WEAPONS, HW, SHOULDER, CHARGE_MAX, THROW_MAX, rampY, pointInSolid } = Sim;
+  const { LEVEL, WEAPONS, HW, SHOULDER, RULES, rampY, pointInSolid } = Sim;
   const LEVELS = {
     easy:   { lag: 24, aim: 0.20,  block: 0.25, dodge: 0.00, rest: 0.60, head: 0.0, charge: 0.10, lead: 0.3, sharp: 0 },   // sharp: watches everyone's blows, shields against a drawn bow, takes openings, swings in the air, goes for the wounded
     normal: { lag: 12, aim: 0.09,  block: 0.60, dodge: 0.30, rest: 0.28, head: 0.4, charge: 0.35, lead: 0.7, sharp: 1 },
@@ -1490,7 +1494,7 @@ const Bot = (() => {
       else { travel(f, m, f.x, f.y, out); out.mx = dist < 170 ? -toward : dist < 320 ? -toward * 0.5 : 0; if (dist < 190 && !WEAPONS[t.weapon].ranged) tryDash(f, m, L, out, -toward, 0.1); }   // someone with a blade is on top of the archer: dash clear
       if (!m.atk && f.phase === 'idle' && m.rest <= 0 && clear && dist < 900 && t.protect <= 0) m.atk = { hold: w.instant ? 2 : Math.round((dist < 200 ? 0.2 : 0.42 + rand() * 0.3) * 60), bow: true };
       if (m.atk) {
-        const k = w.instant ? 1 : clamp((Math.max(f.pt, 0.3) - w.minDraw) / (CHARGE_MAX - w.minDraw), 0, 1);
+        const k = w.instant ? 1 : clamp((Math.max(f.pt, 0.3) - w.minDraw) / (RULES.charge - w.minDraw), 0, 1);
         out.aim = lob(sx, sy, p.x, p.y - 46, p.vx, p.vy, w.instant ? w.shotSpeed : w.spdMin + (w.spdMax - w.spdMin) * k, w.shotGrav || 700, L.lead) + m.wob;
       }
     } else if (!near && m.leap > 0) {                       // leaping straight at someone higher up: jump, second jump, a dash if they are level, a swing in reach
@@ -1547,14 +1551,14 @@ const Bot = (() => {
         const dash = !!W.dashDmg && safe && adx > reach * 0.55, plain = !shielded && !floored && !runIn;
         const charged = rand() < (shielded ? 0.85 : floored ? L.charge + 0.35 : runIn ? L.charge : dash ? L.charge * 0.7 : safe ? L.charge * 0.35 : 0);
         const part = dash ? 0.6 + rand() * 0.4 : floored ? 0.25 + rand() * 0.3 : runIn ? 0.2 + rand() * 0.3 : plain ? 0.15 + rand() * 0.3 : 0.5 + rand() * 0.5;
-        m.atk = { hold: charged ? Math.round(((W.wind || 0.1) + 0.1 + CHARGE_MAX * part) * 60) : 3 };
+        m.atk = { hold: charged ? Math.round(((W.wind || 0.1) + 0.1 + RULES.charge * part) * 60) : 3 };
         m.head = rand() < L.head;
       }
     }
     if (m.hop > 0) { m.hop--; out.jump = true; out.mx = toward; }   // walking at them and getting nowhere, and they are higher: a step is in the way, hop it
     else if (!near && !ranged && !m.air && !(m.leap > 0) && !f.ground && !f.onLadder && f.vy < 0 && dy < -2) out.jump = true;   // on the way up to someone higher: the button stays down, or the jump is cut short
     if (m.thr) {                                            // winding up a throw
-      const k = clamp((f.pt - Sim.THROW_WIND) / (THROW_MAX - Sim.THROW_WIND), 0, 1);
+      const k = clamp((f.pt - Sim.THROW_WIND) / (RULES.throwTime - Sim.THROW_WIND), 0, 1);
       out.aim = lob(sx, sy, p.x, p.y - 46, p.vx - f.vx * 0.8, p.vy, W.throwSpeed * (0.6 + 0.4 * (f.phase === 'wind' ? k : 0.7)), W.throwGrav || 950, L.lead) + m.wob;
       if (f.weapon === 'fists') m.thr = null;
       else if (m.thr.hold-- > 0) out.throw = true;
@@ -6566,7 +6570,7 @@ const Game = (() => {
         const wasOver = S.over;
         if (Net.guest) Net.guestTick(S);
         else if (test) { testBefore(); Sim.step(S, S.fighters.map(testInput)); testAfter(); }
-        else { if (Studio.testing) follow(); const inputs = S.fighters.map((f, i) => Input.read(devices[i], f, View.cam, i, S)); Sim.step(S, inputs); Net.hostTick(S, inputs); }
+        else { if (Studio.testing) follow(); const inputs = S.fighters.map((f, i) => Input.read(devices[i], f, View.cam, i, S)); Net.preStep(S, inputs); Sim.step(S, inputs); Net.hostTick(S, inputs); }
         if (!reel) Sound.scan(S, View.cam); hlTick();
         if (S.over && !wasOver) setTimeout(() => { if (S && S.over) showEnd(); }, 1200);
         acc -= Sim.DT; Perf.steps++;
@@ -7415,11 +7419,11 @@ const Tweak = (() => {
   const $ = id => document.getElementById(id), W = Sim.WEAPONS, KEY = 'scruff.weapons.v1';
   // [field, label, what it does]
   const GROUPS = [
-    ['Melee', [['dmg', 'Damage', 'Damage of a plain blow, as dealt at the normal damage setting. A full charge doubles it; a headshot adds half.'], ['reach', 'Reach', 'How far the weapon\'s tip is from the shoulder. The built-in values match the drawn weapons.'], ['minReach', 'Safe zone inside', 'Nobody closer than this is hit (the pike). Empty: none.'],
+    ['Melee', [['dmg', 'Tap damage', 'Damage of a quick blow with no charge, as dealt at the normal damage setting.'], ['chargeMult', 'Charged x', 'How many times the tap damage a fully charged blow does. Damage rises evenly from 1x at a tap to this at full charge (0.7 seconds). 1: charging adds nothing. Not used for the katana\'s dash, which has its own damage.'], ['reach', 'Reach', 'How far the weapon\'s tip is from the shoulder. The built-in values match the drawn weapons.'], ['minReach', 'Safe zone inside', 'Nobody closer than this is hit (the pike). Empty: none.'],
       ['arc', 'Swing width', 'How far to either side of the aim the weapon cuts during its swing, in radians. The drawn swing goes 1.15 to either side. Stabs ignore it.'], ['thick', 'Weapon thickness', 'How close this weapon\'s line must come to a body to count. Empty: the value under Hitboxes.'], ['wind', 'Wind-up time', 'Seconds from the press until the blow goes.'], ['rec', 'Recovery time', 'Seconds after a blow (or a shot) before the next.'],
       ['kb', 'Knockback', 'How hard a hit pushes the other away.'], ['lunge', 'Step forward', 'How far the blow carries you forward.'], ['weight', 'Carry speed', 'Your speed while holding it. 1 is full speed; empty is 1.'],
       ['headMult', 'Headshot x', 'How many times the damage a hit on the head does, for blows and throws with this weapon. 1.5 is the normal.'], ['shieldMult', 'Shield damage x', 'How much harder it wears a shield down. Empty is 1.'], ['dashDmg', 'Dash damage', 'Damage of the charged dash cut (the katana). Empty: no dash.'], ['dashRec', 'Dash recovery', 'Seconds of recovery after the dash.']]],
-    ['Thrown', [['throwDmg', 'Thrown damage', 'Damage when it is thrown and hits, at full wind-up.'], ['throwSpeed', 'Throw speed', 'How fast it flies at full wind-up.'], ['throwGrav', 'Throw drop', 'How fast it falls in the air. Empty: the normal drop.'],
+    ['Thrown', [['throwDmg', 'Max throw dmg', 'Damage when it is thrown and hits, at full wind-up (0.6 seconds).'], ['quickThrow', 'Quick throw x', 'How much of the full throw damage the quickest throw does. Damage rises evenly from this to 1x at full wind-up. 1: winding up adds no damage.'], ['throwSpeed', 'Throw speed', 'How fast it flies at full wind-up.'], ['throwGrav', 'Throw drop', 'How fast it falls in the air. Empty: the normal drop.'],
       ['count', 'Pieces per pick-up', 'How many you get from one rack (javelins, knives, throwing axes).'], ['maxCount', 'Most carried', 'The most pieces you can hold.']]],
     ['Shooting', [['rec', 'Time between shots', 'Seconds after a shot before the next can start.'], ['ammo', 'Shots per pick-up', 'Arrows or bolts you get with it.'], ['maxAmmo', 'Most carried', 'The most arrows or bolts you can hold.'], ['minDraw', 'Shortest draw', 'Seconds you must hold before an arrow can go.'],
       ['headMult', 'Headshot x', 'How many times the damage a shot to the head does. 1.5 is the normal.'], ['dmgMin', 'Damage, weakest draw', 'Arrow damage at the shortest draw.'], ['dmgMax', 'Damage, full draw', 'Arrow damage at full draw.'], ['spdMin', 'Speed, weakest draw', 'Arrow speed at the shortest draw.'], ['spdMax', 'Speed, full draw', 'Arrow speed at full draw.'],
@@ -7430,7 +7434,8 @@ const Tweak = (() => {
   const DMG = new Set(['dmg', 'dashDmg', 'throwDmg', 'dmgMin', 'dmgMax', 'shotDmg']), REAL = 2;   // damage is shown as it is dealt at the normal damage setting, which doubles the stored number
   const BOOL = new Set(['thrust', 'spin', 'twoHand', 'shieldBreak', 'blunt']), SHOOT = new Set(GROUPS[2][1].map(f => f[0]));
   const BASE = JSON.parse(JSON.stringify(W)), RACK0 = {}; for (const k of Sim.DROP_TABLE) RACK0[k] = (RACK0[k] || 0) + 1;
-  const rack = Object.assign({}, RACK0), names = Object.keys(W), BX = Sim.BOX, BX0 = Object.assign({}, BX), EV = Sim.EVADE, EV0 = Object.assign({}, EV);
+  const rack = Object.assign({}, RACK0), names = Object.keys(W), BX = Sim.BOX, BX0 = Object.assign({}, BX), EV = Sim.EVADE, EV0 = Object.assign({}, EV), RU = Sim.RULES, RU0 = Object.assign({}, RU);
+  const RUF = [['charge', 'Charge time', 'Seconds of holding attack, after the wind-up, until a blow is fully charged. Also the time to a full draw of the bow.', 0.05], ['throwTime', 'Throw time', 'Seconds of holding throw until the throw is at full strength.', 0.05], ['momDmg', 'Speed bonus', 'The most extra damage for a blow delivered while moving toward the target. 0.35 is +35%. 0: no bonus.', 0.05], ['momSpeed', 'Bonus speed', 'How fast you must be moving toward the target for the whole bonus. Slower gives part of it. A run is 340, a sprint faster.', 10]];
   const EVF = [['time', 'Dash time', 'How long the dash lasts, in seconds.', 0.01], ['speed', 'Dash speed', 'How fast the dash moves. Time x speed is how far it goes.', 10], ['safe', 'Unsafe at end', 'The last part of the dash, in seconds, where blows and shots land again. 0 = safe the whole dash.', 0.01], ['rec', 'Attack delay', 'Seconds after a dash before a blow or throw can start. A press made earlier is kept and starts then.', 0.01], ['out', 'Speed after', 'The speed a ground dash ends at, at least. The old roll gave 540; sprinting is 440.', 10], ['add', 'Speed added', 'A ground dash ends at least this much faster than you were going when it began (in the direction of the dash).', 10], ['air', 'Air speed after', 'The speed a dash in the air ends at, plus a third of the speed you had. The old air roll gave 620.', 10], ['glide', 'Glide time', 'Seconds after a ground dash before the extra speed starts to wear off.', 0.01]];
   const BOXF = [['headR', 'Head size', 'Radius of the head circle (yellow). Smaller: headshots are harder.'], ['bodyR', 'Trunk thickness', 'Half the thickness of the trunk, from hip to neck (green).'], ['legR', 'Leg thickness', 'Half the thickness of the legs, from hip to feet (green).'],
     ['blade', 'Weapon thickness', 'How close a weapon\'s line must come to a body shape to count, for every weapon without its own value.'], ['shot', 'Arrow and throw thickness', 'How close an arrow or thrown weapon must pass to a body shape to count.'],
@@ -7450,15 +7455,17 @@ const Tweak = (() => {
     for (const k of names) if ((rack[k] || 0) !== (RACK0[k] || 0)) out.racks[k] = rack[k] || 0;
     for (const k in BX0) if (BX[k] !== BX0[k]) (out.box || (out.box = {}))[k] = BX[k];
     for (const k in EV0) if (EV[k] !== EV0[k]) (out.move || (out.move = {}))[k] = EV[k];
+    for (const k in RU0) if (RU[k] !== RU0[k]) (out.rules || (out.rules = {}))[k] = RU[k];
     for (const k in HUD0) if (HUD[k].x !== HUD0[k].x || HUD[k].y !== HUD0[k].y || HUD[k].s !== HUD0[k].s) (out.ui || (out.ui = {}))[k] = { x: HUD[k].x, y: HUD[k].y, s: HUD[k].s };
     return out;
   }
-  const changed = k => { const d = diff(); return k === '#box' ? !!d.box : k === '#ui' ? !!d.ui : k === '#mv' ? !!d.move : !!(d.weapons[k] || k in d.racks); };
+  const changed = k => { const d = diff(); return k === '#box' ? !!d.box : k === '#ui' ? !!d.ui : k === '#mv' ? !!d.move : k === '#dm' ? !!d.rules : !!(d.weapons[k] || k in d.racks); };
   function put(k, f, v) { if (v == null || (BOOL.has(f) && !v && !(f in BASE[k]))) { if (f in BASE[k] && !BOOL.has(f)) W[k][f] = BASE[k][f]; else if (BOOL.has(f) && f in BASE[k]) W[k][f] = false; else delete W[k][f]; } else W[k][f] = v; }
   function apply(d) {                                         // a saved text or file: start from the game as built, then lay the changes over it
     if (!d || typeof d !== 'object' || !d.weapons) throw new Error('not a weapon text');
     for (const k of names) { for (const f in W[k]) if (!(f in BASE[k])) delete W[k][f]; Object.assign(W[k], JSON.parse(JSON.stringify(BASE[k]))); rack[k] = RACK0[k] || 0; }
     for (const k in HUD0) { Object.assign(HUD[k], HUD0[k]); const u = d.ui && d.ui[k]; if (u) for (const a of ['x', 'y', 's']) if (typeof u[a] === 'number' && isFinite(u[a])) HUD[k][a] = a === 's' ? Math.max(0.3, Math.min(4, u[a])) : Math.max(-400, Math.min(400, u[a])); }
+    Object.assign(RU, RU0); for (const k in (d.rules || {})) if (k in RU0 && isFinite(d.rules[k]) && d.rules[k] >= 0 && (d.rules[k] > 0 || k === 'momDmg')) RU[k] = +d.rules[k];
     Object.assign(EV, EV0); for (const k in (d.move || {})) if (k in EV0 && typeof d.move[k] === typeof EV0[k] && (k === 'on' || (isFinite(d.move[k]) && d.move[k] >= 0))) EV[k] = d.move[k];
     Object.assign(BX, BX0); for (const k in (d.box || {})) if (k in BX0 && typeof d.box[k] === 'number' && isFinite(d.box[k])) BX[k] = d.box[k];
     const ok = new Set(GROUPS.flatMap(g => g[1].map(f => f[0])));
@@ -7468,7 +7475,7 @@ const Tweak = (() => {
   }
   function store() { const d = diff(), any = Object.keys(d.weapons).length || Object.keys(d.racks).length || !!d.box || !!d.ui || !!d.move; try { if (any) localStorage.setItem(KEY, JSON.stringify(d)); else localStorage.removeItem(KEY); } catch (e) {} return any; }
   function text() { const any = store(); $('twText').value = JSON.stringify(diff()); $('twNote').textContent = any ? 'Changed values are gold and stay until you reset them' : ''; }
-  function drawList() { $('twList').innerHTML = names.map(k => '<button data-k="' + k + '" class="' + (k === cur ? 'on ' : '') + (changed(k) ? 'ch' : '') + '">' + W[k].name + '</button>').join('') + '<button data-k="#box" class="' + (cur === '#box' ? 'on ' : '') + (changed('#box') ? 'ch' : '') + '" style="margin-top:10px">Hitboxes</button><button data-k="#ui" class="' + (cur === '#ui' ? 'on ' : '') + (changed('#ui') ? 'ch' : '') + '">UI layout</button><button data-k="#mv" class="' + (cur === '#mv' ? 'on ' : '') + (changed('#mv') ? 'ch' : '') + '">Dash / roll</button>'; View.opts.hudEdit = open && cur === '#ui'; for (const b of $('twList').children) b.onclick = () => { cur = b.dataset.k; draw(); }; }
+  function drawList() { $('twList').innerHTML = names.map(k => '<button data-k="' + k + '" class="' + (k === cur ? 'on ' : '') + (changed(k) ? 'ch' : '') + '">' + W[k].name + '</button>').join('') + '<button data-k="#box" class="' + (cur === '#box' ? 'on ' : '') + (changed('#box') ? 'ch' : '') + '" style="margin-top:10px">Hitboxes</button><button data-k="#ui" class="' + (cur === '#ui' ? 'on ' : '') + (changed('#ui') ? 'ch' : '') + '">UI layout</button><button data-k="#mv" class="' + (cur === '#mv' ? 'on ' : '') + (changed('#mv') ? 'ch' : '') + '">Dash / roll</button><button data-k="#dm" class="' + (cur === '#dm' ? 'on ' : '') + (changed('#dm') ? 'ch' : '') + '">Damage rules</button>'; View.opts.hudEdit = open && cur === '#ui'; for (const b of $('twList').children) b.onclick = () => { cur = b.dataset.k; draw(); }; }
   function draw() {
     drawList(); let h = '';
     if (cur === '#box') {
@@ -7477,6 +7484,14 @@ const Tweak = (() => {
       h += '<p style="color:#9fb0c2;margin:12px 0 0;line-height:1.45">Tick Show hitboxes at the top to see them in a match. Red, dashed, is where your weapon reaches if you attack now: a cone for a swing (the area the weapon sweeps while it cuts), a line for a stab (at full reach). During a blow it stays where that blow goes. A weapon\'s reach, swing width and thickness are set on the weapon itself.</p>';
       $('twFields').innerHTML = h;
       for (const el of $('twFields').querySelectorAll('input')) el.onchange = () => { const v = +el.value; BX[el.dataset.box] = el.value.trim() === '' || !isFinite(v) || v < 0 ? BX0[el.dataset.box] : v; draw(); };
+      text(); return;
+    }
+    if (cur === '#dm') {
+      h = '<h4>Damage rules (all weapons)</h4>';
+      for (const [f, label, tip, st] of RUF) { const ch = RU[f] !== RU0[f]; h += '<div class="tw-row' + (ch ? ' ch' : '') + '" title="' + tip + '"><label>' + label + '</label><input type="number" data-ru="' + f + '" step="' + st + '" min="0" value="' + RU[f] + '"><small>' + (ch ? 'was ' + RU0[f] : '') + '</small></div>'; }
+      h += '<p style="color:#9fb0c2;margin:12px 0 0;line-height:1.45">How a hit\'s damage is worked out: the weapon\'s tap damage, times its Charged x for as much as the blow was charged, times the speed bonus here, times the weapon\'s Headshot x on a hit to the head, times the match\'s Damage taken setting. A throw: the weapon\'s full throw damage, down to its Quick throw x for a quick one; then headshot and the match setting. The charge, throw and headshot multipliers are set on each weapon.</p>';
+      $('twFields').innerHTML = h;
+      for (const el of $('twFields').querySelectorAll('input[data-ru]')) el.onchange = () => { const v = +el.value, k = el.dataset.ru; RU[k] = el.value.trim() === '' || !isFinite(v) || v < 0 || (v === 0 && k !== 'momDmg') ? RU0[k] : v; draw(); };
       text(); return;
     }
     if (cur === '#mv') {
@@ -7665,7 +7680,7 @@ const Tweak = (() => {
   }, { passive: false });
   $('twClose').onclick = () => show(false); $('twShow').onchange = () => { boxes = $('twShow').checked; try { localStorage.setItem(KEY + '.boxes', boxes ? '1' : ''); } catch (e) {} };
   try { boxes = !!localStorage.getItem(KEY + '.boxes'); $('twShow').checked = boxes; } catch (e) {}
-  $('twResetOne').onclick = () => { if (cur === '#box') { Object.assign(BX, BX0); draw(); return; } if (cur === '#mv') { Object.assign(EV, EV0); draw(); return; } if (cur === '#ui') { uiPush(); for (const k in HUD0) Object.assign(HUD[k], HUD0[k]); draw(); return; } for (const f in W[cur]) if (!(f in BASE[cur])) delete W[cur][f]; Object.assign(W[cur], JSON.parse(JSON.stringify(BASE[cur]))); rack[cur] = RACK0[cur] || 0; setRacks(); draw(); };
+  $('twResetOne').onclick = () => { if (cur === '#box') { Object.assign(BX, BX0); draw(); return; } if (cur === '#mv') { Object.assign(EV, EV0); draw(); return; } if (cur === '#dm') { Object.assign(RU, RU0); draw(); return; } if (cur === '#ui') { uiPush(); for (const k in HUD0) Object.assign(HUD[k], HUD0[k]); draw(); return; } for (const f in W[cur]) if (!(f in BASE[cur])) delete W[cur][f]; Object.assign(W[cur], JSON.parse(JSON.stringify(BASE[cur]))); rack[cur] = RACK0[cur] || 0; setRacks(); draw(); };
   $('twResetAll').onclick = () => { apply({ weapons: {} }); draw(); };
   const flash = (b, t) => { const was = b.textContent; b.textContent = t; setTimeout(() => { b.textContent = was; }, 1300); };
   $('twCopy').onclick = () => { const t = $('twText').value, b = $('twCopy'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => flash(b, 'Copied'), () => { $('twText').select(); flash(b, 'Press Ctrl+C'); }); else { $('twText').select(); flash(b, 'Press Ctrl+C'); } };
@@ -7675,8 +7690,90 @@ const Tweak = (() => {
   return { show, diff, apply, use, paint, get open() { return open; } };
 })();
 
+/* =====================================================================
+   ROLL: online play with the delay shared between host and guests.
+   The host keeps the last few ticks. A guest's press says which tick it was made on; when it arrives, the host goes
+   back to that tick and plays forward again, so the press counts from when it was pressed, not from when it arrived.
+   Guests get a state every guest's presses have reached, with everyone's controls since, and play forward from it.
+   No page, no connection in here: the test runs it with made-up delay.
+   ===================================================================== */
+const Roll = (() => {
+  const CAP = 10, BTN = ['jump', 'attack', 'block', 'throw', 'roll', 'use'];   // the host never goes back further than CAP ticks (a sixth of a second)
+  const pack = i => [Math.round((i.mx || 0) * 100) / 100, Math.round((i.my || 0) * 100) / 100, Math.round((i.aim || 0) * 1000) / 1000,
+    (i.jump ? 1 : 0) | (i.attack ? 2 : 0) | (i.block ? 4 : 0) | (i.throw ? 8 : 0) | (i.roll ? 16 : 0) | (i.use ? 32 : 0)];
+  const unpack = a => ({ mx: +a[0] || 0, my: +a[1] || 0, aim: +a[2] || 0, jump: !!(a[3] & 1), attack: !!(a[3] & 2), block: !!(a[3] & 4), throw: !!(a[3] & 8), roll: !!(a[3] & 16), use: !!(a[3] & 32) });
+  function restore(S, O) {                                   // the same fighters, weapons and shots stay the same objects: bots and the drawing remember things by them
+    for (const key in O) { const v = O[key], cur = S[key];
+      if (Array.isArray(v) && Array.isArray(cur) && v.length && v[0] && typeof v[0] === 'object' && 'id' in v[0]) {
+        const by = new Map(cur.map(o => [o.id, o]));
+        S[key] = v.map(o => { const e = by.get(o.id); if (!e) return o; for (const q in e) if (!(q in o)) delete e[q]; return Object.assign(e, o); });
+      } else S[key] = v; }
+  }
+  function host() {
+    let tl = {}, a = {}, late = {}, hist = {}, dirty = Infinity, back = 0;
+    const input = (n, t) => { const L = tl[n]; if (L) for (let j = L.length - 1; j >= 0; j--) if (L[j].k <= t) return L[j].i; return null; };
+    return { input, get back() { return back; },
+      recv(n, list, H) {                                     // guest n's controls, each with the tick it was made on; the match is at tick H
+        const L = tl[n] || (tl[n] = []);
+        for (const e of list) { const k = +e[0] | 0, kk = Math.max(k, H - CAP);
+          while (L.length && L[L.length - 1].k >= kk) L.pop();
+          L.push({ k: kk, i: unpack(e[1]) }); if (L.length > 64) L.shift();
+          a[n] = k; late[n] = H - k; if (kk < H) dirty = Math.min(dirty, kk); }
+      },
+      drop(n) { delete tl[n]; delete a[n]; delete late[n]; },
+      pre(S, inputs, order, keepFx) {                        // before every step of the match
+        const H = S.tick; let ok = dirty < H; for (let t = dirty; ok && t < H; t++) if (!hist[t]) ok = false;
+        if (ok) {
+          restore(S, JSON.parse(hist[dirty].s));
+          for (let t = dirty; t < H; t++) { const h = hist[t]; order.forEach((n, k) => { if (n > 0) { const i = input(n, t); if (i) h.ins[k] = i; } }); if (t > dirty) h.s = JSON.stringify(S); Sim.step(S, h.ins); }
+          back = H - dirty; if (keepFx) keepFx(S);
+        }
+        dirty = Infinity; hist[H] = { s: JSON.stringify(S), ins: inputs.slice() }; delete hist[H - CAP - 4];
+      },
+      snap(S, order, inputs) {                               // after a step: what the guests get
+        const T = S.tick; let C = T; for (const n of order) if (n > 0 && a[n] != null) C = Math.min(C, a[n] + 1);
+        C = Math.max(C, T - CAP); while (C < T && !hist[C]) C++;
+        const ins = []; for (let t = C; t < T; t++) ins.push(hist[t].ins.map(pack));
+        return '{"t":"s","S":' + (C === T ? JSON.stringify(S) : hist[C].s) + ',"T":' + T + ',"ins":' + JSON.stringify(ins) + ',"i":' + JSON.stringify(inputs.map(pack)) + ',"a":' + JSON.stringify(a) + ',"l":' + JSON.stringify(late) + ',"e":[' + (S.over ? 1 : 0) + ',' + JSON.stringify(S.winner === undefined ? -1 : S.winner) + ']}';
+      } };
+  }
+  function guest(me, myN, S0) {
+    const idle = { mx: 0, my: 0, aim: 0 };
+    let G = S0.tick, pend = [], out = [], sentAt = {}, rtt = 0, adjAfter = -1, hold = 0, others = S0.fighters.map(() => idle);
+    const get = t => { for (let j = pend.length - 1; j >= 0; j--) if (pend[j].k <= t) return pend[j].i; return idle; };
+    return { get rtt() { return rtt; }, get tick() { return G; },
+      frame(S, inp, now, m) {                                // one frame on a guest's screen; m: news from the host, if any came
+        let send = null, would = null;
+        if (hold > 0) hold--;                                // my clock was ahead of the host's: wait a frame
+        else {
+          const pk = pack(inp); inp = unpack(pk);             // I play exactly what the host will get: every frame's controls go over, two frames to a message
+          pend.push({ k: G, i: inp }); if (pend.length > 120) pend.shift();
+          out.push([G, pk]);
+          if (out.length >= 2) { send = JSON.stringify({ t: 'i', k: G, i: out }); sentAt[G] = now; for (const q in sentAt) if (q < G - 240) delete sentAt[q]; out = []; }
+          const ins = others.slice(); ins[me] = inp; Sim.step(S, ins); G++;
+        }
+        if (m) {
+          would = S.fighters.map(f => ({ x: f.x, y: f.y, dead: f.dead }));
+          const mine = m.a ? m.a[myN] : null;
+          if (mine != null && sentAt[mine] != null) { const r = now - sentAt[mine]; rtt = rtt ? rtt * 0.9 + r * 0.1 : r; }
+          if (mine != null && mine >= adjAfter && rtt && m.l && m.l[myN] != null) {   // keep my clock on the host's: my presses should land about one trip in its past, never more than it can go back
+            const target = Math.max(0, Math.min(CAP - 2, Math.round(rtt / 2 / (1000 / 60)))), err = m.l[myN] - target;
+            if (err >= 2) { G += Math.min(err, 8); adjAfter = G; } else if (err <= -2) { hold = Math.min(-err, 4); adjAfter = G + 1; }
+          }
+          for (const key in m.S) S[key] = m.S[key];
+          const C = S.tick, T = m.T; if (m.i) others = m.i.map(unpack);
+          G = Math.min(Math.max(G, T), C + 45);
+          for (let t = C; t < G; t++) { const ins = t < T && m.ins && m.ins[t - C] ? m.ins[t - C].map(unpack) : others.slice(); ins[me] = get(t); Sim.step(S, ins); }
+          while (pend.length > 1 && pend[1].k <= C) pend.shift();
+        }
+        return { send, would };
+      } };
+  }
+  return { host, guest, pack, unpack, restore, CAP };
+})();
+
 const Net = (() => {
-  const off = { on: false, guest: false, changed() {}, shift() { return null; }, input() { return { mx: 0, my: 0, aim: 0 }; }, hostTick() {}, guestTick() {}, afterMatch() {}, again() {}, open() {}, back() {} };
+  const off = { on: false, guest: false, changed() {}, shift() { return null; }, input() { return { mx: 0, my: 0, aim: 0 }; }, hostTick() {}, preStep() {}, guestTick() {}, afterMatch() {}, again() {}, open() {}, back() {} };
   if (typeof document === 'undefined' || typeof WebSocket === 'undefined' || !document.getElementById('online')) return off;
   const $ = id => document.getElementById(id), LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', MAXP = 8;
   let ws = null, role = '', code = '', myN = 0, dev = 'kbm', inMatch = false, tries = 0;
@@ -7685,6 +7782,7 @@ const Net = (() => {
   let PV = null, picT = 0;
   let order = [], lastIn = {}, lastSeq = {}, tickN = 0;      // host, during a match
   let hostEnd = { over: false, winner: -1 };               // guest: only the host's word ends a match; the guest's own guess ahead of the news must not
+  let rh = null, rg = null, ping = 0;                        // shared delay: the host's and the guest's side of Roll; my measured round trip in the room
   let me = 0, snap = null, pend = [], seq = 0, latch = null, others = [], known = [], offs = [];   // guest, during a match
 
   const say = t => { $('onMsg').textContent = t || ''; };
@@ -7771,8 +7869,8 @@ const Net = (() => {
   const newCode = () => { let c = ''; for (let i = 0; i < 5; i++) c += LETTERS[Math.floor(Math.random() * LETTERS.length)]; return c; };
 
   // ---- the room: who is here, the host's match settings, start
-  const SETS = ['onArena', 'onKills', 'onTime', 'onBots', 'onBotLevel'];
-  function settings() { const a = $('onArena'); return { def: Studio.level(a.value), dmg: $('oDamage').value, resp: $('oRespawn').value, weap: $('oWeapons').value, arena: a.value, arenaName: a.selectedOptions[0] ? a.selectedOptions[0].textContent : 'The Pavilion', kills: +$('onKills').value, time: +$('onTime').value, bots: +$('onBots').value, botLevel: $('onBotLevel').value }; }
+  const SETS = ['onArena', 'onKills', 'onTime', 'onBots', 'onBotLevel', 'onFair'];
+  function settings() { const a = $('onArena'); return { def: Studio.level(a.value), dmg: $('oDamage').value, resp: $('oRespawn').value, weap: $('oWeapons').value, arena: a.value, arenaName: a.selectedOptions[0] ? a.selectedOptions[0].textContent : 'The Pavilion', kills: +$('onKills').value, time: +$('onTime').value, bots: +$('onBots').value, botLevel: $('onBotLevel').value, fair: $('onFair').value }; }
   function roomScreen() {
     $('onDoor').classList.add('hidden'); $('onRoom').classList.remove('hidden'); $('onCodeBig').textContent = code; { const off = code === 'OFFLINE'; $('onCopyLink').style.display = $('onCopyCode').style.display = off ? 'none' : ''; $('onCodeBig').previousElementSibling.textContent = off ? 'No connection: bots only' : 'Room code'; }
     if (role === 'host') { const a = $('onArena'), cur = a.value; a.innerHTML = ''; for (const o of $('arena').options) a.appendChild(new Option(o.textContent, o.value)); a.value = Array.from(a.options).some(o => o.value === cur) ? cur : ''; }
@@ -7784,7 +7882,7 @@ const Net = (() => {
     room.players.forEach((p, k) => {
       const li = document.createElement('li'), cv = document.createElement('canvas'), nm = document.createElement('span');
       cv.width = 150; cv.height = 180; cv.dataset.n = p.n; cv.dataset.k = k; li.style.borderTopColor = (looks[p.n] && looks[p.n].color) || Game.COLORS[k % Game.COLORS.length];
-      nm.textContent = p.name; const tag = document.createElement('small'); tag.textContent = [p.n === 0 ? 'host' : '', p.n === myN ? 'you' : ''].filter(Boolean).join(' · ') || ' ';
+      nm.textContent = p.name; const tag = document.createElement('small'); tag.textContent = [p.n === 0 ? 'host' : '', p.n === myN ? 'you' : '', p.ms ? p.ms + ' ms' : ''].filter(Boolean).join(' · ') || ' ';
       li.appendChild(cv); li.appendChild(nm); li.appendChild(tag);
       if (p.n !== 0) { const r = document.createElement('div'); r.className = 'rdy ' + (p.ready ? 'yes' : 'no'); r.textContent = p.ready ? 'READY' : 'NOT READY'; li.appendChild(r); li.classList.toggle('notready', !p.ready); }   // the host needs no ready: starting the match is theirs
       if (p.n === myN) {                                     // my own card: change fighter without leaving the room
@@ -7810,7 +7908,7 @@ const Net = (() => {
     if (host) Game.syncMatchSet();
     if (!host && room.set) {
       const a = $('onArena'); a.innerHTML = ''; a.appendChild(new Option(room.set.arenaName || 'The Pavilion', ''));
-      $('onKills').value = room.set.kills; $('onTime').value = room.set.time; $('onBots').value = room.set.bots; $('onBotLevel').value = room.set.botLevel;
+      $('onKills').value = room.set.kills; $('onTime').value = room.set.time; $('onBots').value = room.set.bots; $('onBotLevel').value = room.set.botLevel; $('onFair').value = room.set.fair || 'host';
     }
     $('onStart').classList.toggle('hidden', !host); $('onWait').classList.toggle('hidden', host);
     const waiting = room.players.filter(p => p.n !== 0 && !p.ready), me = room.players.find(p => p.n === myN), rb = $('onReady');
@@ -7841,12 +7939,13 @@ const Net = (() => {
     const n = +d.slice(0, bar), body = d.slice(bar + 1);
     if (body === '+') { if (!room.players.some(p => p.n === n)) room.players.push({ n, name: 'Player' }); lobby(); return; }
     if (body === '-') {
-      room.players = room.players.filter(p => p.n !== n); delete looks[n]; delete lastIn[n];
+      room.players = room.players.filter(p => p.n !== n); delete looks[n]; delete lastIn[n]; if (rh) rh.drop(n);
       const k = order.indexOf(n); if (inMatch && k >= 0) { Game.devices[k] = 'bot'; order[k] = -1; }   // a bot takes over a fighter whose player left
       lobby(); return;
     }
     const m = JSON.parse(body), p = room.players.find(p => p.n === n); if (!p) return;
-    if (m.t === 'i' && Array.isArray(m.i)) { lastIn[n] = unpack(m.i); lastSeq[n] = +m.q || 0; }
+    if (m.t === 'i' && Array.isArray(m.i)) { if (rh && inMatch && m.k != null && Game.S) rh.recv(n, m.i.filter(e => Array.isArray(e) && Array.isArray(e[1])).slice(0, 4), Game.S.tick); else { lastIn[n] = unpack(m.i); lastSeq[n] = +m.q || 0; } }
+    else if (m.t === 'pg') { send(n + '|' + JSON.stringify({ t: 'pg', ts: m.ts })); const ms = Math.round(+m.r || 0); if (ms > 0 && Math.abs(ms - (p.ms || 0)) > 15) { p.ms = ms; lobby(); } }   // a guest measures its round trip to me; the room shows it
     else if (m.t === 'hi') { p.name = (String(m.name || 'Player').trim() || 'Player').slice(0, 12); looks[n] = m.look && typeof m.look === 'object' ? m.look : null;
       send('*' + JSON.stringify({ t: 'look', n, look: looks[n] }));                                  // everyone sees the newcomer, and the newcomer sees everyone
       for (const k in looks) if (+k !== n && looks[k]) send(n + '|' + JSON.stringify({ t: 'look', n: +k, look: looks[k] }));
@@ -7865,9 +7964,9 @@ const Net = (() => {
     const lk = order.map((n, k) => n >= 0 ? looks[n] || null : Studio.reroll(20 + k)); let b = 0;   // every bot gets a new random fighter each match, as in local play; it is sent to the guests with the rest
     const players = order.map((n, k) => ({ name: n >= 0 ? room.players.find(p => p.n === n).name : 'Bot ' + (++b), color: (n >= 0 && lk[k] && lk[k].color) || Game.COLORS[k % Game.COLORS.length] }));
     const def = Studio.level(set.arena);
-    lastIn = {}; lastSeq = {}; tickN = 0; inMatch = true;
+    lastIn = {}; lastSeq = {}; tickN = 0; inMatch = true; known = []; rh = set.fair !== 'host' ? Roll.host() : null;
     const S = Game.startNet({ me: order.indexOf(0), def, devices: order.map(n => n === 0 ? dev : n > 0 ? 'net' + n : 'bot'), looks: lk, players, botLevel: set.botLevel, kills: set.kills, time: set.time });
-    send('*' + JSON.stringify({ t: 'start', def, looks: lk, order, S }, short));
+    send('*' + JSON.stringify({ t: 'start', def, looks: lk, order, S, fair: !!rh }, short));
     lobby();
   }
   // During a match the controls follow what the player touches: a controller button switches to the controller, a key or mouse button to the keyboard.
@@ -7879,18 +7978,21 @@ const Net = (() => {
   function hostTick(S, inputs) {
     if (role === 'host' && inMatch) autoDev(order.indexOf(0));
     if (role !== 'host' || !inMatch || ++tickN % 2) return;
+    if (rh) { send('*' + rh.snap(S, order, inputs)); return; }
     send('*' + JSON.stringify({ t: 's', S, a: lastSeq, i: inputs.map(pack) }, short));
   }
-  const input = (n, f) => lastIn[n] || { mx: 0, my: 0, aim: f ? f.aim : 0 };
+  const input = (n, f) => (rh && Game.S ? rh.input(n, Game.S.tick) : lastIn[n]) || { mx: 0, my: 0, aim: f ? f.aim : 0 };
+  function preStep(S, inputs) { if (rh && role === 'host' && inMatch) { keepEffects(S); rh.pre(S, inputs, order, keepEffects); } }   // the effects are followed every tick, so going back never plays a sound or a splash twice
 
   // ---- guest
   function fromHost(m) {
     if (m.t === 'lobby') { room = { players: m.players || [], set: m.set || {}, live: !!m.live }; drawRoom(); }
     else if (m.t === 'look') { looks[m.n] = m.look && typeof m.look === 'object' ? m.look : null; drawRoom(); }
     else if (m.t === 's') { if (inMatch) snap = m; }
+    else if (m.t === 'pg') { ping = Math.round(performance.now() - m.ts); }
     else if (m.t === 'start') {
       me = m.order.indexOf(myN); if (me < 0) return;
-      hostEnd = { over: !!m.S.over, winner: m.S.winner }; pend = []; seq = 0; latch = null; snap = null; known = []; offs = []; others = m.S.fighters.map(() => ({ mx: 0, my: 0, aim: 0 })); inMatch = true;
+      hostEnd = { over: !!m.S.over, winner: m.S.winner }; pend = []; seq = 0; latch = null; snap = null; known = []; offs = []; others = m.S.fighters.map(() => ({ mx: 0, my: 0, aim: 0 })); inMatch = true; rg = m.fair ? Roll.guest(me, myN, m.S) : null;
       Game.startNet({ me, def: m.def, devices: m.order.map((n, k) => k === me ? dev : 'net'), looks: m.looks, S: m.S });
     }
     else if (m.t === 'room') { inMatch = false; if (Game.running) Game.leaveMatch(); show('online'); drawRoom(); }
@@ -7908,6 +8010,15 @@ const Net = (() => {
   function guestTick(S) {
     autoDev(me);
     const f = S.fighters[me], inp = Input.read(dev, f, View.cam, me, S);
+    if (rg) {                                                // shared delay: play forward from the state the host confirmed
+      const m = snap; snap = null; const was = m ? S.fighters.map(f => ({ dead: f.dead })) : null, r = rg.frame(S, inp, performance.now(), m);
+      if (r.send) send(r.send);
+      if (m) { if (m.e) hostEnd = { over: !!m.e[0], winner: m.e[1] };
+        S.fighters.forEach((f, k) => { const w = r.would[k], o = offs[k] || (offs[k] = { x: 0, y: 0 }); if (!w || w.dead || f.dead || was[k].dead) { o.x = o.y = 0; return; } o.x += w.x - f.x; o.y += w.y - f.y; if (Math.hypot(o.x, o.y) > 240) o.x = o.y = 0; }); }
+      S.over = hostEnd.over; S.winner = hostEnd.winner;
+      for (const o of offs) if (o) { o.x *= 0.87; o.y *= 0.87; if (Math.abs(o.x) < 0.05) o.x = 0; if (Math.abs(o.y) < 0.05) o.y = 0; }
+      keepEffects(S); return;
+    }
     seq++; pend.push({ q: seq, i: inp }); if (pend.length > 120) pend.shift();
     const out = Object.assign({}, inp);
     if (latch) for (const k of ['jump', 'attack', 'block', 'throw', 'roll', 'use']) out[k] = out[k] || latch[k];   // a quick tap between two sends must still arrive
@@ -7967,6 +8078,7 @@ const Net = (() => {
 
   // a quiet word every 25 seconds keeps an idle room connection from being dropped
   setInterval(() => { if (ws && ws.readyState === 1 && !inMatch) ws.send(role === 'host' ? '.' : '{"t":"p"}'); }, 25000);
+  setInterval(() => { if (ws && ws.readyState === 1 && !inMatch && role === 'guest') ws.send(JSON.stringify({ t: 'pg', ts: performance.now(), r: ping })); }, 4000);   // how far I am from the host, for the room
   // an online match must go on while its tab is in the background or covered, where the browser stops drawing
   try {
     const w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},16)'], { type: 'text/javascript' })));
@@ -7977,7 +8089,7 @@ const Net = (() => {
   const inv = /^\/([A-Za-z]{5})$/.exec(location.pathname);
   if (inv) open(inv[1].toUpperCase());
 
-  return { get on() { return !!ws; }, get guest() { return role === 'guest' && inMatch; }, input, hostTick, guestTick, afterMatch, again: () => start(true), open, back, shift, changed() { if (role === 'host') lobby(); } };
+  return { get on() { return !!ws; }, get guest() { return role === 'guest' && inMatch; }, input, hostTick, preStep, guestTick, afterMatch, again: () => start(true), open, back, shift, changed() { if (role === 'host') lobby(); } };
 })();
 </script>
 </body>
