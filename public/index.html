@@ -121,6 +121,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 .audio-maker{border:1px solid #6b654e;background:#223447;border-radius:7px;padding:12px;margin:16px 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.audio-maker strong{color:#f3d28f;font-size:15px}.audio-maker p{margin:4px 0 0;color:#aabdd0;font-size:12px}.option-content table{font-size:13px;width:100%;margin-top:5px}.option-content th{font-weight:800;letter-spacing:.025em;text-align:left}th,td{border-bottom-color:#37485e;padding:7px 5px}button.bind{min-width:0;width:100%;font-size:12px;white-space:normal;line-height:1.25}.volume-value{font-size:12px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right;color:#eaca8c}
 #editor{grid-template:auto minmax(0,1fr) auto / 190px minmax(0,1fr);background:#253143}#edTop{display:flex;flex-wrap:wrap;gap:9px;padding:10px 14px;background:#152135;border-bottom:1px solid #9a7a48}.ed-group{display:flex;align-items:center;gap:5px;padding:4px 8px 4px 0;border-right:1px solid #395068;min-width:0;flex-wrap:wrap}.ed-group:last-child{border-right:none;padding-right:0;margin-left:auto}.ed-brand{font-size:15px;font-weight:900;letter-spacing:.07em;color:#e7c479;white-space:nowrap}#edTop button{min-height:32px;font-size:12px;padding:5px 9px}#edTop select,#edTop input[type=text]{min-height:32px;font-size:12px;width:136px;padding:5px 8px}#edTools{background:#142135;border-right:1px solid #44546a;padding:14px 11px;gap:6px}.tool-heading{font-size:10px;color:#98acbf;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:8px 0 2px;padding:0 3px}button.tool{min-height:39px;font-size:13px;padding:7px 9px;border-radius:6px}.tkey{border-radius:3px;font-size:10px;padding:2px 4px}.ticon{flex:none}#edHint{background:#142135;color:#adbed1;font-size:12px;line-height:1.45;padding:10px 14px;border-top:1px solid #45576e}#edWrap{background:#263448}
 #tweak{position:fixed;top:0;left:0;width:560px;height:100vh;min-width:380px;min-height:300px;max-width:100vw;max-height:100vh;box-sizing:border-box;resize:both;overflow:hidden;z-index:80;display:flex;flex-direction:column;background:rgba(10,16,26,.96);border:1px solid #977545;color:#d9dfe6;font:13px system-ui;box-shadow:-12px 0 40px #000a}#tweak.hidden{display:none}
+#menu .team-btn{font:850 10px system-ui;letter-spacing:.08em;height:20px;min-height:0;padding:0 8px;border-radius:4px;background:#131f30;border:1px solid currentColor;cursor:pointer}#menu .team-btn.hidden,.cell.hidden{display:none}#onPlayers .on-team{width:100%;height:24px;min-height:0;font-size:10px;padding:0 3px;margin-top:4px;border:1px solid currentColor}
 #tweak button{min-height:0;height:28px;padding:0 10px;font:600 12.5px system-ui;letter-spacing:0;text-transform:none}
 .pad-pick{position:fixed;z-index:9999;max-height:min(60vh,420px);overflow:auto;background:#101a2b;border:1px solid #c79a4a;border-radius:8px;box-shadow:0 14px 40px #000b;padding:4px;font:600 14px system-ui,sans-serif;color:#e8eef6;box-sizing:border-box}.pad-pick div{padding:7px 12px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pad-pick div.cur{color:#f0c56c}.pad-pick div.on{background:#f0b92e;color:#141a24}.tw-uibar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.tw-uibar label{display:flex;align-items:center;gap:5px;color:#dfe8f2;margin-right:auto}.tw-uibar button,.tw-ui button{font:inherit;font-size:12px;padding:4px 9px;border-radius:5px;border:1px solid #3a4c66;background:#1a2433;color:#e8eef6;cursor:pointer}.tw-uibar button:disabled,.tw-ui button:disabled{opacity:.35;cursor:default}.tw-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #2a3a52;cursor:move;user-select:none}.tw-head strong{font-size:15px;color:#fff4d6}#twNote{flex:1;color:#e8bd6a;font-size:12px}#twBoxes{display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}#twBoxes input{width:15px;height:15px;min-height:0}.tw-row.tw-ui{display:flex;flex-wrap:wrap;gap:2px 4px;padding:4px 0}.tw-row.tw-ui label{flex:0 0 100%}.tw-ui span{display:inline-flex;align-items:center;gap:4px;color:#9fb0c2;font-size:11px;margin-right:6px}.tw-ui input{width:58px!important}#twZoomL{display:flex;align-items:center;gap:8px;white-space:nowrap;order:9;flex:1 1 calc(100% - 90px);min-width:0}#twZoomV{flex:none;width:84px}#twPan0{order:10;flex:none}#twZoom{flex:1;min-width:60px;max-width:420px;min-height:0;height:16px;padding:0}.tw-head{flex-wrap:wrap;row-gap:6px}
 .tw-body{flex:1;display:flex;min-height:0}#twList{width:150px;overflow-y:auto;border-right:1px solid #2a3a52;padding:6px}#twList button{display:block;width:100%;text-align:left;margin-bottom:3px;background:#162234;border:1px solid #2a3a52;color:#d9dfe6}#twList button.on{border-color:#e8bd6a;color:#fff4d6;background:#22344e}#twList button.ch::after{content:' \2022';color:#e8bd6a}
@@ -293,6 +294,8 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
           <canvas id="onArenaPv" width="510" height="200" aria-label="Selected arena layout"></canvas>
           <div class="on-set">
             <div class="cell"><label for="onArena">Arena</label><select id="onArena"></select></div>
+            <div class="cell"><label for="onMode">Mode</label><select id="onMode"><option value="ffa" selected>Free for all</option><option value="team">Teams</option><option value="duel">1v1, winner stays</option></select></div>
+            <div class="cell hidden" id="onHealCell"><label for="onHeal" title="1v1: how much health the winner gets back before the next fighter comes in">Winner's health</label><select id="onHeal"><option value="1" selected>Full again</option><option value="0.5">Half back</option><option value="0">Keeps damage</option></select></div>
             <div class="cell"><label for="onKills">Kills to win</label><select id="onKills"><option>3</option><option>5</option><option selected>10</option><option>15</option><option>20</option><option value="0">No limit</option></select></div>
             <div class="cell"><label for="onTime">Time limit</label><select id="onTime"><option value="0">None</option><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select></div>
             <div class="cell"><label for="onBots">Bots</label><select id="onBots"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
@@ -314,10 +317,10 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
     <header class="lobby-head"><h1 class="wordmark">SCRUFF</h1><div class="kicker">Local arena fighter</div></header>
     <div class="lobby-label"><span>Choose your fighters</span><small>Up to four players · bots welcome</small></div>
     <div class="cards">
-      <div class="card" id="slot0"><div class="slot-head"><span class="slot-badge">P1</span><span class="slot-status" id="slotStatus0">Fighter</span></div><canvas id="pv0" width="380" height="420" aria-label="Fighter 1 preview"></canvas><div class="slot-control"><label for="nm0">Name</label><input type="text" id="nm0" maxlength="12" placeholder="Fighter 1" title="Name shown in the match"></div><div class="slot-control"><label for="dev0">Input</label><select id="dev0" aria-label="Player 1 controls"></select></div><div class="slot-control"><label for="look0">Look</label><select id="look0" aria-label="Player 1 appearance"></select></div></div>
-      <div class="card" id="slot1"><div class="slot-head"><span class="slot-badge">P2</span><span class="slot-status" id="slotStatus1">Fighter</span></div><canvas id="pv1" width="380" height="420" aria-label="Fighter 2 preview"></canvas><div class="slot-control"><label for="nm1">Name</label><input type="text" id="nm1" maxlength="12" placeholder="Fighter 2" title="Name shown in the match"></div><div class="slot-control"><label for="dev1">Input</label><select id="dev1" aria-label="Player 2 controls"></select></div><div class="slot-control"><label for="look1">Look</label><select id="look1" aria-label="Player 2 appearance"></select></div></div>
-      <div class="card" id="slot2"><div class="slot-head"><span class="slot-badge">P3</span><span class="slot-status" id="slotStatus2">Fighter</span></div><canvas id="pv2" width="380" height="420" aria-label="Fighter 3 preview"></canvas><div class="slot-control"><label for="nm2">Name</label><input type="text" id="nm2" maxlength="12" placeholder="Fighter 3" title="Name shown in the match"></div><div class="slot-control"><label for="dev2">Input</label><select id="dev2" aria-label="Player 3 controls"></select></div><div class="slot-control"><label for="look2">Look</label><select id="look2" aria-label="Player 3 appearance"></select></div></div>
-      <div class="card" id="slot3"><div class="slot-head"><span class="slot-badge">P4</span><span class="slot-status" id="slotStatus3">Fighter</span></div><canvas id="pv3" width="380" height="420" aria-label="Fighter 4 preview"></canvas><div class="slot-control"><label for="nm3">Name</label><input type="text" id="nm3" maxlength="12" placeholder="Fighter 4" title="Name shown in the match"></div><div class="slot-control"><label for="dev3">Input</label><select id="dev3" aria-label="Player 4 controls"></select></div><div class="slot-control"><label for="look3">Look</label><select id="look3" aria-label="Player 4 appearance"></select></div></div>
+      <div class="card" id="slot0"><div class="slot-head"><span class="slot-badge">P1</span><button type="button" class="team-btn hidden" id="team0" data-t="0" title="Switch team">RED</button><span class="slot-status" id="slotStatus0">Fighter</span></div><canvas id="pv0" width="380" height="420" aria-label="Fighter 1 preview"></canvas><div class="slot-control"><label for="nm0">Name</label><input type="text" id="nm0" maxlength="12" placeholder="Fighter 1" title="Name shown in the match"></div><div class="slot-control"><label for="dev0">Input</label><select id="dev0" aria-label="Player 1 controls"></select></div><div class="slot-control"><label for="look0">Look</label><select id="look0" aria-label="Player 1 appearance"></select></div></div>
+      <div class="card" id="slot1"><div class="slot-head"><span class="slot-badge">P2</span><button type="button" class="team-btn hidden" id="team1" data-t="1" title="Switch team">RED</button><span class="slot-status" id="slotStatus1">Fighter</span></div><canvas id="pv1" width="380" height="420" aria-label="Fighter 2 preview"></canvas><div class="slot-control"><label for="nm1">Name</label><input type="text" id="nm1" maxlength="12" placeholder="Fighter 2" title="Name shown in the match"></div><div class="slot-control"><label for="dev1">Input</label><select id="dev1" aria-label="Player 2 controls"></select></div><div class="slot-control"><label for="look1">Look</label><select id="look1" aria-label="Player 2 appearance"></select></div></div>
+      <div class="card" id="slot2"><div class="slot-head"><span class="slot-badge">P3</span><button type="button" class="team-btn hidden" id="team2" data-t="0" title="Switch team">RED</button><span class="slot-status" id="slotStatus2">Fighter</span></div><canvas id="pv2" width="380" height="420" aria-label="Fighter 3 preview"></canvas><div class="slot-control"><label for="nm2">Name</label><input type="text" id="nm2" maxlength="12" placeholder="Fighter 3" title="Name shown in the match"></div><div class="slot-control"><label for="dev2">Input</label><select id="dev2" aria-label="Player 3 controls"></select></div><div class="slot-control"><label for="look2">Look</label><select id="look2" aria-label="Player 3 appearance"></select></div></div>
+      <div class="card" id="slot3"><div class="slot-head"><span class="slot-badge">P4</span><button type="button" class="team-btn hidden" id="team3" data-t="1" title="Switch team">RED</button><span class="slot-status" id="slotStatus3">Fighter</span></div><canvas id="pv3" width="380" height="420" aria-label="Fighter 4 preview"></canvas><div class="slot-control"><label for="nm3">Name</label><input type="text" id="nm3" maxlength="12" placeholder="Fighter 4" title="Name shown in the match"></div><div class="slot-control"><label for="dev3">Input</label><select id="dev3" aria-label="Player 4 controls"></select></div><div class="slot-control"><label for="look3">Look</label><select id="look3" aria-label="Player 4 appearance"></select></div></div>
     </div>
     <div class="match-setup">
       <section class="map-card" aria-label="Arena selection"><div class="section-title">Arena</div><div class="map-split">
@@ -325,6 +328,8 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
         <div><div class="map-nav"><button id="arenaPrev" aria-label="Previous arena">‹</button><select id="arena" aria-label="Arena"></select><button id="arenaNext" aria-label="Next arena">›</button></div><p id="mapMeta"></p></div>
       </div></section>
       <section class="rules-card" aria-label="Match rules"><div class="section-title">Match rules</div><div class="rule-grid">
+      <div class="cell"><label for="gMode">Mode</label><select id="gMode"><option value="ffa" selected>Free for all</option><option value="team">Teams</option><option value="duel">1v1, winner stays</option></select></div>
+      <div class="cell hidden" id="gHealCell"><label for="gHeal" title="1v1: how much health the winner gets back before the next fighter comes in">Winner's health</label><select id="gHeal"><option value="1" selected>Full again</option><option value="0.5">Half back</option><option value="0">Keeps damage</option></select></div>
       <div class="cell"><label for="botLevel">Bot skill</label><select id="botLevel"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="brutal">Brutal</option></select></div>
       <div class="cell"><label for="killLimit">Kills to win</label><select id="killLimit"><option>3</option><option>5</option><option selected>10</option><option>15</option><option>20</option><option value="0">No limit</option></select></div>
       <div class="cell"><label for="timeLimit">Time limit</label><select id="timeLimit"><option value="0">None</option><option value="2">2 min</option><option value="5" selected>5 min</option><option value="10">10 min</option></select></div>
@@ -402,7 +407,7 @@ button.tab.on,button.chip.on,button.tool.on,button.go{background:#edc36a;border-
 <div id="pause" class="overlay hidden">
   <div class="panel" style="width:min(300px,92vw)">
     <h1>PAUSED</h1>
-    <div id="testBox" class="hidden"><button id="tAdd"></button><button id="tDel"></button><button id="tMode"></button><button id="tLevel"></button><button id="tGod"></button><button id="tEndless"></button><button id="tHeal">Heal everyone</button><button id="tReset">Reset room</button></div>
+    <div id="testBox" class="hidden"><button id="tInvite"></button><button id="tAdd"></button><button id="tDel"></button><button id="tMode"></button><button id="tLevel"></button><button id="tGod"></button><button id="tEndless"></button><button id="tHeal">Heal everyone</button><button id="tReset">Reset room</button></div>
     <div class="buttons"><button id="resumeBtn" data-first>Resume</button><button id="pauseOptBtn">Options</button><button id="pauseFsBtn">Fullscreen</button><button id="quitBtn">Menu</button></div>
   </div>
 </div>
@@ -526,7 +531,7 @@ const Sim = (() => {
     javelin: { name: 'Javelin', dmg: 12, reach: 80,  arc: 0.25, wind: 0.16, rec: 0.36, kb: 200, lunge: 200, thrust: true,  plural: 'Javelins', count: 5, maxCount: 10, throwDmg: 30, throwSpeed: 1350, headMult: 1.7 },
     axe:     { name: 'Axe',     dmg: 32, reach: 65,  arc: 0.95, wind: 0.24, rec: 0.48, kb: 380, lunge: 150, weight: 0.92, thrust: false, dur: 10, throwDmg: 35, throwSpeed: 950, spin: true, shieldMult: 1.3, throwGrav: 1800 },   // slow and heavy: the big single hit
     hammer:  { name: 'Shieldbreaker', dmg: 40, reach: 77,  arc: 0.90, wind: 0.34, rec: 0.60, kb: 520, lunge: 120, weight: 0.85, thrust: false, dur: 8,  throwDmg: 28, throwSpeed: 800, throwGrav: 2000, spin: false, shieldBreak: true, blunt: true },   // slowest of all; every hit floors, and a blocked blow shatters the shield outright. Rare on the racks
-    greatsword: { name: 'Greatsword', dmg: 34, reach: 103, arc: 1.0, wind: 0.60, rec: 0.55, kb: 360, lunge: 140, weight: 0.88, thrust: false, twoHand: false, dur: 10, throwDmg: 26, throwSpeed: 800, spin: true },   // longest swing and the slowest to wind up; it can be used with a shield
+    greatsword: { name: 'Greatsword', dmg: 34, reach: 103, arc: 1.0, wind: 0.40, rec: 0.55, kb: 360, lunge: 140, weight: 0.88, thrust: false, twoHand: false, dur: 10, throwDmg: 26, throwSpeed: 800, spin: true },   // longest swing and the slowest to wind up; it can be used with a shield
     katana:  { name: 'Katana', dmg: 16, reach: 85, arc: 0.85, wind: 0.10, rec: 0.30, kb: 150, lunge: 150, thrust: false, twoHand: false, dur: 8, throwDmg: 20, throwSpeed: 1000, spin: true, dashDmg: 30, dashRec: 0.5, headMult: 1.7 },   // a tap is a quick light cut; a charged cut is a dash straight through whoever stands in the way. It can be used with a shield
     pike:    { name: 'Pike', dmg: 24, reach: 150, minReach: 58, arc: 0.2, wind: 0.24, rec: 0.48, kb: 300, lunge: 190, weight: 0.9, thrust: true, dur: 12, throwDmg: 22, throwSpeed: 850, throwGrav: 1500 },   // the longest stab there is, but only the far end bites: anyone who gets inside it is safe. Too long to throw far
     taxe:    { name: 'Throwing axes', plural: 'Throwing axes', dmg: 16, reach: 50, arc: 0.8, wind: 0.10, rec: 0.24, kb: 200, lunge: 140, thrust: false, count: 5, maxCount: 10, throwDmg: 30, throwSpeed: 1000, throwGrav: 1200, spin: true },   // a set of five: slower and heavier in the air than knives, and they hit harder
@@ -626,6 +631,7 @@ const Sim = (() => {
       dmgScale: opts.damage > 0 ? opts.damage : 1, respawnTime: opts.respawn > 0 ? opts.respawn : RESPAWN, spawnTime: opts.weaponTime > 0 ? opts.weaponTime : SPAWNER_TIME,
       timeLeft: opts.timeLimit ? opts.timeLimit : 0, timed: !!opts.timeLimit,
       fighters: [], items: [], projs: [], spawners: [], feed: [], fx: [], over: false, winner: -1, nextId: 1,
+      mode: opts.mode === 'team' || opts.mode === 'duel' ? opts.mode : 'ffa', score: [0, 0], line: [], heal: opts.heal >= 0 ? +opts.heal : 1,   // team: two sides, no hurting your own, the side's kills count. duel: two fight, the rest wait in line; heal: how much of the missing health the winner gets back
     };
     opts.players.forEach((p, i) => {
       const f = {
@@ -636,19 +642,19 @@ const Sim = (() => {
         weapon: 'fists', dur: 0, ammo: 0, count: 0, shield: 0, blocking: false,
         phase: 'idle', pt: 0, rel: false, mult: 1, swingAim: 0, hitIds: [],
         pAttack: false, pBlock: false, pThrow: false, pRoll: false, pUse: false, pJump: false, drv: 0, drvV: 0,
-        kills: 0, deaths: 0, flash: 0, dash: 0, dummy: false,
+        kills: 0, deaths: 0, flash: 0, dash: 0, dummy: false, team: p.team === 1 ? 1 : p.team === 0 ? 0 : -1, out: false, outT: 0,
         st: newStats(),
       };
       S.fighters.push(f);
     });
     LEVEL.weaponSpots.forEach((p, i) => S.spawners.push({ x: p.x, y: p.y, t: p.type ? 0.3 : 0.5 + i * 0.4, item: 0, type: p.type || '' }));
-    S.fighters.forEach(f => spawnFighter(S, f));
+    S.fighters.forEach((f, i) => { if (S.mode === 'duel' && i >= 2) { f.out = true; f.outT = 9; S.line.push(i); } else spawnFighter(S, f); });
     return S;
   }
 
   // A start point is busy for SPAWN_CD seconds after someone appeared on it, and while another fallen fighter is about to appear on it.
   // Among the free ones, the point furthest from every living fighter and every reserved point wins. Busy points are used only when none is free.
-  const SPAWN_CD = 2;
+  const SPAWN_CD = 2, TEAMS = [{ name: 'Red', color: '#f0625a' }, { name: 'Blue', color: '#58a6f5' }];
   function pickSpawn(S, f) {
     const cd = S.spawnCd || (S.spawnCd = []); let best = LEVEL.spawns[0], bestD = -Infinity;
     LEVEL.spawns.forEach((sp, i) => {
@@ -663,6 +669,7 @@ const Sim = (() => {
     });
     return best;
   }
+  const ally = (S, a, b) => S.mode === 'team' && !!a && a !== b && a.team === b.team;   // team mode: nothing of yours hurts your own side
   function spawnFighter(S, f) {
     const best = f.spawnAt || pickSpawn(S, f); f.spawnAt = null;
     const si = LEVEL.spawns.findIndex(sp => sp.x === best.x && sp.y === best.y); if (si >= 0) (S.spawnCd || (S.spawnCd = []))[si] = S.tick;
@@ -788,7 +795,12 @@ const Sim = (() => {
     t.dead = true; t.respawn = S.respawnTime; t.deaths++; t.blocking = false; t.phase = 'idle'; t.roll = 0; t.down = 0; t.sprint = 0;
     dropWeapon(S, t);
     const k = S.fighters[byId];
-    if (k && k !== t) k.kills++;
+    if (k && k !== t) { k.kills++; if (S.mode === 'team' && k.team >= 0) S.score[k.team]++; }
+    if (S.mode === 'duel' && !S.over) {                      // the fallen goes to the back of the line, the first in line comes in, the winner stays
+      t.out = true; t.outT = 0; S.line.push(t.id);
+      const n = S.fighters[S.line.shift()]; n.out = false; n.dead = true; n.respawn = S.respawnTime; n.spawnAt = null;
+      for (const o of S.fighters) if (!o.out && !o.dead) { o.hp += (100 - o.hp) * S.heal; o.shield += (SHIELD_HP - o.shield) * S.heal; }
+    }
     if (t.st) t.st.streak = 0;
     if (k && k !== t && k.st) {
       const w = SRC ? SRC.w : k.weapon, dist = SRC ? Math.round(Math.hypot(t.x - SRC.x, t.y - SRC.y)) : 0, st = k.st;
@@ -797,12 +809,13 @@ const Sim = (() => {
     }
     S.feed.push({ t: 0, text: (k && k !== t ? k.name + ' killed ' + t.name : t.name + ' died') });
     if (S.feed.length > 4) S.feed.shift();
-    if (S.killLimit && k && k.kills >= S.killLimit) endMatch(S);
+    if (S.killLimit && k && (S.mode === 'team' ? S.score[k.team] : k.kills) >= S.killLimit) endMatch(S);
   }
 
   function endMatch(S) {
     if (S.over) return;
     S.over = true;
+    if (S.mode === 'team') { S.winner = S.score[0] === S.score[1] ? -1 : S.score[0] > S.score[1] ? 100 : 101; return; }   // 100 / 101: the red / blue side won
     let best = -1, tie = false;
     S.fighters.forEach(f => {
       if (best < 0 || f.kills > S.fighters[best].kills) { best = f.id; tie = false; }
@@ -832,7 +845,7 @@ const Sim = (() => {
     const w = WEAPONS[f.weapon];
     const ox = f.x, oy = f.y - SHOULDER;
     for (const t of S.fighters) {
-      if (t === f || t.dead || f.hitIds.includes(t.id)) continue;
+      if (t === f || t.dead || f.hitIds.includes(t.id) || ally(S, f, t)) continue;
       if (t.protect > 0 || t.roll > 0.10) continue; // rolling: safe until the last tenth of a second
       const ghost = t.evade > EVADE.safe;                         // dashing: the blow is tested all the same, so a dodge can be shown as one
       // the weapon's line is carried from where it was last step to where it is now; it cuts while it is within the weapon's swing width of the aim
@@ -916,6 +929,7 @@ const Sim = (() => {
 
   function stepFighter(S, f, inp) {
     if (f.dead) {
+      if (f.out) { f.outT += DT; return; }                   // waiting in line (1v1): not in the arena
       f.respawn -= DT;
       if (!f.spawnAt && f.respawn <= SPAWN_WARN && !S.over) f.spawnAt = pickSpawn(S, f);
       if (f.respawn <= 0 && !S.over) spawnFighter(S, f);
@@ -1014,7 +1028,7 @@ const Sim = (() => {
       if (!f.rel && f.pt >= SHOVE.wind) {
         f.rel = true; const dir = Math.cos(f.swingAim) >= 0 ? 1 : -1, bash = !WEAPONS[f.weapon].twoHand;   // bash: a shield shove. It throws people back and staggers them, but does not floor them
         for (const t of S.fighters) {
-          if (t === f || t.dead || t.protect > 0 || t.roll > 0.10 || t.evade > EVADE.safe || t.down > 0) continue;
+          if (t === f || t.dead || ally(S, f, t) || t.protect > 0 || t.roll > 0.10 || t.evade > EVADE.safe || t.down > 0) continue;
           const dx = (t.x - f.x) * dir; if (dx < -8 || dx > SHOVE.reach || Math.abs(t.y - f.y) > 46) continue;
           if (blocks(t, f.x, f.y - SHOULDER)) { t.vx = dir * SHOVE.guard; S.fx.push({ kind: 'block', x: t.x - dir * 20, y: t.y - 44, t: 0, defender:t.id, normal:t.aim, slide:0, incoming:dir>0?0:Math.PI, proj:false }); continue; }   // a raised shield takes it: pushed back, still standing
           SRC = { by: f.id, w: 'shove', x: f.x, y: f.y, proj: false };
@@ -1120,7 +1134,7 @@ const Sim = (() => {
         const px = p.x, py = p.y;
         p.x += p.vx * DT / 3; p.y += p.vy * DT / 3;
         for (const t of S.fighters) {
-          if (t.dead || t.id === p.owner || t.protect > 0 || (t.roll > 0.10)) continue;
+          if (t.dead || t.id === p.owner || ally(S, S.fighters[p.owner], t) || t.protect > 0 || (t.roll > 0.10)) continue;
           const sh = Math.abs(p.x - t.x) < 90 && Math.abs(p.y - t.y + 40) < 110 ? shapes(t) : null, Q = { x: px, y: py }, Z = { x: p.x, y: p.y };
           const inBody = sh && (segSeg(Q, Z, sh.hip, sh.neck) <= BOX.bodyR + BOX.shot || segSeg(Q, Z, sh.hip, sh.feet) <= BOX.legR + BOX.shot), inHead = sh && segPt(px, py, p.x, p.y, sh.head.x, sh.head.y) <= BOX.headR + BOX.shot;
           if ((inBody || inHead) && t.evade > EVADE.safe) { if (p.whiff !== t.id) { p.whiff = t.id; S.fx.push({ kind: 'whiff', x: p.x, y: p.y, t: 0 }); } continue; }   // dashing: it flies through
@@ -1179,7 +1193,7 @@ const Sim = (() => {
     if (S.timed && !S.over) { S.timeLeft -= DT; if (S.timeLeft <= 0) { S.timeLeft = 0; endMatch(S); } }
   }
 
-  return { pickTarget, newStats, setLevel, groundY, rampY, pointInSolid, THROW_WIND, get THROW_MAX() { return RULES.throwTime; }, RULES, DT, ARENA, LEVEL, WEAPONS, DROP_TABLE, BOX, EVADE, shapes, blade, SHIELD_OUT, H, HW, SHOULDER, SHIELD_HP, get CHARGE_MAX() { return RULES.charge; }, SWING_TIME, ROLL_TIME, RUN, SPRINT, KNOCKDOWN_TIME, create, step, angDiff, G };
+  return { TEAMS, pickTarget, newStats, setLevel, groundY, rampY, pointInSolid, THROW_WIND, get THROW_MAX() { return RULES.throwTime; }, RULES, DT, ARENA, LEVEL, WEAPONS, DROP_TABLE, BOX, EVADE, shapes, blade, SHIELD_OUT, H, HW, SHOULDER, SHIELD_HP, get CHARGE_MAX() { return RULES.charge; }, SWING_TIME, ROLL_TIME, RUN, SPRINT, KNOCKDOWN_TIME, create, step, angDiff, G };
 })();
 
 /* =====================================================================
@@ -1436,7 +1450,7 @@ const Bot = (() => {
       m.think = 8 + (rand() * 6 | 0);
       let best = -1, bc = 1e9;
       for (const o of S.fighters) {
-        if (o === f || o.dead || o.dummy) continue;
+        if (o === f || o.dead || o.dummy || (S.mode === 'team' && o.team === f.team)) continue;
         const c = Math.hypot(o.x - f.x, (o.y - f.y) * 1.6) + (o.protect > 0 ? 500 : 0) + (o.id === m.target ? -120 : 0) - (100 - Math.min(100, o.hp)) * L.block * 1.5 * L.sharp;
         if (c < bc) { bc = c; best = o.id; }
       }
@@ -1582,7 +1596,7 @@ const Bot = (() => {
     else {                                                   // someone else winding up or swinging at it from close by
       const past = hist[Math.max(0, hist.length - 1 - L.lag)];
       if (past && L.sharp) for (const o of S.fighters) {
-        const q = past[o.id]; if (!q || o === f || o === t || o.dead || q.dead || (q.phase !== 'charge' && q.phase !== 'swing')) continue;
+        const q = past[o.id]; if (!q || o === f || o === t || o.dead || q.dead || (S.mode === 'team' && o.team === f.team) || (q.phase !== 'charge' && q.phase !== 'swing')) continue;
         const ow = WEAPONS[o.weapon], ox = q.x - f.x; if (ow.ranged || Math.hypot(ox, q.y - f.y) > ow.reach + 70 || Math.cos(q.aim) * -ox <= 0) continue;
         danger = { x: q.x, y: q.y - SHOULDER, from: ox }; key = o.id * 100000 + 2; break;
       }
@@ -1729,11 +1743,11 @@ const View = (() => {
   function updateCamera(S, snap, dt) {                      // dt: seconds since the last call; with it the view moves by the clock, so uneven frames do not make it speed up and slow down
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0;
     for (const f of S.fighters) if (lead(f) && !S.over) { const p = f.spawnAt; x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y - 76); y1 = Math.max(y1, p.y); n++; }   // someone about to come back: the view is already there when they appear
-    const shared = !(opts.camera === 'follow' && opts.focus >= 0);
-    for (const f of S.fighters) if (!f.dead || (shared && !S.over && !lead(f) && f.deaths > 0)) { x0 = Math.min(x0, f.x); x1 = Math.max(x1, f.x); y0 = Math.min(y0, f.y - 76); y1 = Math.max(y1, f.y); n++; }   // in the shared view someone who just died stays in the picture where they fell until the view sets off for where they come back: no lurch at the kill
+    const fo = opts.camera === 'follow' && opts.focus >= 0 ? S.fighters[opts.focus] : null, watch = !!fo && fo.out && !lead(fo), shared = !fo || watch;   // watch: I am waiting in line (1v1), so the view shows the fight
+    for (const f of S.fighters) if (!f.dead || (shared && !S.over && !lead(f) && f.deaths > 0 && !(f.out && f.outT > 1))) { x0 = Math.min(x0, f.x); x1 = Math.max(x1, f.x); y0 = Math.min(y0, f.y - 76); y1 = Math.max(y1, f.y); n++; }   // in the shared view someone who just died stays in the picture where they fell until the view sets off for where they come back: no lurch at the kill
     const A = Sim.ARENA, top = 250, bot = 1345, zMin = Math.min(cam.vw / A.w, cam.vh / (bot - top)), zMax = cam.vh / 620;   // top/bot: the part of the arena worth showing
     let tx = cam.x, ty = cam.y, tz = cam.z;
-    const mine = opts.camera === 'follow' && opts.focus >= 0 ? S.fighters[opts.focus] : null;
+    const mine = watch ? null : fo;
     if (mine) {                                              // online, following my own fighter; while dead the view stays where it was
       tz = Math.max(zMin, cam.vh / 820);
       if (!mine.dead) { tx = mine.x; ty = mine.y - 110; } else if (lead(mine) && !S.over) { tx = mine.spawnAt.x; ty = mine.spawnAt.y - 110; }   // shortly before coming back the view glides to the spot
@@ -3259,6 +3273,7 @@ const View = (() => {
   }
 
   function drawFighter(f, S) {
+    if (f.out && (!f.deaths || f.outT > 3)) return;          // waiting in line (1v1): not in the arena; the fallen lie there a moment first
     let a = animOf(f); const W = Sim.WEAPONS[f.weapon];
     ctx.save();
     if (f.dead) {
@@ -4048,7 +4063,8 @@ const View = (() => {
       if (ed) { const aw = 11 * q * HUD.arrow.s, ah = 16 * q * HUD.arrow.s; rect('arrow', f.x + HUD.arrow.x - aw, f.y + HUD.arrow.y - ah, f.x + HUD.arrow.x + aw, f.y + HUD.arrow.y); }
       const bs = HUD.bar.s, bw = 46 * bs, bx = f.x + HUD.bar.x - bw / 2, by = f.y + HUD.bar.y;
       ctx.fillStyle = INK; ctx.fillRect(bx - 2, by - 2, bw + 4, 5 * bs + 4);
-      ctx.fillStyle = f.color; ctx.fillRect(bx, by, bw * Math.max(0, f.hp) / 100, 5 * bs); rect('bar', bx - 2, by - 2, bx + bw + 2, by + 5 * bs + 2);
+      const tcol = S.mode === 'team' && f.team >= 0 ? Sim.TEAMS[f.team].color : '';   // team mode: name and bar in the side's colour
+      ctx.fillStyle = tcol || f.color; ctx.fillRect(bx, by, bw * Math.max(0, f.hp) / 100, 5 * bs); rect('bar', bx - 2, by - 2, bx + bw + 2, by + 5 * bs + 2);
       { const Wc = Sim.WEAPONS[f.weapon], n0 = Wc.ranged ? f.ammo : Wc.count ? f.count : 0, n = n0 > 0 ? n0 : ed ? 5 : 0;   // how many arrows, bolts or throwing pieces are left: a tick each, on your own fighter only
         if (n > 0 && mine) {
           const as = HUD.ammo.s, m = Math.min(n, 12), step = 4.6 * as, x0 = f.x + HUD.ammo.x - (m - 1) * step / 2, y0 = f.y + HUD.ammo.y;   // slim slanted ticks: light, with a dark edge, no box
@@ -4058,7 +4074,7 @@ const View = (() => {
           ctx.lineCap = 'butt'; ctx.globalAlpha = 1; rect('ammo', x0 - 3 * as, y0 - 4.5 * as, x0 + (m - 1) * step + 3 * as, y0 + 4.5 * as);
         } }
       if (opts.names !== false || ed) { const ns = HUD.name.s, nx = f.x + HUD.name.x, ny = f.y + HUD.name.y;   // names can be hidden in Options; the layout page always shows them
-        ctx.font = '700 ' + (16 * ns).toFixed(1) + 'px system-ui'; ctx.lineWidth = 3.5 * ns; ctx.strokeStyle = INK; ctx.strokeText(f.name, nx, ny); ctx.fillStyle = '#f3eedd'; ctx.fillText(f.name, nx, ny);
+        ctx.font = '700 ' + (16 * ns).toFixed(1) + 'px system-ui'; ctx.lineWidth = 3.5 * ns; ctx.strokeStyle = INK; ctx.strokeText(f.name, nx, ny); ctx.fillStyle = tcol || '#f3eedd'; ctx.fillText(f.name, nx, ny);
         if (ed) { const tw = ctx.measureText(f.name).width / 2 + 3; rect('name', nx - tw, ny - 14 * ns, nx + tw, ny + 4 * ns); } }
       if (mine) {                                                       // something to pick up: the key, in a small chip on the weapon itself (the one a press would take)
         const it = Sim.pickTarget(S, f), at = it ? { x: it.x, y: it.stuck ? it.y + 24 : it.y } : ed ? { x: f.x + 64, y: f.y } : null;
@@ -4132,18 +4148,18 @@ const View = (() => {
 
   function drawHud(S) {
     ctx.setTransform(1,0,0,1,0,0);
-    const W=cam.vw,H=cam.vh,n=S.fighters.length,half=Math.ceil(n/2);
+    const tm=S.mode==='team',TS=Sim.TEAMS,ord=tm?S.fighters.filter(f=>f.team!==1).concat(S.fighters.filter(f=>f.team===1)):S.fighters,W=cam.vw,H=cam.vh,n=ord.length,left=tm?S.fighters.filter(f=>f.team!==1).length:Math.ceil(n/2),half=Math.max(left,n-left);   // team mode: red on the left, blue on the right
     const u=Math.min(H/720,W/880),gap=8*u,margin=14*u,center=146*u;
     const cw=Math.min(190*u,(W/2-center/2-margin-gap*(half+1))/Math.max(1,half)),ch=46*u,y=margin;
     const card=(x,y,w,h,fill,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,5*u);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=u;ctx.stroke();}};
     ctx.textBaseline='middle';ctx.lineJoin='round';
-    S.fighters.forEach((f,i)=>{
-      const right=i>=half,k=right?n-1-i:i,x=right?W-margin-cw-k*(cw+gap):margin+k*(cw+gap);
+    ord.forEach((f,i)=>{
+      const right=i>=left,k=right?n-1-i:i,x=right?W-margin-cw-k*(cw+gap):margin+k*(cw+gap);
       card(x,y,cw,ch,'rgba(12,22,34,.93)','rgba(139,160,174,.58)');
-      ctx.fillStyle=f.color;ctx.fillRect(x+4*u,y+5*u,3*u,ch-10*u);
+      ctx.fillStyle=tm&&f.team>=0?TS[f.team].color:f.color;ctx.fillRect(x+4*u,y+5*u,3*u,ch-10*u);
       ctx.globalAlpha=f.dead?.62:1;
       const bx=x+11*u,by=y+8*u,sz=25*u;card(bx,by,sz,sz,'#223247',null);
-      ctx.fillStyle=f.color;ctx.font='800 '+(11*u)+'px system-ui';ctx.textAlign='center';ctx.fillText('P'+(f.slotLabel||i+1),bx+sz/2,by+sz/2);
+      ctx.fillStyle=f.color;ctx.font='800 '+(11*u)+'px system-ui';ctx.textAlign='center';ctx.fillText('P'+(f.slotLabel||f.id+1),bx+sz/2,by+sz/2);
       const tx=bx+sz+7*u;ctx.textAlign='left';ctx.fillStyle='#f0e8d7';ctx.font='700 '+(13*u)+'px system-ui';
       let label=f.name;while(label.length>1&&ctx.measureText(label).width>cw-78*u)label=label.slice(0,-1);if(label!==f.name)label=label.slice(0,-1)+'…';
       ctx.fillText(label,tx,y+17*u);
@@ -4155,12 +4171,19 @@ const View = (() => {
     const mx=(W-center)/2;card(mx,y,center,ch,'rgba(12,22,34,.96)','#a58b5b');
     ctx.textAlign='center';ctx.font='900 '+(21*u)+'px system-ui';ctx.fillStyle='#f9ebce';
     if(S.timed){const secs=Math.ceil(S.timeLeft);ctx.fillText(Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'),W/2,y+17*u);}
+    else if(tm&&S.killLimit){ctx.font='900 '+(16*u)+'px system-ui';ctx.fillText('FIRST TO '+S.killLimit,W/2,y+17*u);}
     else ctx.fillText('SCRUFF',W/2,y+17*u);
-    ctx.font='750 '+(10*u)+'px system-ui';ctx.fillStyle='#c6ad79';ctx.fillText(S.tut?'TUTORIAL':S.test?'TEST ROOM':S.killLimit?'FIRST TO '+S.killLimit:'FREE FOR ALL',W/2,y+34*u);
+    ctx.font='750 '+(10*u)+'px system-ui';
+    if(tm){ctx.font='850 '+(11*u)+'px system-ui';ctx.textAlign='right';ctx.fillStyle=TS[0].color;ctx.fillText('RED '+S.score[0],W/2-7*u,y+34*u);ctx.textAlign='left';ctx.fillStyle=TS[1].color;ctx.fillText(S.score[1]+' BLUE',W/2+7*u,y+34*u);ctx.textAlign='center';ctx.fillStyle='#c6ad79';ctx.fillText('\u00b7',W/2,y+34*u);}
+    else{ctx.fillStyle='#c6ad79';ctx.fillText(S.tut?'TUTORIAL':S.test?'TEST ROOM':S.killLimit?(S.mode==='duel'?'1V1 \u00b7 ':'')+'FIRST TO '+S.killLimit:S.mode==='duel'?'1V1':'FREE FOR ALL',W/2,y+34*u);}
+    if(S.mode==='duel'&&S.line.length&&!S.over){   // 1v1: who is next, and for someone waiting online their own place in the line
+      const me=opts.focus>=0?S.line.indexOf(opts.focus):-1,txt=me===0?'WATCHING \u00b7 YOU ARE NEXT':me>0?'WATCHING \u00b7 '+me+' BEFORE YOU':'NEXT: '+S.line.slice(0,3).map(i=>S.fighters[i].name).join(', ')+(S.line.length>3?' +'+(S.line.length-3):'');
+      ctx.font='750 '+(10.5*u)+'px system-ui';const tw=ctx.measureText(txt).width+18*u;card((W-tw)/2,y+ch+5*u,tw,18*u,'rgba(12,22,34,.86)',null);ctx.fillStyle=me>=0?'#f9ebce':'#c6ad79';ctx.fillText(txt,W/2,y+ch+14.5*u);}
+    if(typeof Net!=='undefined'&&Net.guest&&Net.ping>0){ctx.textAlign='right';ctx.font='650 '+(11*u)+'px system-ui';ctx.fillStyle='rgba(217,223,230,.72)';ctx.fillText(Net.ping+' ms',W-margin,H-13*u);}   // my own delay to the host
     ctx.font='600 '+(13*u)+'px system-ui';ctx.textAlign='center';
     S.feed.forEach((m,i)=>{const fy=H-(26+(S.feed.length-1-i)*22)*u,tw=ctx.measureText(m.text).width+18*u;ctx.globalAlpha=Math.max(0,Math.min(1,5-m.t));card((W-tw)/2,fy-9*u,tw,18*u,'rgba(12,22,34,.78)',null);ctx.fillStyle='#f0e8d7';ctx.fillText(m.text,W/2,fy);});
     ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
-    if (opts.camera === 'follow' && opts.focus >= 0) {       // following my fighter: an arrow at the screen edge for every fighter out of view
+    if (opts.camera === 'follow' && opts.focus >= 0 && !S.fighters[opts.focus].out) {       // following my fighter: an arrow at the screen edge for every fighter out of view
       const m=30*u,topE=y+ch+26*u;
       S.fighters.forEach((f,i)=>{
         if(i===opts.focus||f.dead)return;
@@ -6179,7 +6202,7 @@ const Game = (() => {
   addEventListener('keydown', e => { if (!reel || !reel.full || (e.code !== 'Escape' && e.code !== 'Space')) return; e.preventDefault(); e.stopPropagation(); if (e.repeat) return; if (e.code === 'Escape') reelFull(false); else reelNext(); }, true);
   addEventListener('mousedown', e => { if (reel && reel.full && e.target === $('cv')) { e.preventDefault(); reelNext(); } }, true);
   function nextMap() {                                       // straight into another arena, picked at random
-    const sel = $(Net.on ? 'onArena' : 'arena'), others = Array.from(sel.options).map(o => o.value).filter(v => v !== sel.value);
+    const sel = $(Net.on ? 'onArena' : 'arena'), others = Array.from(sel.options).map(o => o.value).filter(v => v !== sel.value && v !== '#test');
     if (others.length) { sel.value = others[Math.floor(Math.random() * others.length)]; if (sel.onchange) sel.onchange(); }
     if (Net.on) Net.again(); else startMenu();
   }
@@ -6300,9 +6323,11 @@ const Game = (() => {
     return true;
   }
   function testLabels() {
-    const on = !!test && !test.tut; $('testBox').classList.toggle('hidden', !on); $('pause').querySelector('.panel').classList.toggle('test', on);
+    const on = !!test && !test.tut && !Net.guest; $('testBox').classList.toggle('hidden', !on); $('pause').querySelector('.panel').classList.toggle('test', on);
+    for (const id of ['tAdd', 'tDel', 'tLevel', 'tReset']) $(id).style.display = on && test.net ? 'none' : '';   // online the fighters are the room's: bots and their skill are set there
     if (!on || !S) return;
     const n = S.fighters.length - 2;
+    $('tInvite').textContent = test.net ? 'Copy invite link' : 'Invite friend';
     $('tAdd').textContent = 'Add a bot (' + n + ' of 6)'; $('tDel').textContent = 'Remove a bot';
     $('tMode').textContent = 'Bots: ' + TMODES[test.mode][1]; $('tLevel').textContent = 'Bot skill: ' + TLEVELS[test.level];
     $('tGod').textContent = 'Nobody dies: ' + (test.god ? 'On' : 'Off'); $('tEndless').textContent = 'Endless weapons: ' + (test.endless ? 'On' : 'Off');
@@ -6318,9 +6343,11 @@ const Game = (() => {
     god() { test.god = !test.god; S.noDeath = test.god; },
     endless() { test.endless = !test.endless; },
     heal() { for (const f of S.fighters) if (!f.dead) { f.hp = 100; f.shield = Sim.SHIELD_HP; } },
+    invite() { Net.invite(Math.max(0, S.fighters.length - 2)); setPause(false); },   // a friend joins this test room over the internet, with a link
     reset() { startTest(); },
   };
-  function testDo(k) { if (!test || test.tut || !S) return; TEST_DO[k](); testLabels(); }
+  function testSay(t) { if (test && !test.tut) { test.msg = t; test.msgT = 14; } }   // a line under the keys, for a while
+  function testDo(k) { if (!test || test.tut || !S || Net.guest || (test.net && /^(add|del|level|reset)$/.test(k))) return; TEST_DO[k](); testLabels(); }   // online: the host's switches only, and no fighters come or go mid-match
   function testInput(f, i) {                                 // what a bot does in the test room when it is not told to fight
     if (test.tut) return tutInput(f, i);
     const m = TMODES[test.mode][0], p = S.fighters[0];
@@ -6341,7 +6368,7 @@ const Game = (() => {
       test.seen.add(e); const t = S.fighters[e.id]; test.hurtAt[e.id] = S.tick;
       test.nums.push({ x: e.x, y: e.y, v: Math.round(e.v * 10) / 10, t: 0, dead: !!(t && t.dead), head: e.head });
     }
-    S.fighters.forEach((f, i) => {
+    if (!Net.guest) S.fighters.forEach((f, i) => {            // online the host alone looks after the room; guests get the result
       const quiet = S.tick - (test.hurtAt[i] || 0) > 90;
       if ((test.god || f.dummy) && !f.dead && f.hp < 100 && quiet) f.hp = 100;                      // health comes back a moment after the last hit
       const DUMMY_AT = test.dummyAt || DUMMY_HOME;
@@ -6351,6 +6378,7 @@ const Game = (() => {
       if (test.endless && w && !f.dead) { if (w.dur) f.dur = w.dur; if (w.ranged) f.ammo = w.ammo; if (w.count) f.count = w.count; }
     });
     for (let i = test.nums.length - 1; i >= 0; i--) if ((test.nums[i].t += Sim.DT) > 1.1) test.nums.splice(i, 1);
+    if (test.msgT > 0) test.msgT -= Sim.DT;
     if (test.tut) tutAfter();
   }
   function testDraw() {                                      // damage numbers over whoever was hit, and the keys along the bottom
@@ -6363,16 +6391,26 @@ const Game = (() => {
     }
     if (test.tut) { tutDraw(c, cam, u); c.restore(); return; }
     c.globalAlpha = 1; c.textAlign = 'left'; c.font = '650 ' + (11.5 * u) + 'px system-ui';
-    const pad = devices[0] !== 'kbm', txt = pad ? 'Start: bots and test settings' : 'F1 add bot   F2 remove bot   F3 bots: ' + TMODES[test.mode][1].toLowerCase() + '   F4 nobody dies: ' + (test.god ? 'on' : 'off') + '   Esc: more';
+    const pad = devices[0] !== 'kbm', txt = test.net ? (Net.guest ? '\u00a7: console, changes are shared with everyone' : pad ? 'Start: test settings' : 'F3 bots: ' + TMODES[test.mode][1].toLowerCase() + '   F4 nobody dies: ' + (test.god ? 'on' : 'off') + '   \u00a7: console, shared with everyone   Esc: more') : pad ? 'Start: bots and test settings' : 'F1 add bot   F2 remove bot   F3 bots: ' + TMODES[test.mode][1].toLowerCase() + '   F4 nobody dies: ' + (test.god ? 'on' : 'off') + '   Esc: more';
     const tw = c.measureText(txt).width + 16 * u; c.fillStyle = 'rgba(12,22,34,.78)'; c.fillRect(14 * u, 68 * u, tw, 20 * u); c.fillStyle = '#d9dfe6'; c.fillText(txt, 22 * u, 78 * u);   // under the name cards, clear of the kill list at the bottom
+    if (test.msg && test.msgT > 0) { const mw = c.measureText(test.msg).width + 16 * u; c.fillStyle = 'rgba(12,22,34,.86)'; c.fillRect(14 * u, 92 * u, mw, 20 * u); c.fillStyle = '#e8bd6a'; c.fillText(test.msg, 22 * u, 102 * u); }
     c.restore();
   }
   addEventListener('keydown', e => { const k = { F1: 'add', F2: 'del', F3: 'mode', F4: 'god' }[e.code]; if (!k || !test || !running || paused || !S) return; e.preventDefault(); if (!e.repeat) testDo(k); }, true);
+  function modeUI() {                                       // the team buttons show in team mode only, the winner's health in 1v1 only
+    const m = $('gMode').value;
+    for (let i = 0; i < 4; i++) { const b = $('team' + i), T = Sim.TEAMS[+b.dataset.t]; b.classList.toggle('hidden', m !== 'team'); b.textContent = T.name.toUpperCase(); b.style.color = T.color; }
+    $('gHealCell').classList.toggle('hidden', m !== 'duel');
+  }
+  for (let i = 0; i < 4; i++) $('team' + i).onclick = () => { const b = $('team' + i); b.dataset.t = b.dataset.t === '1' ? '0' : '1'; modeUI(); };
+  $('gMode').addEventListener('change', modeUI); modeUI();
   function start() {
     const picks = [0, 1, 2, 3].map(i => ({ d: $('dev' + i).value, i })).filter(o => o.d !== 'none');
     const humans = picks.filter(o => o.d !== 'bot').map(o => o.d);
     if (new Set(humans).size !== humans.length) { $('padNote').textContent = 'Two players are set to the same controls. Pick different ones.'; return false; }
     if (picks.length < 2) { $('padNote').textContent = 'Pick at least two fighters.'; return false; }
+    const mode = $('gMode').value, tm = mode === 'team', tOf = o => tm ? +$('team' + o.i).dataset.t : -1;
+    if (tm && (!picks.some(o => tOf(o) === 0) || !picks.some(o => tOf(o) === 1))) { $('padNote').textContent = 'Both teams need at least one fighter. Click RED or BLUE on a card to switch.'; return false; }
     const waiting = humans.filter(d => padNum(d)>=0 && (!readyPads.has(padNum(d)) || !Input.pads().some(p=>p.index===padNum(d))));
     if(waiting.length&&!Studio.testing){refreshSlots('A selected controller is not ready. Press a button to join, or choose keyboard / bot.');return false;}
     hlReset(); test = null; testLabels(); devices = picks.map(o => o.d); View.opts.focus = -1;
@@ -6381,8 +6419,8 @@ const Game = (() => {
     Sim.setLevel(curDef); Bot.setLevel(); View.setTheme(curDef&&curDef.theme); View.resetAnims(); View.looks.length = 0;
     picks.forEach((o, k) => { View.looks[k] = Studio.look($('look' + o.i).value, o.i); });
     S = Sim.create({
-      players: picks.map((o, k) => ({ name: ($('nm' + o.i).value.trim() || (o.d === 'bot' ? 'Bot ' + (++bn) : 'Player ' + (++pn))).slice(0, 12), color: (View.looks[k] && View.looks[k].color) || COLORS[o.i] })),
-      killLimit: +$('killLimit').value, timeLimit: +$('timeLimit').value * 60,
+      players: picks.map((o, k) => ({ name: ($('nm' + o.i).value.trim() || (o.d === 'bot' ? 'Bot ' + (++bn) : 'Player ' + (++pn))).slice(0, 12), color: (View.looks[k] && View.looks[k].color) || COLORS[o.i], team: tOf(o) })),
+      mode, heal: +$('gHeal').value, killLimit: +$('killLimit').value, timeLimit: +$('timeLimit').value * 60,
       damage: +OPT.oDamage / 50, respawn: +OPT.oRespawn, weaponTime: +OPT.oWeapons, seed: (Date.now() & 0x7fffffff),
     });
     picks.forEach((o,k)=>{S.fighters[k].slotLabel=o.i+1;});
@@ -6393,24 +6431,28 @@ const Game = (() => {
   }
   function startMenu() { curDef = Studio.level($('arena').value); return start(); }
   function startNet(c) {                                   // an online match. The host makes the match here; a guest is handed the host's (c.S)
+    const was = test && !test.tut ? test : null;
     hlReset(); test = null; testLabels(); devices = c.devices; Input.opts.botLevel = c.botLevel || 'normal'; Bot.reset(); Bot.seed(Date.now());
-    Tweak.use(!Net.on);                                    // a real online match is played with the game's own weapon numbers on every screen
+    Tweak.use(!Net.on || !!c.lab);                         // a real online match is played with the game's own weapon numbers on every screen; in the online test room the host's numbers are everyone's
     curDef = c.def || null;
     Sim.setLevel(curDef); Bot.setLevel(); View.setTheme(curDef && curDef.theme); View.resetAnims(); View.looks.length = 0;
     c.looks.forEach((l, k) => { View.looks[k] = l || null; });
     View.opts.focus = c.me >= 0 ? c.me : -1;                   // whose fighter the camera may follow
-    S = c.S || Sim.create({ players: c.players, killLimit: c.kills, timeLimit: c.time * 60,
+    S = c.S || Sim.create({ players: c.players, mode: c.mode, heal: c.heal, killLimit: c.kills, timeLimit: c.time * 60,
       damage: +OPT.oDamage / 50, respawn: +OPT.oRespawn, weaponTime: +OPT.oWeapons, seed: (Date.now() & 0x7fffffff) });
     if (!c.S) S.fighters.forEach((f, k) => { f.slotLabel = k + 1; });
+    if (!c.S && c.lab) { S.test = true; if (c.dummy) Object.assign(S.fighters[S.fighters.length - 1], { dummy: true, x: DUMMY_AT.x, y: DUMMY_AT.y, aim: Math.PI, weapon: 'fists', dur: 0, protect: 0 }); }
+    if (S.test) { if (!c.S && c.lab && was) S.noDeath = was.god; test = { net: true, mode: was ? was.mode : 0, god: !!S.noDeath, endless: was ? was.endless : false, level: 1, hurtAt: [], nums: [], seen: new WeakSet(), bots: 0 }; testLabels(); }   // the test room online: the same room, everyone in it
     View.updateCamera(S, true);
     for (const id of ['menu', 'home', 'online', 'end', 'pause']) $(id).classList.add('hidden');
     running = true; paused = false; acc = 0; last = performance.now();
     return S;
   }
-  function leaveMatch() { Tweak.use(true); reelStop(true); test = null; running = false; paused = false; S = null; $('pause').classList.add('hidden'); $('end').classList.add('hidden'); }
+  function leaveMatch() { Tweak.use(true); reelStop(true); test = null; testLabels(); running = false; paused = false; S = null; $('pause').classList.add('hidden'); $('end').classList.add('hidden'); }
   function toMenu() {
     const wasOver = !!(S && S.over); reelStop(true);
     running = false; paused = false; S = null; $('pause').classList.add('hidden'); $('end').classList.add('hidden');
+    if (test && test.net) { test = null; testLabels(); }
     if (test) { test = null; Input.opts.botLevel = $('botLevel').value; Studio.toMenu(); fillDevices(); $('menu').classList.add('hidden'); $('home').classList.remove('hidden'); return; }   // the test room was opened from the main menu, so that is where it goes back to
     if (Net.on) { Net.afterMatch(wasOver); return; }         // online: back to the room
     if (Studio.testing) { Studio.backToEditor(); return; }   // a test from the level editor goes back to the editor
@@ -6420,12 +6462,13 @@ const Game = (() => {
 
   function showEnd() {
     if (!S || !running) return;
-    const win = S.winner >= 0 ? S.fighters[S.winner].name.toUpperCase() + ' WINS' : 'DRAW';
+    const tm = S.mode === 'team', win = S.winner >= 100 ? Sim.TEAMS[S.winner - 100].name.toUpperCase() + ' TEAM WINS \u00b7 ' + S.score[S.winner - 100] + ' \u2013 ' + S.score[101 - S.winner] : S.winner >= 0 ? S.fighters[S.winner].name.toUpperCase() + ' WINS' : 'DRAW';
     $('endTitle').textContent = win;
     const M = v => Math.round(v / 42) + ' m', WN = w => (Sim.WEAPONS[w] ? Sim.WEAPONS[w].name : w), esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const top = st => { let b = '', n = 0; for (const w in st.wk) if (st.wk[w] > n) { n = st.wk[w]; b = w; } return b ? WN(b) + ' (' + n + ')' : '-'; };
     const F = S.fighters.filter(f => f.st);
-    const rows = F.slice().sort((a, b) => b.kills - a.kills || a.deaths - b.deaths).map(f => { const st = f.st; return '<tr><td style="text-align:left"><span class="swatch" style="background:' + f.color + '"></span>' + esc(f.name) + '</td><td>' + f.kills + '</td><td>' + f.deaths + '</td><td>' + st.heads + '</td><td>' + st.best + '</td><td>' + (st.far ? M(st.far) : st.shots ? 'no kill' : 'none thrown') + '</td><td>' + (st.shots ? Math.round(100 * Math.min(1, st.hits / st.shots)) + '%' : 'none thrown') + '</td><td style="text-align:left">' + top(st) + '</td></tr>'; }).join('');
+    const pc = Net.on && F.some(f => / ms$/.test(Net.ms(f.id)));   // online: each player's delay to the host
+    const rows = F.slice().sort((a, b) => (tm ? a.team - b.team : 0) || b.kills - a.kills || a.deaths - b.deaths).map(f => { const st = f.st; return '<tr><td style="text-align:left"><span class="swatch" style="background:' + (tm && f.team >= 0 ? Sim.TEAMS[f.team].color : f.color) + '"></span>' + esc(f.name) + (pc && Net.ms(f.id) ? '<small style="opacity:.62;margin-left:8px;white-space:nowrap">' + Net.ms(f.id) + '</small>' : '') + '</td><td>' + f.kills + '</td><td>' + f.deaths + '</td><td>' + st.heads + '</td><td>' + st.best + '</td><td>' + (st.far ? M(st.far) : st.shots ? 'no kill' : 'none thrown') + '</td><td>' + (st.shots ? Math.round(100 * Math.min(1, st.hits / st.shots)) + '%' : 'none thrown') + '</td><td style="text-align:left">' + top(st) + '</td></tr>'; }).join('');
     $('endTable').innerHTML = '<tr><th style="text-align:left">Player</th><th>Kills</th><th>Deaths</th><th>Headshots</th><th>Best streak</th><th>Longest throw or shot kill</th><th>Throws and shots that hit</th><th style="text-align:left">Top weapon</th></tr>' + rows;
     const best = (fn, min) => { let b = null, v = min; for (const f of F) { const x = fn(f); if (x > v) { v = x; b = f; } } return b; };
     const aw = [], add = (title, f, note) => { if (f && aw.length < 4) aw.push('<span><b>' + title + '</b>' + esc(f.name) + ' &middot; ' + note + '</span>'); };
@@ -6568,9 +6611,9 @@ const Game = (() => {
       const camDt = Math.min(0.1, (now - last) / 1000); acc += camDt; last = now;
       while (acc >= Sim.DT) {
         const wasOver = S.over;
-        if (Net.guest) Net.guestTick(S);
-        else if (test) { testBefore(); Sim.step(S, S.fighters.map(testInput)); testAfter(); }
-        else { if (Studio.testing) follow(); const inputs = S.fighters.map((f, i) => Input.read(devices[i], f, View.cam, i, S)); Net.preStep(S, inputs); Sim.step(S, inputs); Net.hostTick(S, inputs); }
+        if (Net.guest) { Net.guestTick(S); if (test) testAfter(); }
+        else if (test && !test.net) { testBefore(); Sim.step(S, S.fighters.map(testInput)); testAfter(); }
+        else { if (Studio.testing) follow(); const inputs = S.fighters.map((f, i) => test ? testInput(f, i) : Input.read(devices[i], f, View.cam, i, S)); Net.preStep(S, inputs); Sim.step(S, inputs); if (test) testAfter(); Net.hostTick(S, inputs); }
         if (!reel) Sound.scan(S, View.cam); hlTick();
         if (S.over && !wasOver) setTimeout(() => { if (S && S.over) showEnd(); }, 1200);
         acc -= Sim.DT; Perf.steps++;
@@ -6616,7 +6659,7 @@ const Game = (() => {
   $('homeTest').onclick = startTest; $('homeTut').onclick = startTutorial;
   function setMute(v) { menuMute = v; try { localStorage.setItem('scruff.menuMute', v ? '1' : ''); } catch (e) {} $('homeMute').textContent = 'Menu sound: ' + (v ? 'off' : 'on') + '  \u00b7  M'; $('homeMute').classList.toggle('off', v); }
   $('homeMute').onclick = () => { setMute(!menuMute); $('homeMute').blur(); }; setMute(menuMute);
-  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !$('home').classList.contains('hidden') && !(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) setMute(!menuMute); }); for (const [id, k] of [['tAdd', 'add'], ['tDel', 'del'], ['tMode', 'mode'], ['tLevel', 'level'], ['tGod', 'god'], ['tEndless', 'endless'], ['tHeal', 'heal'], ['tReset', 'reset']]) $(id).onclick = () => testDo(k);
+  addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !$('home').classList.contains('hidden') && !(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) setMute(!menuMute); }); for (const [id, k] of [['tInvite', 'invite'], ['tAdd', 'add'], ['tDel', 'del'], ['tMode', 'mode'], ['tLevel', 'level'], ['tGod', 'god'], ['tEndless', 'endless'], ['tHeal', 'heal'], ['tReset', 'reset']]) $(id).onclick = () => testDo(k);
   $('startBtn').onclick = startMenu; $('againBtn').onclick = () => Net.on ? Net.again() : start(); $('endMenuBtn').onclick = toMenu; $('nextMapBtn').onclick = nextMap; $('reelBtn').onclick = () => reelFull(true); $('reelBackBtn').onclick = () => reelFull(false);
   $('resumeBtn').onclick = () => { setPause(false); grabMouse(); }; $('quitBtn').onclick = toMenu;
   addEventListener('keydown', e => {                         // Esc: one step back in a menu; in a match it opens and closes the pause menu
@@ -6672,7 +6715,7 @@ const Game = (() => {
   fillDevices();
   requestAnimationFrame(frame);
 
-  return { start: startMenu, startWith(def) { curDef = def; return start(); }, get tut() { return test && test.tut; }, COLORS, get running() { return running; }, toMenu, menuNav, refreshSlots, setLookColor(fn){lookColor=fn;}, get S() { return S; }, set S(v) { S = v; }, get devices() { return devices; }, set devices(v) { devices = v; }, stop() { running = false; }, startNet, leaveMatch, tick, dropMouse, hold(v) { if (running && S && !S.over && !Net.on) { paused = v || !$('pause').classList.contains('hidden'); last = performance.now(); } }, syncMatchSet, get drawn() { return drawn; } };
+  return { start: startMenu, startWith(def) { curDef = def; return start(); }, get tut() { return test && test.tut; }, COLORS, get running() { return running; }, toMenu, menuNav, refreshSlots, setLookColor(fn){lookColor=fn;}, get S() { return S; }, set S(v) { S = v; }, get devices() { return devices; }, set devices(v) { devices = v; }, stop() { running = false; }, startNet, leaveMatch, tick, dropMouse, TEST_DEF, testSay, hold(v) { if (running && S && !S.over && !Net.on) { paused = v || !$('pause').classList.contains('hidden'); last = performance.now(); } }, syncMatchSet, get drawn() { return drawn; } };
 })();
 
 /* =====================================================================
@@ -7473,8 +7516,12 @@ const Tweak = (() => {
     for (const k in (d.racks || {})) if (W[k] && k !== 'fists') rack[k] = Math.max(0, Math.min(20, Math.round(+d.racks[k]) || 0));
     setRacks();
   }
-  function store() { const d = diff(), any = Object.keys(d.weapons).length || Object.keys(d.racks).length || !!d.box || !!d.ui || !!d.move; try { if (any) localStorage.setItem(KEY, JSON.stringify(d)); else localStorage.removeItem(KEY); } catch (e) {} return any; }
-  function text() { const any = store(); $('twText').value = JSON.stringify(diff()); $('twNote').textContent = any ? 'Changed values are gold and stay until you reset them' : ''; }
+  function store() { const d = diff(), any = Object.keys(d.weapons).length || Object.keys(d.racks).length || !!d.box || !!d.ui || !!d.move || !!d.rules; if (away) return any; try { if (any) localStorage.setItem(KEY, JSON.stringify(d)); else localStorage.removeItem(KEY); } catch (e) {} return any; }
+  let mute = false;
+  function text() { const any = store(); $('twText').value = JSON.stringify(diff()); $('twNote').textContent = Net.lab ? (away ? 'Shared with everyone. Your own values return when you leave' : 'Shared with everyone in the test room') : any ? 'Changed values are gold and stay until you reset them' : ''; if (!mute) Net.tweak(diff()); }
+  function sync(d) {                                          // the online test room: someone else changed a value
+    mute = true; try { apply(d); if (open) { const top = $('twFields').scrollTop; draw(); $('twFields').scrollTop = top; } } catch (e) {} mute = false;
+  }
   function drawList() { $('twList').innerHTML = names.map(k => '<button data-k="' + k + '" class="' + (k === cur ? 'on ' : '') + (changed(k) ? 'ch' : '') + '">' + W[k].name + '</button>').join('') + '<button data-k="#box" class="' + (cur === '#box' ? 'on ' : '') + (changed('#box') ? 'ch' : '') + '" style="margin-top:10px">Hitboxes</button><button data-k="#ui" class="' + (cur === '#ui' ? 'on ' : '') + (changed('#ui') ? 'ch' : '') + '">UI layout</button><button data-k="#mv" class="' + (cur === '#mv' ? 'on ' : '') + (changed('#mv') ? 'ch' : '') + '">Dash / roll</button><button data-k="#dm" class="' + (cur === '#dm' ? 'on ' : '') + (changed('#dm') ? 'ch' : '') + '">Damage rules</button>'; View.opts.hudEdit = open && cur === '#ui'; for (const b of $('twList').children) b.onclick = () => { cur = b.dataset.k; draw(); }; }
   function draw() {
     drawList(); let h = '';
@@ -7537,8 +7584,8 @@ const Tweak = (() => {
     text();
   }
   function show(v) {
-    if (v && Net.on) return;
-    if (v) use(true);                                  // online every player's game must use the same numbers, so the console stays shut there
+    if (v && Net.on && !Net.lab) return;               // online every player's game must use the same numbers, so the console stays shut there; in the online test room it opens, and every change goes to everyone
+    if (v && !Net.on) use(true);
     open = v; View.opts.manual = v; $('tweak').classList.toggle('hidden', !v); if (!v) { View.opts.hudEdit = false; zoomSet(1); panSet(0, 0); }   // closing puts the camera back to normal
       // the match goes on underneath: values change while you play
     if (v) { Game.dropMouse(); $('twResetOne').textContent = 'Reset this one'; restore(); draw(); }
@@ -7687,7 +7734,7 @@ const Tweak = (() => {
   $('twSave').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(diff(), null, 1)], { type: 'application/json' })); a.download = 'scruff-weapons.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   $('twApply').onclick = () => { try { apply(JSON.parse($('twText').value)); draw(); flash($('twApply'), 'Applied'); } catch (e) { flash($('twApply'), 'Not a weapon text'); } };
   try { const saved = localStorage.getItem(KEY); if (saved) apply(JSON.parse(saved)); } catch (e) {}
-  return { show, diff, apply, use, paint, get open() { return open; } };
+  return { show, diff, apply, use, sync, paint, get open() { return open; } };
 })();
 
 /* =====================================================================
@@ -7773,7 +7820,7 @@ const Roll = (() => {
 })();
 
 const Net = (() => {
-  const off = { on: false, guest: false, changed() {}, shift() { return null; }, input() { return { mx: 0, my: 0, aim: 0 }; }, hostTick() {}, preStep() {}, guestTick() {}, afterMatch() {}, again() {}, open() {}, back() {} };
+  const off = { on: false, guest: false, lab: false, tweak() {}, invite() { Game.testSay('Inviting needs the game opened in a browser with internet.'); }, ping: 0, ms() { return ''; }, changed() {}, shift() { return null; }, input() { return { mx: 0, my: 0, aim: 0 }; }, hostTick() {}, preStep() {}, guestTick() {}, afterMatch() {}, again() {}, open() {}, back() {} };
   if (typeof document === 'undefined' || typeof WebSocket === 'undefined' || !document.getElementById('online')) return off;
   const $ = id => document.getElementById(id), LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', MAXP = 8;
   let ws = null, role = '', code = '', myN = 0, dev = 'kbm', inMatch = false, tries = 0;
@@ -7782,6 +7829,7 @@ const Net = (() => {
   let PV = null, picT = 0;
   let order = [], lastIn = {}, lastSeq = {}, tickN = 0;      // host, during a match
   let hostEnd = { over: false, winner: -1 };               // guest: only the host's word ends a match; the guest's own guess ahead of the news must not
+  let labOn = false, lastTw = '', autoLab = null;                            // the test room online: console changes are passed on to everyone
   let rh = null, rg = null, ping = 0;                        // shared delay: the host's and the guest's side of Roll; my measured round trip in the room
   let me = 0, snap = null, pend = [], seq = 0, latch = null, others = [], known = [], offs = [];   // guest, during a match
 
@@ -7840,7 +7888,10 @@ const Net = (() => {
 
   // Opened as a file on this computer, the game has no web address of its own: rooms are then opened on the game's home address.
   const HOME = 'https://scruff.jelloponies.workers.dev', WEB = /^https?:$/.test(location.protocol);
-  function hostReady(s) { myN = 0; room = { players: [{ n: 0, name: myName() }], set: {} }; for (const k in looks) delete looks[k]; looks[0] = null; mine.then(l => { looks[0] = l; if (ws === s && l) send('*' + JSON.stringify({ t: 'look', n: 0, look: l })); drawRoom(); }); tries = 0; say(''); roomScreen(); }
+  function hostReady(s) { myN = 0; room = { players: [{ n: 0, name: myName() }], set: {} }; for (const k in looks) delete looks[k]; looks[0] = null; mine.then(l => { looks[0] = l; if (ws === s && l) send('*' + JSON.stringify({ t: 'look', n: 0, look: l })); drawRoom(); }); tries = 0; say(''); roomScreen();
+    mine.then(() => { if (ws !== s || !autoLab) return; const a = autoLab, b = $('onBots'); autoLab = null;   // opened from inside the test room: straight into it, and the link goes on the clipboard
+      $('onArena').value = '#test'; b.value = String(a.bots); if (b.value !== String(a.bots)) b.value = b.options[b.options.length - 1].value;
+      start(true); tell(); }); }
   function connect(asHost, c) {
     try { localStorage.setItem('scruffName', $('onName').value.trim()); } catch (e) {}
     dev = $('onDev').value; mine = myLook().catch(() => null); say(asHost ? 'Opening a room\u2026' : 'Joining ' + c + '\u2026');
@@ -7861,6 +7912,7 @@ const Net = (() => {
     s.onclose = e => {
       if (ws !== s) return;
       if (why === 'taken' && asHost && ++tries < 6) { ws = null; connect(true, newCode()); return; }
+      if (autoLab && !ok) { autoLab = null; ws = null; role = ''; code = ''; Game.testSay('Could not open an invite: no connection to the room server.'); return; }
       if (!ok && !why && asHost) { const off = { readyState: 1, send() {}, close() {} }; ws = off; code = 'OFFLINE'; hostReady(off); return; }   // no server to reach: an offline room, the host and bots only
       leave(why === 'noroom' ? 'There is no room ' + c + '. Check the code with the host.' : why === 'full' ? 'Room ' + c + ' is full (' + MAXP + ' players).' : why === 'taken' ? 'Could not open a room. Try again.'
         : !ok ? 'Could not reach the room server.' : e.code === 4002 ? 'The host left, so the room is closed.' : e.code === 4001 ? 'The host removed you from the room.' : 'The connection to the room was lost.');
@@ -7869,21 +7921,29 @@ const Net = (() => {
   const newCode = () => { let c = ''; for (let i = 0; i < 5; i++) c += LETTERS[Math.floor(Math.random() * LETTERS.length)]; return c; };
 
   // ---- the room: who is here, the host's match settings, start
-  const SETS = ['onArena', 'onKills', 'onTime', 'onBots', 'onBotLevel', 'onFair'];
-  function settings() { const a = $('onArena'); return { def: Studio.level(a.value), dmg: $('oDamage').value, resp: $('oRespawn').value, weap: $('oWeapons').value, arena: a.value, arenaName: a.selectedOptions[0] ? a.selectedOptions[0].textContent : 'The Pavilion', kills: +$('onKills').value, time: +$('onTime').value, bots: +$('onBots').value, botLevel: $('onBotLevel').value, fair: $('onFair').value }; }
+  const SETS = ['onArena', 'onMode', 'onHeal', 'onKills', 'onTime', 'onBots', 'onBotLevel', 'onFair'];
+  function settings() { const a = $('onArena'); return { def: a.value === '#test' ? Game.TEST_DEF : Studio.level(a.value), dmg: $('oDamage').value, resp: $('oRespawn').value, weap: $('oWeapons').value, arena: a.value, arenaName: a.selectedOptions[0] ? a.selectedOptions[0].textContent : 'The Pavilion', kills: +$('onKills').value, time: +$('onTime').value, bots: +$('onBots').value, botLevel: $('onBotLevel').value, fair: $('onFair').value, mode: $('onMode').value, heal: $('onHeal').value }; }
   function roomScreen() {
     $('onDoor').classList.add('hidden'); $('onRoom').classList.remove('hidden'); $('onCodeBig').textContent = code; { const off = code === 'OFFLINE'; $('onCopyLink').style.display = $('onCopyCode').style.display = off ? 'none' : ''; $('onCodeBig').previousElementSibling.textContent = off ? 'No connection: bots only' : 'Room code'; }
-    if (role === 'host') { const a = $('onArena'), cur = a.value; a.innerHTML = ''; for (const o of $('arena').options) a.appendChild(new Option(o.textContent, o.value)); a.value = Array.from(a.options).some(o => o.value === cur) ? cur : ''; }
+    if (role === 'host') { const a = $('onArena'), cur = a.value; a.innerHTML = ''; for (const o of $('arena').options) a.appendChild(new Option(o.textContent, o.value)); a.appendChild(new Option('Test room (try things together)', '#test')); a.value = Array.from(a.options).some(o => o.value === cur) ? cur : ''; }
     drawRoom(); if (role === 'host') lobby();
   }
   function drawRoom() {
     const host = role === 'host', list = $('onPlayers'), FQ = 'select, button', fkey = e => { const li = e.closest('li'); return Array.from(list.children).indexOf(li) + '|' + (e.getAttribute('aria-label') || e.textContent); }, fa = document.activeElement, fk = fa && list.contains(fa) ? fkey(fa) : null;   // the cards are rebuilt: whatever was chosen on them stays chosen
     list.innerHTML = '';
+    const lab = (host ? $('onArena').value : room.set && room.set.arena) === '#test';   // the test room: no teams, no limits, the console open to all
+    const mode = lab ? 'ffa' : host ? $('onMode').value : (room.set && room.set.mode) || 'ffa'; $('onHealCell').classList.toggle('hidden', mode !== 'duel');
     room.players.forEach((p, k) => {
       const li = document.createElement('li'), cv = document.createElement('canvas'), nm = document.createElement('span');
       cv.width = 150; cv.height = 180; cv.dataset.n = p.n; cv.dataset.k = k; li.style.borderTopColor = (looks[p.n] && looks[p.n].color) || Game.COLORS[k % Game.COLORS.length];
       nm.textContent = p.name; const tag = document.createElement('small'); tag.textContent = [p.n === 0 ? 'host' : '', p.n === myN ? 'you' : '', p.ms ? p.ms + ' ms' : ''].filter(Boolean).join(' · ') || ' ';
       li.appendChild(cv); li.appendChild(nm); li.appendChild(tag);
+      if (mode === 'team') {                                 // which side: your own card and, for the host, every card has the switch
+        const T = Sim.TEAMS[p.team ? 1 : 0]; li.style.borderTopColor = T.color;
+        if (host || p.n === myN) { const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'sm on-team'; tb.textContent = 'Team: ' + T.name; tb.style.color = T.color; tb.setAttribute('aria-label', 'Team'); tb.title = 'Switch team';
+          tb.onclick = () => { const v = p.team ? 0 : 1; if (host) { p.team = v; lobby(); } else send(JSON.stringify({ t: 'team', v })); }; li.appendChild(tb); }
+        else { const tt = document.createElement('small'); tt.textContent = 'Team ' + T.name; tt.style.color = T.color; tt.style.marginTop = '0'; li.appendChild(tt); }
+      }
       if (p.n !== 0) { const r = document.createElement('div'); r.className = 'rdy ' + (p.ready ? 'yes' : 'no'); r.textContent = p.ready ? 'READY' : 'NOT READY'; li.appendChild(r); li.classList.toggle('notready', !p.ready); }   // the host needs no ready: starting the match is theirs
       if (p.n === myN) {                                     // my own card: change fighter without leaving the room
         const pick = document.createElement('select'); pick.className = 'on-pick'; pick.setAttribute('aria-label', 'Your fighter');
@@ -7902,20 +7962,20 @@ const Net = (() => {
     });
     $('onCount').textContent = room.players.length + ' of ' + MAXP + ' players';
     drawPics(); clearTimeout(picT); picT = setTimeout(() => { drawPics(); picT = setTimeout(drawPics, 1500); }, 350);   // again once uploaded pictures have loaded
-    for (const id of SETS) $(id).disabled = !host;
+    for (const id of SETS) $(id).disabled = !host || (lab && /^on(Mode|Heal|Kills|Time)$/.test(id));
     for (const [id, k] of [['n_oDamage', 'dmg'], ['n_oRespawn', 'resp'], ['n_oWeapons', 'weap']]) {   // a guest sees the host's values, and cannot change them
       const c = $(id); c.disabled = !host; if (host) delete c.dataset.host; else { c.dataset.host = '1'; if (room.set && room.set[k] != null) c.value = room.set[k]; } }
     if (host) Game.syncMatchSet();
     if (!host && room.set) {
       const a = $('onArena'); a.innerHTML = ''; a.appendChild(new Option(room.set.arenaName || 'The Pavilion', ''));
-      $('onKills').value = room.set.kills; $('onTime').value = room.set.time; $('onBots').value = room.set.bots; $('onBotLevel').value = room.set.botLevel; $('onFair').value = room.set.fair || 'host';
+      $('onKills').value = room.set.kills; $('onTime').value = room.set.time; $('onBots').value = room.set.bots; $('onBotLevel').value = room.set.botLevel; $('onFair').value = room.set.fair || 'host'; $('onMode').value = room.set.mode || 'ffa'; $('onHeal').value = room.set.heal != null ? room.set.heal : '1';
     }
     $('onStart').classList.toggle('hidden', !host); $('onWait').classList.toggle('hidden', host);
     const waiting = room.players.filter(p => p.n !== 0 && !p.ready), me = room.players.find(p => p.n === myN), rb = $('onReady');
-    $('onStart').disabled = waiting.length > 0; $('onStart').textContent = waiting.length ? 'Waiting: ' + (room.players.length - 1 - waiting.length) + ' of ' + (room.players.length - 1) + ' ready' : 'Start match';
+    $('onStart').disabled = waiting.length > 0; $('onStart').textContent = waiting.length ? 'Waiting: ' + (room.players.length - 1 - waiting.length) + ' of ' + (room.players.length - 1) + ' ready' : lab ? 'Open test room' : 'Start match';
     rb.classList.toggle('hidden', host || !!room.live); rb.classList.toggle('on', !!(me && me.ready)); rb.textContent = me && me.ready ? 'Ready \u2713' : 'Click when ready';
     if (fk) { const all = Array.from(list.querySelectorAll(FQ)).filter(e => e.offsetParent !== null), e = all.find(q => fkey(q) === fk) || all.find(q => fkey(q).split('|')[0] === fk.split('|')[0]) || all[0]; if (e) e.focus(); }   // the very same control; if it is gone (the dice, once a fighter is picked), the first one on that card
-    $('onWait').textContent = room.live ? 'A match is being played. You are in the next one.' : me && me.ready ? 'Waiting for the host to start the match. Click again if you are not ready after all.' : 'The host cannot start until everyone is ready.';
+    $('onWait').textContent = room.live ? (lab ? 'The test room is open. You get in when the host opens it again.' : 'A match is being played. You are in the next one.') : me && me.ready ? 'Waiting for the host to start the match. Click again if you are not ready after all.' : 'The host cannot start until everyone is ready.';
   }
   function drawPics() {                                      // the arena and every fighter, as the Local lobby shows them
     if (Game.running || $('onRoom').classList.contains('hidden')) return;
@@ -7937,36 +7997,44 @@ const Net = (() => {
   function fromGuest(d) {
     const bar = d.indexOf('|'); if (bar < 1) return;
     const n = +d.slice(0, bar), body = d.slice(bar + 1);
-    if (body === '+') { if (!room.players.some(p => p.n === n)) room.players.push({ n, name: 'Player' }); lobby(); return; }
+    if (body === '+') { if (!room.players.some(p => p.n === n)) room.players.push({ n, name: 'Player', team: room.players.filter(p => p.team).length < room.players.length / 2 ? 1 : 0 }); lobby(); return; }   // a newcomer joins the smaller side
     if (body === '-') {
       room.players = room.players.filter(p => p.n !== n); delete looks[n]; delete lastIn[n]; if (rh) rh.drop(n);
       const k = order.indexOf(n); if (inMatch && k >= 0) { Game.devices[k] = 'bot'; order[k] = -1; }   // a bot takes over a fighter whose player left
-      lobby(); return;
+      lobby(); if (inMatch && labOn && k >= 0) { start(true); Game.testSay('A friend left the test room.'); } return;
     }
     const m = JSON.parse(body), p = room.players.find(p => p.n === n); if (!p) return;
     if (m.t === 'i' && Array.isArray(m.i)) { if (rh && inMatch && m.k != null && Game.S) rh.recv(n, m.i.filter(e => Array.isArray(e) && Array.isArray(e[1])).slice(0, 4), Game.S.tick); else { lastIn[n] = unpack(m.i); lastSeq[n] = +m.q || 0; } }
-    else if (m.t === 'pg') { send(n + '|' + JSON.stringify({ t: 'pg', ts: m.ts })); const ms = Math.round(+m.r || 0); if (ms > 0 && Math.abs(ms - (p.ms || 0)) > 15) { p.ms = ms; lobby(); } }   // a guest measures its round trip to me; the room shows it
+    else if (m.t === 'pg') { send(n + '|' + JSON.stringify({ t: 'pg', ts: m.ts })); const ms = Math.round(+m.r || 0); if (ms > 0 && Math.abs(ms - (p.ms || 0)) > 15) { p.ms = ms; if (inMatch) send('*' + JSON.stringify({ t: 'ms', n, ms })); else lobby(); } }   // a guest measures its round trip to me; the room shows it
     else if (m.t === 'hi') { p.name = (String(m.name || 'Player').trim() || 'Player').slice(0, 12); looks[n] = m.look && typeof m.look === 'object' ? m.look : null;
       send('*' + JSON.stringify({ t: 'look', n, look: looks[n] }));                                  // everyone sees the newcomer, and the newcomer sees everyone
       for (const k in looks) if (+k !== n && looks[k]) send(n + '|' + JSON.stringify({ t: 'look', n: +k, look: looks[k] }));
-      lobby(); }
+      lobby(); if (inMatch && labOn && order.indexOf(n) < 0) { start(true); Game.testSay(p.name + ' joined the test room.'); } }   // the test room takes a newcomer in at once: it is opened again with everyone
     else if (m.t === 'ready') { p.ready = !!m.v; lobby(); }
+    else if (m.t === 'team') { p.team = m.v ? 1 : 0; lobby(); }
+    else if (m.t === 'tw') { if (inMatch && labOn && m.d && typeof m.d === 'object') { Tweak.sync(m.d); lastTw = JSON.stringify(Tweak.diff()); send('*' + JSON.stringify({ t: 'tw', d: Tweak.diff() })); } }   // a guest changed a console value in the test room: it is everyone's now
     else if (m.t === 'look') { looks[n] = m.look && typeof m.look === 'object' ? m.look : null; send('*' + JSON.stringify({ t: 'look', n, look: looks[n] })); drawRoom(); }   // a player changed fighter in the room
   }
   function start(again) {                                    // again: straight from the end screen (Play again, Next map), with no ready check
     if (role !== 'host') return;
-    const set = settings(), humans = room.players.slice(0, MAXP), bots = Math.max(0, Math.min(set.bots, MAXP - humans.length));
-    if (humans.length + bots < 2) { say('A match needs two fighters. Wait for a friend to join, or add a bot.'); return; }
+    const set = settings(), lab = set.arena === '#test', humans = room.players.slice(0, MAXP), dummy = lab && humans.length < MAXP, bots = Math.max(0, Math.min(set.bots, MAXP - humans.length - (dummy ? 1 : 0)));
+    if (lab) { set.mode = 'ffa'; set.kills = 0; set.time = 0; }
+    if (!lab && humans.length + bots < 2) { say('A match needs two fighters. Wait for a friend to join, or add a bot.'); return; }
     if (!again && room.players.some(p => p.n !== 0 && !p.ready)) { say('Not everyone is ready yet.'); return; }
+    const tm = set.mode === 'team', tc = [0, 0], teams = humans.map(p => { const t = tm ? (p.team ? 1 : 0) : -1; if (tm) tc[t]++; return t; });
+    for (let i = 0; i < bots; i++) { const t = tm ? (tc[0] <= tc[1] ? 0 : 1) : -1; if (tm) tc[t]++; teams.push(t); }   // bots fill the smaller side
+    if (tm && (!tc[0] || !tc[1])) { say('Both teams need at least one fighter. Move someone to the other team, or add a bot.'); return; }
     for (const p of room.players) p.ready = false;            // back in the room after the match, everyone readies up again
     say(''); room.players[0].name = myName();
     order = humans.map(p => p.n); for (let i = 0; i < bots; i++) order.push(-1);
-    const lk = order.map((n, k) => n >= 0 ? looks[n] || null : Studio.reroll(20 + k)); let b = 0;   // every bot gets a new random fighter each match, as in local play; it is sent to the guests with the rest
-    const players = order.map((n, k) => ({ name: n >= 0 ? room.players.find(p => p.n === n).name : 'Bot ' + (++b), color: (n >= 0 && lk[k] && lk[k].color) || Game.COLORS[k % Game.COLORS.length] }));
-    const def = Studio.level(set.arena);
+    const lk = order.map((n, k) => n >= 0 ? looks[n] || null : Studio.reroll(20 + k)); let b = 0; labOn = lab;   // every bot gets a new random fighter each match, as in local play; it is sent to the guests with the rest
+    const players = order.map((n, k) => ({ name: n >= 0 ? room.players.find(p => p.n === n).name : 'Bot ' + (++b), color: (n >= 0 && lk[k] && lk[k].color) || Game.COLORS[k % Game.COLORS.length], team: teams[k] }));
+    const def = set.def, devs = order.map(n => n === 0 ? dev : n > 0 ? 'net' + n : 'bot');
+    if (dummy) { order.push(-1); lk.push(null); players.push({ name: 'Dummy', color: '#b9c2cc', team: -1 }); devs.push('none'); }   // the training dummy: the last fighter, nobody steers it
     lastIn = {}; lastSeq = {}; tickN = 0; inMatch = true; known = []; rh = set.fair !== 'host' ? Roll.host() : null;
-    const S = Game.startNet({ me: order.indexOf(0), def, devices: order.map(n => n === 0 ? dev : n > 0 ? 'net' + n : 'bot'), looks: lk, players, botLevel: set.botLevel, kills: set.kills, time: set.time });
+    const S = Game.startNet({ me: order.indexOf(0), def, devices: devs, looks: lk, players, botLevel: set.botLevel, kills: set.kills, time: set.time, mode: set.mode, heal: +set.heal, lab, dummy });
     send('*' + JSON.stringify({ t: 'start', def, looks: lk, order, S, fair: !!rh }, short));
+    if (lab) { lastTw = JSON.stringify(Tweak.diff()); send('*' + JSON.stringify({ t: 'tw', d: Tweak.diff() })); }   // everyone starts on the host's console values
     lobby();
   }
   // During a match the controls follow what the player touches: a controller button switches to the controller, a key or mouse button to the keyboard.
@@ -7990,9 +8058,11 @@ const Net = (() => {
     else if (m.t === 'look') { looks[m.n] = m.look && typeof m.look === 'object' ? m.look : null; drawRoom(); }
     else if (m.t === 's') { if (inMatch) snap = m; }
     else if (m.t === 'pg') { ping = Math.round(performance.now() - m.ts); }
+    else if (m.t === 'ms') { const p = room.players.find(p => p.n === m.n); if (p) p.ms = m.ms; }
+    else if (m.t === 'tw') { if (inMatch && labOn && m.d && typeof m.d === 'object') { Tweak.sync(m.d); lastTw = JSON.stringify(Tweak.diff()); } }
     else if (m.t === 'start') {
-      me = m.order.indexOf(myN); if (me < 0) return;
-      hostEnd = { over: !!m.S.over, winner: m.S.winner }; pend = []; seq = 0; latch = null; snap = null; known = []; offs = []; others = m.S.fighters.map(() => ({ mx: 0, my: 0, aim: 0 })); inMatch = true; rg = m.fair ? Roll.guest(me, myN, m.S) : null;
+      me = m.order.indexOf(myN); if (me < 0) return; order = m.order;
+      hostEnd = { over: !!m.S.over, winner: m.S.winner }; pend = []; seq = 0; latch = null; snap = null; known = []; offs = []; others = m.S.fighters.map(() => ({ mx: 0, my: 0, aim: 0 })); inMatch = true; labOn = !!m.S.test; lastTw = ''; rg = m.fair ? Roll.guest(me, myN, m.S) : null;
       Game.startNet({ me, def: m.def, devices: m.order.map((n, k) => k === me ? dev : 'net'), looks: m.looks, S: m.S });
     }
     else if (m.t === 'room') { inMatch = false; if (Game.running) Game.leaveMatch(); show('online'); drawRoom(); }
@@ -8056,6 +8126,22 @@ const Net = (() => {
     else leave('You left the room.');
   }
   function back() { if (ws) leave(''); else show('home'); }
+  const link = () => (WEB ? location.origin : HOME) + '/' + code;
+  function tell() {                                          // the invite link: on the clipboard when the browser allows it, and on the screen either way
+    const l = link(), done = ok => Game.testSay((ok ? 'Invite link copied, send it to a friend: ' : 'Send this link to a friend: ') + l);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(l).then(() => done(true), () => done(false)); else done(false);
+  }
+  function invite(bots) {                                    // from inside the test room: open a room behind it and go on there
+    if (ws) { if (role === 'host' && inMatch && labOn && code !== 'OFFLINE') tell(); return; }
+    const lk = $('onLook'), mineLook = $('look0').value; lk.innerHTML = ''; for (const o of $('look0').options) lk.appendChild(new Option(o.textContent, o.value)); lk.value = mineLook;
+    fillDev(); $('onDev').value = Game.devices && Game.devices[0] === 'kbm' ? 'kbm' : 'padany';
+    if (!$('onName').value) { let nm = ''; try { nm = localStorage.getItem('scruffName') || ''; } catch (e) {} $('onName').value = nm || $('nm0').value.trim(); }
+    autoLab = { bots }; tries = 0; Game.testSay('Opening an invite\u2026'); connect(true, newCode());
+  }
+  function tweak(d) {                                        // the console changed a value here, in the online test room: pass it on
+    if (!ws || !inMatch || !labOn) return; const s = JSON.stringify(d); if (s === lastTw) return; lastTw = s;
+    send((role === 'host' ? '*' : '') + JSON.stringify({ t: 'tw', d }));
+  }
 
   // ---- buttons
   $('homeLocal').onclick = () => show('menu');
@@ -8073,12 +8159,12 @@ const Net = (() => {
   for (const id of SETS) $(id).addEventListener('change', () => { if (role === 'host') lobby(); });
   const copy = (text, b) => { const was = b.textContent, done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = was; }, 1400); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => say(text)); else say(text); };
-  $('onCopyLink').onclick = () => copy((WEB ? location.origin : HOME) + '/' + code, $('onCopyLink'));
+  $('onCopyLink').onclick = () => copy(link(), $('onCopyLink'));
   $('onCopyCode').onclick = () => copy(code, $('onCopyCode'));
 
   // a quiet word every 25 seconds keeps an idle room connection from being dropped
   setInterval(() => { if (ws && ws.readyState === 1 && !inMatch) ws.send(role === 'host' ? '.' : '{"t":"p"}'); }, 25000);
-  setInterval(() => { if (ws && ws.readyState === 1 && !inMatch && role === 'guest') ws.send(JSON.stringify({ t: 'pg', ts: performance.now(), r: ping })); }, 4000);   // how far I am from the host, for the room
+  setInterval(() => { if (ws && ws.readyState === 1 && role === 'guest') ws.send(JSON.stringify({ t: 'pg', ts: performance.now(), r: ping })); }, 4000);   // how far I am from the host, for the room
   // an online match must go on while its tab is in the background or covered, where the browser stops drawing
   try {
     const w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},16)'], { type: 'text/javascript' })));
@@ -8089,7 +8175,7 @@ const Net = (() => {
   const inv = /^\/([A-Za-z]{5})$/.exec(location.pathname);
   if (inv) open(inv[1].toUpperCase());
 
-  return { get on() { return !!ws; }, get guest() { return role === 'guest' && inMatch; }, input, hostTick, preStep, guestTick, afterMatch, again: () => start(true), open, back, shift, changed() { if (role === 'host') lobby(); } };
+  return { get on() { return !!ws; }, get guest() { return role === 'guest' && inMatch; }, get lab() { return !!ws && inMatch && labOn; }, tweak, invite, get ping() { return ping; }, ms(k) { const n = order[k]; if (n == null || n < 0) return ''; if (n === 0) return 'host'; const p = room.players.find(p => p.n === n); return p && p.ms ? p.ms + ' ms' : ''; }, input, hostTick, preStep, guestTick, afterMatch, again: () => start(true), open, back, shift, changed() { if (role === 'host') lobby(); } };
 })();
 </script>
 </body>
